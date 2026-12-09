@@ -5756,25 +5756,25 @@ INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (7, 'reac
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (8, 'annulation_rfq_brouillon', '72a4cf67fa497ed006ed3e56b0db04029d3aeb8678f6b410041656fcfe03f21b');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (9, 'role_api_fournisseur', 'f7dde0fee0d0d3f34fd1ab206d1f0993c45cc5f0fd6050a121bb4296e79aa61d');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (10, 'demande_reactivation', 'cf35a196fec8a3987ea2469dca823f0fe03c4bc0c53a063a632eb5442bdeb6a7');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (11, 'habilitation_journal_prix', 'a27f8383aa2d90d7d58ba64ce1d0ad5533b0b8602a47bcdfa4960f5beaa98a59');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (11, 'habilitation_journal_prix', '828c793917104b2e3b49a5c21ae736bf53c7eb1bb72e694c5e5a7ac5b53db77b');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (12, 'confidentialite_par_la_base', 'e455a9e08667c62e8141fa84ac98bdc40c5600c7972dcd3d0d85a09f6c9ce39f');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (13, 'droits_ing_pm_grille_imports', 'b3e63fcc916af2d8631074ccb395e73056185b70cf714f3c15be458835041b45');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (13, 'droits_ing_pm_grille_imports', '565e2f44ee37d43a74ef427cd7d2b37fc1e6bb96b602a773e203f6746f16e9a0');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (14, 'avancement_par_etape', '32d8382ef6b4a51503b0ecf3f4c57c56273aaa0ca2df1468ae97aa5f14fe3233');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (15, 'documents_cites_messagerie', 'dba7137a649a9c54d6b7c14c2d57ba3e28e3ef780f17398e507e957382da4ef9');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (16, 'commentaires_documents', '6233a79c352055c2fa4c7bbc78a985d4d7dbd10b8bc0c3bd88d4815bf4edc04a');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (17, 'clarification_avec_question', '907b9481f4d486602f69e3d28f322910240486239f2e303e126457a45bf5e7d2');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (18, 'non_lus_et_alertes', 'e49d6cf23fa07df82fec637a46c2351ede23682cbc919ed5a5350b436ded0ed1');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (19, 'commentaires_fournisseur', 'a7012e76edf76ce0541d983677eee3c6cedb8664d37278434223e84a77e4220c');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (20, 'tolerance_exigences_internes', '5f70ed137c930decc5785f94a8acb39a53438b23417bebfa2449da99db49ddc3');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (21, 'prix_par_ligne', 'd35a635e62c1b137f6f18396460a6f0d022208ee84e3efc567f01d2591df11d1');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (22, 'extraction_ia', '3b604afb22381ef6f22cf27b5159e827fa1a128f82829cd4a6c2034f5795de52');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (23, 'fin_session_inactivite', 'c1f5c13f8985cdc6c71930bebee1663ca385876c2fba21a5070c16481d9d0023');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (24, 'ia_notes_explication', 'b171b9b1828ef08a9f2cf915f12837bfedc5963f379aa75a7f413110981516fe');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (25, 'circuit_validation', '2c8b0925156fd318fc46f486fa8db36990393c012b3d17dc1882449e22e13852');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (18, 'non_lus_et_alertes', 'a08b104ddcd42079c2ae427e84559ad30a6eaecae713317434fc5506fcecb44e');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (19, 'commentaires_fournisseur', 'c8dd9aaf6382caf56fd45028ba7a7a0366ce5125d323e3e714407105e835223d');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (20, 'tolerance_exigences_internes', '744b193d480ea442d81ab1b91d38886b92cfbeaf2bbad6452ea52047e92d2f72');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (21, 'prix_par_ligne', 'd304c091f9430f93de97799f3d251e40f78a7b025a3af27dc48c914936d2dc07');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (22, 'extraction_ia', '58e75cf471763773ed11f0d741be60da075eb06767325a55b325ff4545789125');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (23, 'fin_session_inactivite', 'c7c5a418ac06826b775746f1060149c07eb80aca6e722a1c1dbc6613c8dd9015');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (24, 'ia_notes_explication', '2714c9e8f3a0e9873ff57c927b492fd4474a2f879a90a60a213db2fed2ebf170');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (25, 'circuit_validation', '348b1ec16b1d673e6fc813b3f651062a55c425a4d1b9d209cb98411c40018fee');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (26, 'habilitation_secret_pm', 'a395ebb8f9442d1646093fc7807c4444b2a6bb6eaa7270a0918ec4c92e58c3fa');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (27, 'ia_confidential_azure', 'a106808a555d474268444dd63e0fce598389ff80b2596afdcdba44400abfe2c2');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (28, 'edition_en_ligne', '5b307708799765ea5d8df2570b99dfe6386bbf0038f00cb29aa6159562498a1f');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (29, 'ia_exigences_datasheet', 'ebfca4e396e9c3872c7b8bcb88af23fd40022e0099429e8a0076b4c2626b23fc');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (27, 'ia_confidential_azure', '8648f8d2ff2218dfb538276be2dc215fe6c698ee321a2cc6cb229bc035706049');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (28, 'edition_en_ligne', 'd63168939d3806c31182a9c743dd6fd21d9bd612f296deebf09894355334a8c3');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (29, 'ia_exigences_datasheet', 'b8bc2d696b64510229c44ad29363253aefa1feb90211f9a018a9b2b37e47d62a');
 
 RESET ROLE;
 
