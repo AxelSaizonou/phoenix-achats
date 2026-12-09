@@ -96,6 +96,7 @@ La CI (`.github/workflows/ci.yml`) rejoue les règles de la base, les tests de l
 | `architecture/schema/` | Documentation du schéma, générée par tbls |
 | `presentation/demo/` | Jeux de démonstration fictifs : RFQ, offres, datasheets, réponses d'IA enregistrées |
 | `scripts/` | CI locale, test des migrations, installation de test, test de charge |
+| `archive/database/` | Base v1.12, point de départ du test des migrations (une ancienne base doit arriver au même schéma qu'une base neuve) |
 | `DESIGN.md` | Guide de design des portails |
 
 Les réponses d'IA enregistrées pour la proposition d'exigences (`presentation/demo/jeux-ia/rejeu/rfq/`) datent d'avant l'anonymisation et ne sont plus retrouvées par le mode rejeu ; celles de la lecture des offres le sont.
