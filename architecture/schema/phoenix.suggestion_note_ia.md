@@ -1,0 +1,49 @@
+# phoenix.suggestion_note_ia
+
+## Columns
+
+| Name          | Type                     | Default | Nullable | Children | Parents                                           | Comment |
+| ------------- | ------------------------ | ------- | -------- | -------- | ------------------------------------------------- | ------- |
+| version_id    | bigint                   |         | false    |          | [phoenix.version_offre](phoenix.version_offre.md) |         |
+| critere_id    | bigint                   |         | false    |          | [phoenix.critere](phoenix.critere.md)             |         |
+| note_suggeree | numeric(2,1)             |         | false    |          |                                                   |         |
+| justification | text                     |         | false    |          |                                                   |         |
+| citation      | text                     |         | true     |          |                                                   |         |
+| page_offre    | integer                  |         | true     |          |                                                   |         |
+| modele        | text                     |         | false    |          |                                                   |         |
+| hebergement   | text                     |         | false    |          |                                                   |         |
+| suggere_le    | timestamp with time zone | now()   | false    |          |                                                   |         |
+
+## Constraints
+
+| Name                                   | Type        | Definition                                                                                                                                                   |
+| -------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| suggestion_note_ia_citation_check      | CHECK       | CHECK ((length(citation) <= 300))                                                                                                                            |
+| suggestion_note_ia_hebergement_check   | CHECK       | CHECK ((hebergement = ANY (ARRAY['LOCAL'::text, 'UE'::text])))                                                                                               |
+| suggestion_note_ia_justification_check | CHECK       | CHECK (((length(justification) >= 1) AND (length(justification) <= 1000)))                                                                                   |
+| suggestion_note_ia_modele_check        | CHECK       | CHECK (((length(modele) >= 1) AND (length(modele) <= 100)))                                                                                                  |
+| suggestion_note_ia_note_suggeree_check | CHECK       | CHECK ((((note_suggeree >= (0)::numeric) AND (note_suggeree <= (5)::numeric)) AND ((note_suggeree * (2)::numeric) = trunc((note_suggeree * (2)::numeric))))) |
+| suggestion_note_ia_page_offre_check    | CHECK       | CHECK ((page_offre > 0))                                                                                                                                     |
+| suggestion_note_ia_critere_id_fkey     | FOREIGN KEY | FOREIGN KEY (critere_id) REFERENCES critere(critere_id)                                                                                                      |
+| suggestion_note_ia_version_id_fkey     | FOREIGN KEY | FOREIGN KEY (version_id) REFERENCES version_offre(version_id)                                                                                                |
+| suggestion_note_ia_pkey                | PRIMARY KEY | PRIMARY KEY (version_id, critere_id)                                                                                                                         |
+
+## Indexes
+
+| Name                    | Definition                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| suggestion_note_ia_pkey | CREATE UNIQUE INDEX suggestion_note_ia_pkey ON phoenix.suggestion_note_ia USING btree (version_id, critere_id) |
+
+## Triggers
+
+| Name    | Definition                                                                                                                                    |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| b_regle | CREATE TRIGGER b_regle BEFORE INSERT OR DELETE OR UPDATE ON phoenix.suggestion_note_ia FOR EACH ROW EXECUTE FUNCTION trg_suggestion_note_ia() |
+
+## Relations
+
+![er](phoenix.suggestion_note_ia.svg)
+
+---
+
+> Generated by [tbls](https://github.com/k1LoW/tbls)

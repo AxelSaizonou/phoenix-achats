@@ -1,0 +1,158 @@
+/* Charte « outil d'ingénierie » (11/11/2026) : remplace l'aspect « site » de la maquette sans la réécrire.
+   Polices IBM Plex servies par Phoenix lui-même (licence OFL, fichiers de la publication officielle d'IBM,
+   sans le paquet npm qui embarque une télémétrie). Densité d'un logiciel métier : tableaux serrés,
+   chiffres alignés, angles nets, une seule couleur d'accent. */
+@font-face { font-family: 'IBM Plex Sans'; src: url('./polices/IBMPlexSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('./polices/IBMPlexSans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'IBM Plex Sans'; src: url('./polices/IBMPlexSans-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('./polices/IBMPlexMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('./polices/IBMPlexMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  --nav: #16232b; --ink: #1c2b33; --muted: #5d6b72; --bg: #f2f3f3; --line: #d8dddf; --line-faible: #e7eaeb;
+  --green: #1e6b55; --pale: #e6efeb; --orange: #c06a24; --tete: #f5f6f6;
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+}
+body { font: 13px/1.45 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--ink); }
+.mono, .apercu, .diff { font-family: var(--mono); font-size: 12px; }
+td, .stat .num, .score { font-variant-numeric: tabular-nums; }
+
+/* Navigation */
+aside { width: 216px; padding: 18px 10px; color: #a9b8be; }
+.brand { font-size: 17px; letter-spacing: 2.5px; padding: 0 12px 18px; }
+.brand b { color: var(--orange); }
+.space { margin: 0 12px 6px; border: 0; padding: 0; font-size: 11px; color: #7f939b; }
+.space strong { font-weight: 500; color: #e3ebee; }
+.navlabel { font-size: 10px; letter-spacing: 1.2px; margin: 18px 12px 6px; color: #6f858d; }
+nav a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 2px; margin: 1px 0; border-left: 3px solid transparent; font-size: 13px; }
+nav a.active { background: #20323c; color: #fff; border-left-color: var(--orange); }
+nav a:hover { background: #1d2e37; }
+.ni { width: auto; display: inline-flex; font-size: 0; }
+.sidefoot { padding: 14px 12px 0; font-size: 11px; }
+header { height: 56px; padding: 0 28px; margin-left: 216px; }
+main { margin-left: 216px; padding: 20px 28px 40px; }
+.search { border-radius: 3px; padding: 7px 10px; width: 400px; align-items: center; background: #f5f6f6; }
+.search svg { color: var(--muted); flex-shrink: 0; }
+/* 18/11 : bouton « Rechercher » collé au champ, même hauteur que lui */
+.recherche { display: flex; align-items: stretch; gap: 6px; }
+.recherche .btn { padding: 0 14px; border-radius: 3px; }
+.avatar { width: 30px; height: 30px; border-radius: 3px; background: #e3e8ea; color: var(--ink); font-size: 12px; }
+.demo { border-radius: 2px; font-family: var(--mono); }
+
+/* Titres et blocs */
+.bread { margin-bottom: 12px; }
+.titlebar { margin-bottom: 16px; }
+h1 { font-size: 21px; letter-spacing: -0.2px; margin: 0 0 4px; }
+h2 { font-size: 14px; }
+.sub { font-size: 12.5px; }
+.panel { border-radius: 3px; margin-bottom: 16px; border-color: var(--line); }
+.panelhead { padding: 11px 16px; border-bottom: 1px solid var(--line-faible); }
+.pad { padding: 16px; }
+.pad-sm { padding: 10px 16px; }
+.detailgrid, .grid2, .grid3, .bottomgrid { gap: 16px; }
+
+/* Chiffres clés : une bande continue, pas des tuiles */
+.stats { gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 3px; margin-bottom: 16px; }
+.stat { border: 0; border-radius: 0; padding: 12px 16px; border-right: 1px solid var(--line-faible); background: transparent; }
+.stat:last-child { border-right: 0; }
+.stat .icon { display: none; }
+.stat .num { font-size: 22px; margin: 4px 0 2px; font-family: var(--mono); font-weight: 500; }
+.stat small { color: var(--muted); }
+
+/* Tableaux denses */
+th { background: var(--tete); color: #4f5d63; font-size: 11px; letter-spacing: .3px; padding: 7px 14px; border-bottom: 1px solid var(--line); }
+td { padding: 8px 14px; font-size: 13px; border-top: 1px solid var(--line-faible); }
+td strong { font-size: 13px; margin-bottom: 1px; }
+tbody tr:hover td { background: #f8f9f9; }
+.task, .check { padding: 10px 16px; }
+.event { padding: 9px 0; }
+
+/* Commandes et champs */
+.btn { border-radius: 3px; padding: 7px 12px; font-size: 12.5px; border-color: #c9d0d3; }
+.btn.primary:hover { background: #185a47; }
+.btn.small { padding: 4px 9px; }
+.field input, .field select, .field textarea, input.cell, select.cell, .picker select, .fichier-input { border-radius: 3px; border-color: #c9d0d3; padding: 7px 9px; }
+.field label { font-size: 11.5px; color: #4f5d63; }
+
+/* États : étiquettes nettes, couleur pleine sur le texte */
+.badge { border-radius: 2px; padding: 2px 6px; font-size: 11px; font-weight: 500; }
+.green { background: #e3efe9; color: #17553f; }
+.amber { background: #fbf0dc; color: #7d5310; }
+.blue { background: #e5ecf5; color: #2c5283; }
+.gray { background: #eceeef; color: #4f5b60; }
+.red { background: #f8e6e1; color: #8d3520; }
+.chip { border-radius: 2px; background: #fff; }
+/* Base v1.27 · document de Phoenix cité dans un message : référence en chasse fixe, page et section en clair */
+.chip.citation { align-items: center; max-width: 100%; }
+.chip.citation small { color: var(--muted); }
+.chip-retirer { border: 0; background: none; padding: 2px; margin-left: 2px; color: var(--muted); display: inline-flex; border-radius: 2px; }
+.chip-retirer:hover { color: var(--ink); background: #eceeef; }
+.notice { border-radius: 0; padding: 10px 14px; margin-bottom: 16px; }
+
+/* Étapes : une piste fine */
+.steps { padding: 10px 16px; border-radius: 3px; margin-bottom: 16px; }
+.step { font-size: 12px; }
+.step b { width: 20px; height: 20px; border-radius: 2px; font-size: 11px; }
+.tabs { gap: 20px; padding: 0 16px; }
+.tabs button, .tabs a { padding: 10px 0; font-size: 12.5px; }
+
+/* Fenêtres */
+.dlg { border-radius: 4px; padding: 20px 22px; box-shadow: 0 12px 40px #16232b33; }
+.toast div { border-radius: 3px; }
+.card { border-radius: 4px; }
+
+/* Grille de comparaison (TanStack Table) : colonnes figées, chiffres alignés à droite */
+.grille { overflow: auto; max-height: 70vh; }
+.grille table { border-collapse: separate; border-spacing: 0; }
+.grille th, .grille td { white-space: nowrap; }
+.grille th { position: sticky; top: 0; z-index: 2; }
+.grille .fige { position: sticky; left: 0; background: #fff; z-index: 1; border-right: 1px solid var(--line); }
+.grille th.fige { z-index: 3; background: var(--tete); }
+.grille td.num { text-align: right; font-family: var(--mono); }
+.grille th.num { text-align: right; }
+.grille th button { all: unset; cursor: pointer; }
+.grille .ko { color: #8d3520; font-weight: 500; }
+.grille .ok { color: #17553f; }
+
+@media (max-width: 1050px) { aside { width: 190px; } header, main { margin-left: 190px; } }
+@media (max-width: 720px) {
+  header, main { margin-left: 0; } nav a { border-left: 0; }
+  /* Téléphone : l'en-tête passe sur deux lignes (recherche, puis compte). Sans hauteur automatique,
+     la hauteur fixe de 56 px ci-dessus faisait déborder la seconde ligne sur le fil d'Ariane. */
+  header { height: auto; min-height: 56px; padding: 10px 16px; flex-wrap: wrap; row-gap: 8px; }
+  .search { width: 100%; }
+  .recherche { width: 100%; }
+  .recherche .search { flex: 1; width: auto; min-width: 0; }
+}
+
+/* Audit du 11/11 d'après la liste des défauts d'impeccable (pbakaus/impeccable, Apache-2.0, lue, non installée) :
+   pas de barre épaisse sur un côté (side-tab), pas de petit libellé en capitales espacées au-dessus d'un titre
+   (kicker-above-heading), pas de capitales espacées dans les tableaux (wide-tracking). */
+.notice { border: 1px solid #e6d6b0; border-left-width: 1px; background: #fdf8ee; }
+.notice.ok { border-color: #c3dccf; background: #f2f8f4; }
+.notice.err { border-color: #ecc4b8; background: #fcf1ed; }
+nav a { border-left: 0; }
+nav a.active { background: #24363f; font-weight: 500; }
+.navlabel { text-transform: none; letter-spacing: 0; font-size: 11px; }
+.space { font-size: 0; margin-bottom: 4px; }
+.space strong { font-size: 12px; margin-top: 0; color: #c9d4d8; }
+th { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; }
+
+/* Base v1.28 · E-155 : commentaires sur un document (fil sobre, sans barre épaisse ; DESIGN.md partie 4) */
+.commentaire { border-top: 1px solid var(--line-faible); padding: 12px 16px; display: grid; gap: 8px; }
+.commentaire-tete { gap: 8px; }
+.commentaire-auteur { margin-left: auto; }
+.commentaire-texte { margin: 0; white-space: pre-wrap; }
+.commentaire-trace { display: grid; gap: 2px; }
+.commentaire-fil { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 1px solid var(--line); display: grid; gap: 8px; font-size: 12px; }
+.commentaire-actions { display: grid; gap: 8px; }
+.commentaire-nouveau { border-top: 1px solid var(--line); display: grid; gap: 10px; }
+@media (max-width: 720px) { .commentaire-auteur { margin-left: 0; width: 100%; } }
+
+/* E-182 : éditeur en ligne (OnlyOffice) en plein écran, au-dessus de la fiche document */
+.editeur-overlay { place-items: stretch; padding: 16px; }
+.editeur-cadre { background: white; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 50px #0003; }
+.editeur-barre { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.editeur-cadre > .notice { margin: 10px 16px 0; }
+.editeur-zone { flex: 1; min-height: 0; }
+.editeur-zone > div, .editeur-zone iframe { width: 100%; height: 100%; border: 0; }

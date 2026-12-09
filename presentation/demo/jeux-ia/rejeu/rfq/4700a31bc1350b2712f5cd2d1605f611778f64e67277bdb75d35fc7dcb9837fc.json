@@ -1,0 +1,43 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "notes": [
+   {
+    "critere": 85,
+    "note": 1,
+    "justification": "Le débit est inférieur à l'exigence (2600 m3/h vs 2450 m3/h).",
+    "page": 2,
+    "citation": "Flow 2 450 m3/h"
+   },
+   {
+    "critere": 86,
+    "note": 1,
+    "justification": "Le débit est inférieur à l'exigence (2600 m3/h vs 2450 m3/h).",
+    "page": 2,
+    "citation": "Flow 2 450 m3/h"
+   },
+   {
+    "critere": 87,
+    "note": 1,
+    "justification": "Le débit est inférieur à l'exigence (2600 m3/h vs 2450 m3/h).",
+    "page": 2,
+    "citation": "Flow 2 450 m3/h"
+   },
+   {
+    "critere": 89,
+    "note": 1,
+    "justification": "Aucune mention de pièces ou service local.",
+    "page": 2,
+    "citation": ""
+   },
+   {
+    "critere": 90,
+    "note": 1,
+    "justification": "Les matériaux ne sont pas spécifiés pour l'eau saumâtre.",
+    "page": 2,
+    "citation": ""
+   }
+  ]
+ }
+}

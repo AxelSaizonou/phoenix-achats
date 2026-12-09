@@ -1,0 +1,148 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Voltara Drives GmbH",
+    "page": 1,
+    "citation": "From : Voltara Drives GmbH"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "VD-Q-2026-0412",
+    "page": 1,
+    "citation": "Offer ref. : VD-Q-2026-0412"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-02",
+    "page": 1,
+    "citation": "Date : 02 October 2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "61840.00",
+    "page": 2,
+    "citation": "Total price EUR 61,840.00"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Currency EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "DDP Gent",
+    "page": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "18 semaines",
+    "page": 2,
+    "citation": "Lead time 18 weeks"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "CONFORME",
+    "valeur_offerte": "Three-phase squirrel-cage induction motor",
+    "page_offre": 1,
+    "citation": "Type Three-phase squirrel-cage induction motor"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "CONFORME",
+    "valeur_offerte": "132 kW",
+    "page_offre": 1,
+    "citation": "Rated power 132 kW"
+   },
+   {
+    "exigence": 4,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "IE4 (IEC 60034-30-1)",
+    "page_offre": 1,
+    "citation": "Efficiency IE4 (IEC 60034-30-1)"
+   },
+   {
+    "exigence": 5,
+    "statut": "CONFORME",
+    "valeur_offerte": "400 V, C5-M, 220 µm RAL 5012",
+    "page_offre": 1,
+    "citation": "Ambient -20 °C to +45 °C, 95 % RH\nPainting C5-M, 220 µm DFT, RAL 5012"
+   },
+   {
+    "exigence": 6,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 7,
+    "statut": "CONFORME",
+    "valeur_offerte": "-20 °C to +45 °C, 95 % RH",
+    "page_offre": 1,
+    "citation": "Ambient -20 °C to +45 °C, 95 % RH"
+   },
+   {
+    "exigence": 8,
+    "statut": "A_PRECISER",
+    "valeur_offerte": "82 dB(A) at 1 m",
+    "page_offre": 1,
+    "citation": "Noise 82 dB(A) at 1 m"
+   },
+   {
+    "exigence": 9,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 10,
+    "statut": "CONFORME",
+    "valeur_offerte": "DDP Gent",
+    "page_offre": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "exigence": 11,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "18 semaines",
+    "page_offre": 2,
+    "citation": "Lead time 18 weeks"
+   },
+   {
+    "exigence": 12,
+    "statut": "CONFORME",
+    "valeur_offerte": "24 months after commissioning or 36 months after delivery",
+    "page_offre": 1,
+    "citation": "Warranty 24 months after commissioning or 36 months after delivery"
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Quantité : 8 unités",
+    "valeur_exigee": "8",
+    "valeur_offerte": "1",
+    "description": "L'offre ne propose qu'une seule unité, alors que la RFQ demande huit unités.",
+    "exigence_rfq": "E2. Quantité : 8 unités",
+    "page_offre": 1
+   }
+  ],
+  "resume": "L'offre de Voltara Drives GmbH propose un moteur asynchrone triphasé à cage avec une puissance de 132 kW, un rendement IE4 et une protection IP56. La peinture est C5-M avec 220 µm DFT et la garantie est de 24 mois après mise en service ou 36 mois après livraison. Le délai de livraison est de 18 semaines, contre les 20 semaines demandées."
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Atlas Rotors SA",
+    "page": 1,
+    "citation": "Atlas Rotors SA"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "AR-2026-5512",
+    "page": 1,
+    "citation": "Réf. offre : AR-2026-5512"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-27",
+    "page": 1,
+    "citation": "Date : 27/10/2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "56880.00",
+    "page": 2,
+    "citation": "Prix total net 56 880,00 €"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Devise EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "DDP Gent",
+    "page": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "16 semaines",
+    "page": 2,
+    "citation": "Délai de livraison 16 semaines"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "CONFORME",
+    "valeur_offerte": "75 kW",
+    "page_offre": 2,
+    "citation": "Puissance 75 kW"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "CONFORME",
+    "valeur_offerte": "IE4 (IEC 60034-30-1)",
+    "page_offre": 1,
+    "citation": "Rendement IE4 (IEC 60034-30-1)"
+   },
+   {
+    "exigence": 4,
+    "statut": "CONFORME",
+    "valeur_offerte": "400 V, 50 Hz, 3~",
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 5,
+    "statut": "CONFORME",
+    "valeur_offerte": "IP66",
+    "page_offre": 1,
+    "citation": "Protection IP66"
+   },
+   {
+    "exigence": 6,
+    "statut": "A_PRECISER",
+    "valeur_offerte": "260 µm DFT",
+    "page_offre": 1,
+    "citation": "Peinture C5-M, 260 µm DFT"
+   },
+   {
+    "exigence": 7,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 8,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 9,
+    "statut": "CONFORME",
+    "valeur_offerte": "DDP Gent",
+    "page_offre": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "exigence": 10,
+    "statut": "CONFORME",
+    "valeur_offerte": "16 semaines",
+    "page_offre": 2,
+    "citation": "Délai de livraison 16 semaines"
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Peinture",
+    "valeur_exigee": "≥ 240 µm DFT",
+    "valeur_offerte": "260 µm DFT",
+    "description": "La peinture offerte (260 µm) est supérieure à la valeur minimale exigée (240 µm), mais reste conforme.",
+    "exigence_rfq": "E6. Peinture : C5-M, ≥ 240 µm DFT",
+    "page_offre": 1
+   }
+  ],
+  "resume": "L'offre de Atlas Rotors SA propose des moteurs asynchrone triphasé à cage de 75 kW avec un rendement IE4 et une protection IP66. La peinture est C5-M, mais la couche de film total (DFT) est de 260 µm au lieu des 240 µm requis. Le moteur est conforme aux autres exigences techniques et le délai de livraison est de 16 semaines DDP Gent."
+ }
+}

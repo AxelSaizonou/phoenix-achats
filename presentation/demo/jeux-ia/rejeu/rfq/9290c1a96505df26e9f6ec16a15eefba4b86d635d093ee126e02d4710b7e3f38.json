@@ -1,0 +1,57 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "notes": [
+   {
+    "critere": 78,
+    "note": 3,
+    "justification": "La puissance nominale est indiquée mais pas la vitesse de rotation.",
+    "page": 2,
+    "citation": "Total price: EUR 352 000,00"
+   },
+   {
+    "critere": 79,
+    "note": 1,
+    "justification": "Aucune mention du facteur de service AGMA.",
+    "page": 2,
+    "citation": "Total price: EUR 352 000,00"
+   },
+   {
+    "critere": 80,
+    "note": 1,
+    "justification": "Aucune information sur l'interface avec le ventilateur.",
+    "page": 2,
+    "citation": "Total price: EUR 352 000,00"
+   },
+   {
+    "critere": 81,
+    "note": 3,
+    "justification": "Le prix total est fourni mais il n'est pas normalisé.",
+    "page": 2,
+    "citation": "Total price: EUR 352 000,00"
+   },
+   {
+    "critere": 82,
+    "note": 1,
+    "justification": "Aucune information sur la maintenance et vidange.",
+    "page": 2,
+    "citation": "Total price: EUR 352 000,00"
+   },
+   {
+    "critere": 83,
+    "note": 1,
+    "justification": "Aucune référence en tour de refroidissement.",
+    "page": 2,
+    "citation": "Total price: EUR 352 000,00"
+   },
+   {
+    "critere": 84,
+    "note": 1,
+    "justification": "Aucune information sur le délai de livraison.",
+    "page": 2,
+    "citation": "Total price: EUR 352 000,00"
+   }
+  ]
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Voltara Fluid Systems GmbH",
+    "page": 1,
+    "citation": "Voltara Fluid Systems GmbH"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "VFS-OFF-26-0233",
+    "page": 1,
+    "citation": "Offer ref. : VFS-OFF-26-0233"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-09",
+    "page": 1,
+    "citation": "Date : 09 October 2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "124650.00",
+    "page": 2,
+    "citation": "Total price EUR 124,650.00"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Currency EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "EXW Stuttgart",
+    "page": 2,
+    "citation": "Incoterm EXW Stuttgart"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "14 semaines",
+    "page": 2,
+    "citation": "Lead time 14 weeks"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 1,
+    "citation": null
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 1,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "1 150 m³/h at 45 m",
+    "page_offre": 1,
+    "citation": "Flow / head 1 150 m³/h at 45 m"
+   },
+   {
+    "exigence": 4,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 1,
+    "citation": null
+   },
+   {
+    "exigence": 5,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 1,
+    "citation": null
+   },
+   {
+    "exigence": 6,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 1,
+    "citation": null
+   },
+   {
+    "exigence": 7,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 1,
+    "citation": null
+   },
+   {
+    "exigence": 8,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "200 kW IE3 (option)",
+    "page_offre": 1,
+    "citation": "Motor 200 kW IE3 (option)"
+   },
+   {
+    "exigence": 9,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 2,
+    "citation": null
+   },
+   {
+    "exigence": 10,
+    "statut": "CONFORME",
+    "valeur_offerte": "14 semaines",
+    "page_offre": 2,
+    "citation": "Lead time 14 weeks"
+   },
+   {
+    "exigence": 11,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": 1,
+    "citation": null
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Type de pompe et norme ISO",
+    "valeur_exigee": "Pompe centrifuge horizontale, ISO 5199",
+    "valeur_offerte": null,
+    "description": "L'offre ne précise pas le type de pompe et la norme ISO.",
+    "exigence_rfq": "E1",
+    "page_offre": 1
+   }
+  ],
+  "resume": "L'offre propose une pompe centrifuge horizontale conformément EN 733, avec un débit de 1 150 m³/h à 45 m et un moteur IE3 optionnel. Le coût total est de 124 650 EUR pour trois unités, livrées en 14 semaines EXW Stuttgart."
+ }
+}

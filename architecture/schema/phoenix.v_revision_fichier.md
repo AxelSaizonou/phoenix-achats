@@ -1,0 +1,89 @@
+# phoenix.v_revision_fichier
+
+## Description
+
+Référence + indice → adresse, empreinte et statut antivirus du fichier (R-DEV-17)
+
+<details>
+<summary><strong>Table Definition</strong></summary>
+
+```sql
+CREATE VIEW v_revision_fichier AS (
+ SELECT d.projet_id,
+    pr.code_projet,
+    d.package_id,
+    d.document_id,
+    d.reference,
+    d.titre,
+    d.famille,
+    d.classification,
+    d.origine,
+    d.statut_validation,
+    rv.revision_id,
+    rv.indice_revision,
+    rv.statut_doc,
+    rv.en_vigueur,
+    rv.deposee_par,
+    rv.deposee_le,
+    f.fichier_id,
+    f.nom_origine,
+    f.type_mime,
+    f.taille_octets,
+    f.empreinte_sha256,
+    f.chemin_stockage,
+    f.statut_antivirus,
+    (f.statut_antivirus = 'SAIN'::text) AS telechargeable
+   FROM (((document d
+     JOIN projet pr ON ((pr.projet_id = d.projet_id)))
+     JOIN revision_document rv ON ((rv.document_id = d.document_id)))
+     JOIN fichier f ON ((f.fichier_id = rv.fichier_id)))
+)
+```
+
+</details>
+
+## Columns
+
+| Name              | Type                     | Default | Nullable | Children | Parents | Comment |
+| ----------------- | ------------------------ | ------- | -------- | -------- | ------- | ------- |
+| projet_id         | bigint                   |         | true     |          |         |         |
+| code_projet       | text                     |         | true     |          |         |         |
+| package_id        | bigint                   |         | true     |          |         |         |
+| document_id       | bigint                   |         | true     |          |         |         |
+| reference         | text                     |         | true     |          |         |         |
+| titre             | text                     |         | true     |          |         |         |
+| famille           | text                     |         | true     |          |         |         |
+| classification    | text                     |         | true     |          |         |         |
+| origine           | text                     |         | true     |          |         |         |
+| statut_validation | text                     |         | true     |          |         |         |
+| revision_id       | bigint                   |         | true     |          |         |         |
+| indice_revision   | text                     |         | true     |          |         |         |
+| statut_doc        | text                     |         | true     |          |         |         |
+| en_vigueur        | boolean                  |         | true     |          |         |         |
+| deposee_par       | bigint                   |         | true     |          |         |         |
+| deposee_le        | timestamp with time zone |         | true     |          |         |         |
+| fichier_id        | bigint                   |         | true     |          |         |         |
+| nom_origine       | text                     |         | true     |          |         |         |
+| type_mime         | text                     |         | true     |          |         |         |
+| taille_octets     | bigint                   |         | true     |          |         |         |
+| empreinte_sha256  | character(64)            |         | true     |          |         |         |
+| chemin_stockage   | text                     |         | true     |          |         |         |
+| statut_antivirus  | text                     |         | true     |          |         |         |
+| telechargeable    | boolean                  |         | true     |          |         |         |
+
+## Referenced Tables
+
+| Name                                                      | Columns | Comment                                                                                                              | Type       |
+| --------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [phoenix.document](phoenix.document.md)                   | 16      | Document logique ; 4 niveaux de classification (P-05). US-03, US-22, US-23                                           | BASE TABLE |
+| [phoenix.projet](phoenix.projet.md)                       | 11      | Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01                     | BASE TABLE |
+| [phoenix.revision_document](phoenix.revision_document.md) | 9       | Révisions conservées, une seule en vigueur, statut documentaire. US-03                                               | BASE TABLE |
+| [phoenix.fichier](phoenix.fichier.md)                     | 12      | Fichier physique, empreinte SHA-256, quarantaine EN_ATTENTE / SAIN / REJETE ; chemin selon la convention v1.4 (E-79) | BASE TABLE |
+
+## Relations
+
+![er](phoenix.v_revision_fichier.svg)
+
+---
+
+> Generated by [tbls](https://github.com/k1LoW/tbls)

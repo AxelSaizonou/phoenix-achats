@@ -1,0 +1,263 @@
+/* Palette du phénix (DESIGN.md, 11/11/2026) : braise, flamme et or sur la cendre.
+   Chargée après theme.css. Les couleurs d'état (vert, ambre, rouge) ne changent pas. */
+:root {
+  --nav: #1d1b1a; --ink: #1f2326; --muted: #5e6568; --bg: #f3f3f2; --line: #d9dcdd; --line-faible: #e8eaea;
+  --braise: #a93a1b; --braise-sombre: #8c2e14; --flamme: #e0661f; --or: #c99a2e; --tete: #f6f6f5;
+  --green: var(--braise); /* l'ancien accent vert de la maquette devient la braise */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Menu : cendre, repère flamme sur l'entrée active */
+aside { background: var(--nav); color: #b9b2ad; }
+.brand b { color: var(--or); }
+nav a.active { background: #2b2725; color: #fff; box-shadow: inset 2px 0 0 var(--flamme); }
+nav a:hover { background: #262321; }
+.navlabel, .space { color: #8d8580; }
+
+/* Actions */
+a, .back, .lien { color: var(--braise); }
+.btn.primary { background: var(--braise); border-color: var(--braise); color: #fff; }
+.btn.primary:hover { background: var(--braise-sombre); border-color: var(--braise-sombre); }
+.tabs button.active, .tabs a.active { color: var(--braise); border-color: var(--braise); }
+.step.done { color: var(--braise); }
+.step.done b { background: #f4e3dc; color: var(--braise); }
+.step.now b { background: var(--braise); }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--flamme); outline-offset: 1px; }
+.spin { border-top-color: var(--braise); }
+.stat .num { color: var(--ink); }
+
+/* Animations utiles seulement (DESIGN.md, partie 5) */
+/* 23/11 : le fondu de couleur ne joue qu'au survol. Avant, un bouton qui passait d'inactif (fond clair, texte gris) à actif
+   (fond braise, texte blanc) gardait 120 ms un texte blanc sur fond encore clair : illisible, et relevé par axe-core
+   au hasard du moment de la mesure (test de navigation instable du 23/11). Changement d'état : instantané. */
+.btn { transition: transform 120ms var(--ease-out); }
+.btn:hover:not(:disabled) { transition: background-color 120ms ease, border-color 120ms ease, transform 120ms var(--ease-out); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+tbody tr td { transition: background-color 120ms ease; }
+.overlay { animation: phx-fondu 180ms var(--ease-out); }
+.dlg { animation: phx-apparition 220ms var(--ease-out); }
+.toast div { animation: phx-apparition 200ms var(--ease-out); }
+.toast div.reussite { background: #3a2a12; border-left: 0; box-shadow: inset 0 0 0 1px var(--or); }
+@keyframes phx-fondu { from { opacity: 0; } to { opacity: 1; } }
+@keyframes phx-apparition { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled) { transform: none; }
+  .dlg, .toast div { animation: phx-fondu 120ms ease; }
+}
+
+/* Refonte C37 (12/11/2026) : marque en SVG, connexion, restes verts de la maquette ramenés à la palette.
+   Les couleurs d'état (vert conforme, ambre, rouge) restent celles de theme.css. */
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand .logo { flex: none; }
+.marque-claire .brand { color: var(--ink); padding: 0; font-size: 17px; }
+
+/* Bandeau de développement : un avertissement (ambre), pas une couleur d'identité */
+.devbanner { background: #fbf0dc; color: #5c3d0b; border-bottom: 1px solid #e6d6b0; }
+.devbanner b { color: #5c3d0b; }
+
+/* Connexion : un outil qui dit ce qu'il garantit, pas une page de vente */
+.login { grid-template-columns: minmax(340px, 440px) 1fr; }
+.login .left { padding: 40px 36px; color: #b9b2ad; }
+.login .left h1 { color: #fff; font-size: 21px; margin: 36px 0 6px; }
+.login .left .intro { font-size: 13px; margin: 0 0 24px; }
+.garanties { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; font-size: 13px; line-height: 1.5; }
+.garanties li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; }
+.garanties svg { color: var(--flamme); margin-top: 2px; }
+.login .right .card { width: 400px; padding: 28px; border-radius: 4px; gap: 14px; }
+.login .right .card .dev { border: 1px solid #e6d6b0; background: #fdf8ee; border-radius: 3px; padding: 14px; gap: 10px; }
+.login .right .card .dev p { margin: 4px 0 0; font-size: 12px; color: #5c4a2a; line-height: 1.5; }
+.login .right .card .dev label { font-size: 12px; color: var(--ink); }
+.login .right .card .dev select { border-color: #c9d0d3; border-radius: 3px; padding: 7px 9px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+/* Bouton principal inactif : lisible (5,7:1, calculé le 12/11), mais clairement éteint */
+.btn.primary:disabled { background: #e6e8e9; border-color: #d9dcdd; color: #4f5b60; opacity: 1; }
+.or { text-transform: none; }
+
+/* Menu : pastille d'état et chevron du compte, sans caractères en guise d'icônes */
+.pastille { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #8d8580; margin-right: 7px; vertical-align: 1px; }
+.compte .chevron { color: var(--muted); }
+.compte:hover, .compte[aria-expanded=true] { background: #f3f3f2; border-radius: 3px; }
+.menu-compte { border-radius: 4px; box-shadow: 0 10px 30px #1d1b1a22; }
+.menu-compte button { border-radius: 3px; }
+.menu-compte button:hover, .menu-compte button:focus-visible { background: #f3f3f2; }
+.demo { background: #eceeef; color: #4f5b60; }
+.back { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Sélection et survol : la braise très pâle remplace le vert pâle */
+tr.clic:hover td { background: #f8f9f9; }
+tr.choisi td, .fil.choisi { background: #faf0ec; }
+.fil { border-top-color: var(--line-faible); }
+.picker select { border-color: #c9d0d3; border-radius: 3px; }
+.apercu, .fichier-input { background: #f6f6f5; border-color: #c9d0d3; border-radius: 3px; }
+.chip { background: #fff; }
+.message { background: #f3f3f2; border-radius: 3px; }
+.message.me { background: #f8ece7; }
+.pdf { background: #ebeceb; border-radius: 3px; }
+.progress i { background: var(--braise); }
+.dot { background: #9aa0a2; }
+.task .dot { background: #b07a1f; }
+.overlay { background: #1d1b1a66; }
+.toast div { background: var(--nav); }
+.toast div.err { background: #8d3520; }
+.spin { border-color: var(--line); border-top-color: var(--braise); }
+
+/* Frise et étapes terminées : même repère que les étapes du dossier */
+.tl.done .c { background: #f4e3dc; color: var(--braise); }
+.tl .c svg, .step b svg, .check .i svg { display: block; }
+
+/* Deux colonnes de hauteur différente : chaque bloc garde sa hauteur (accueil, bloc vide étiré) */
+.bottomgrid, .detailgrid, .grid2 { align-items: start; }
+.step { display: inline-flex; align-items: center; gap: 0; }
+.step b { flex: none; }
+.pile { display: grid; gap: 6px; justify-items: start; }
+
+/* Téléphone (audit du 12/11 à 390 px) : connexion en une colonne, menu sur toute la largeur */
+@media (max-width: 720px) {
+  .login { grid-template-columns: 1fr; }
+  .login .left { padding: 24px 16px; }
+  .login .left h1 { margin-top: 20px; }
+  .login .right { padding: 16px; }
+  .login .right .card { width: 100%; }
+  aside { width: 100%; }
+  nav a { white-space: nowrap; }
+}
+
+/* Texte lu par les lecteurs d'écran, invisible à l'écran */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Cloche des alertes (C40) : un compteur braise, une liste comme le menu du compte */
+.cloche { position: relative; }
+.cloche-bouton { display: inline-flex; align-items: center; gap: 4px; background: none; border: 1px solid transparent; border-radius: 3px; padding: 6px 8px; color: var(--ink); transition: background-color 120ms ease; }
+.cloche-bouton:hover, .cloche-bouton[aria-expanded=true] { background: #f3f3f2; }
+.cloche-nombre { background: var(--braise); color: #fff; font-size: 11px; font-weight: 600; line-height: 16px; min-width: 16px; padding: 0 5px; border-radius: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+.cloche-liste { width: 360px; max-height: 420px; overflow: auto; animation: phx-apparition 180ms var(--ease-out); }
+.cloche-liste .info { display: flex; align-items: center; gap: 12px; }
+.cloche-liste button[role=menuitem] { display: grid; gap: 2px; border-top: 1px solid var(--line-faible); border-radius: 0; }
+.cloche-liste button[role=menuitem] small { color: var(--muted); font-size: 11px; }
+.cloche-liste button.non-lue span { font-weight: 600; }
+.cloche-liste button.non-lue { box-shadow: inset 2px 0 0 var(--flamme); }
+@media (prefers-reduced-motion: reduce) { .cloche-liste { animation: phx-fondu 120ms ease; } }
+@media (max-width: 720px) { .cloche-liste { width: calc(100vw - 32px); right: auto; left: 0; } }
+.cloche-liste .info { justify-content: space-between; }
+.cloche-liste .info .lien { display: inline; width: auto; padding: 0; border-radius: 0; font-size: 11px; color: var(--braise); }
+.cloche-liste .info .lien:hover { background: none; }
+
+/* Sélecteur de projet ou de consultation : titre visible au-dessus de la liste (retour d'Axel du 12/11) */
+.picker-champ { display: grid; gap: 4px; }
+.picker-champ > span { font-size: 12px; font-weight: 500; color: var(--muted); }
+
+/* N32 (18/11) : panneau latéral de discussion, non bloquant. La page reste utilisable à sa gauche (marge du contenu),
+   il glisse depuis la droite en 0,2 s, et ne s'anime pas quand le système demande moins d'animations. */
+.panneau { position: fixed; top: 0; right: 0; bottom: 0; width: 440px; background: #fff; border-left: 1px solid var(--line);
+  box-shadow: -12px 0 32px #16232b1f; display: flex; flex-direction: column; z-index: 40; animation: phx-panneau 200ms var(--ease-out); }
+.panneau-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line-faible); }
+.panneau-tete h2 { font-size: 15px; outline: none; }
+.panneau .tabs { padding: 0 16px; }
+.panneau-corps { overflow: auto; flex: 1; }
+.panneau .message { max-width: 92%; }
+.demande-clarification { border-bottom: 1px solid var(--line-faible); }
+.demande-clarification h3 { margin-bottom: 10px; }
+.btn.icone { padding: 5px; line-height: 0; }
+.statut-cliquable { background: none; border: 0; padding: 0; cursor: pointer; }
+.statut-cliquable:focus-visible { outline: 2px solid var(--braise); outline-offset: 2px; }
+body.avec-panneau main { margin-right: 440px; }
+@keyframes phx-panneau { from { transform: translateX(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .panneau { animation: none; } }
+
+/* 19/11 (retour d'Axel) : fiche d'analyse antivirus, deux colonnes qui restent dans la fenêtre, empreinte sur toute la largeur */
+.fiche-analyse { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 4px; }
+.dlg:has(.fiche-analyse) { width: min(640px, calc(100vw - 32px)); grid-template-columns: minmax(0, 1fr); }
+.fiche-analyse > div { min-width: 0; overflow-wrap: anywhere; }
+.fiche-analyse label { white-space: normal; }
+.fiche-analyse .pleine { grid-column: 1 / -1; }
+/* v1.30 · Messages non lus (amélioration 8 du 20/11) : même pastille que la cloche, à côté du nom du fil */
+.pastille-non-lus { display: inline-block; margin-left: 6px; background: var(--braise); color: #fff; font-size: 11px; font-weight: 600; line-height: 16px; min-width: 16px; padding: 0 5px; border-radius: 8px; text-align: center; font-variant-numeric: tabular-nums; vertical-align: middle; }
+/* Lot C (amélioration 13 du 20/11) : compte à rebours du portail fournisseur et accusé de dépôt */
+.compte-a-rebours { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 14px; border: 1px solid var(--line-faible); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.compte-a-rebours span { color: var(--muted); font-size: 13px; }
+.compte-a-rebours.urgent { border-color: var(--braise); box-shadow: inset 3px 0 0 var(--braise); }
+.compte-a-rebours.urgent b { color: var(--braise); }
+.compte-a-rebours.passe { opacity: .75; }
+.accuse-depot dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 12px 0 0; }
+.accuse-depot dt { color: var(--muted); }
+.accuse-depot dd { margin: 0; }
+@media print { body:has(.accuse-depot) * { visibility: hidden; } body:has(.accuse-depot) .accuse-depot, body:has(.accuse-depot) .accuse-depot * { visibility: visible; } .accuse-depot { position: absolute; inset: 0; padding: 24px; } }
+/* 22/11 · Aperçu d'un classeur .xlsx (lecture seule) : fenêtre large, tableau qui défile dans son cadre, en-têtes figés */
+.dlg:has(.apercu-excel) { width: min(1100px, calc(100vw - 32px)); grid-template-columns: minmax(0, 1fr); }
+.apercu-excel { display: grid; gap: 10px; min-width: 0; }
+.apercu-excel-cadre { max-height: min(60vh, 560px); overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.apercu-excel-cadre table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-variant-numeric: tabular-nums; }
+.apercu-excel-cadre th, .apercu-excel-cadre td { padding: 4px 8px; font-size: 12px; border-right: 1px solid var(--line-faible); border-bottom: 1px solid var(--line-faible); text-transform: none; letter-spacing: 0; }
+.apercu-excel-cadre td { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.apercu-excel-cadre thead th { position: sticky; top: 0; z-index: 1; background: var(--bg); text-align: center; color: var(--muted); }
+.apercu-excel-cadre tbody th { position: sticky; left: 0; background: var(--bg); color: var(--muted); text-align: right; font-weight: 500; }
+.apercu-excel-cadre thead th:first-child { left: 0; z-index: 2; }
+/* 22/11 · Aperçu PDF et .xlsx dans Phoenix (fenêtre, onglet de l'offre, avant dépôt) */
+.fichier-actions { display: inline-flex; gap: 6px; align-items: center; }
+.apercu-fenetre { z-index: 40; }
+.apercu-fenetre .dlg, .dlg:has(.apercu-local.ouvert) { width: min(1100px, calc(100vw - 32px)); grid-template-columns: minmax(0, 1fr); max-height: calc(100vh - 32px); overflow: auto; }
+.apercu-entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.apercu-entete h2 { overflow-wrap: anywhere; }
+.apercu-vue { display: grid; gap: 8px; min-width: 0; }
+.apercu-pdf { width: 100%; height: min(72vh, 900px); border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.apercu-secours { margin: 0; }
+.apercu-local { display: grid; gap: 10px; min-width: 0; }
+.apercu-local > .btn { justify-self: start; display: inline-flex; gap: 6px; align-items: center; }
+.lien-page { background: none; border: 0; padding: 0; color: var(--braise); text-decoration: underline; cursor: pointer; font: inherit; }
+/* 22/11 · Messagerie : trois onglets de canal au-dessus de la liste des fils */
+.onglets-fils { padding: 0 12px; gap: 16px; }
+.onglets-fils button { display: inline-flex; align-items: center; gap: 2px; }
+/* 22/11 · Aperçu des documents Word (.docx), anciens classeurs (.xls, même tableau que .xlsx) et vignette des dessins DWG */
+.apercu-word { max-height: min(65vh, 720px); overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 20px 24px; font-size: 13px; line-height: 1.55; }
+.apercu-word p { margin: 0 0 8px; white-space: pre-wrap; }
+.apercu-word h3, .apercu-word h4, .apercu-word h5, .apercu-word h6 { margin: 14px 0 8px; }
+.apercu-word ul { margin: 0 0 8px; padding-left: 22px; }
+.apercu-word-tableau { overflow-x: auto; margin: 0 0 10px; }
+.apercu-word-tableau table { border-collapse: collapse; width: auto; min-width: 50%; }
+.apercu-word-tableau td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; font-size: 12px; }
+.apercu-word-tableau td p { margin: 0; }
+.apercu-dwg { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 12px; display: grid; place-items: center; }
+.apercu-dwg img { max-width: 100%; max-height: min(65vh, 720px); image-rendering: auto; background: #fff; }
+/* 22/11 · Surlignage, dans le PDF de l'offre, des passages lus par le service Python pour le préremplissage */
+.pdf-surligne { display: grid; gap: 10px; min-width: 0; }
+.pdf-legende { display: flex; flex-wrap: wrap; gap: 6px; }
+.pdf-puce { display: inline-flex; gap: 6px; align-items: baseline; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 9px; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
+.pdf-puce.trouve { border-color: #d9b21f; background: #fff8d6; }
+.pdf-puce.absent { border-style: dashed; color: var(--muted); }
+.pdf-puce.actif { outline: 2px solid var(--braise); outline-offset: 1px; }
+.pdf-puce span { font-variant-numeric: tabular-nums; }
+.pdf-puce small { color: var(--muted); }
+.pdf-pages { max-height: min(72vh, 900px); overflow: auto; background: #6b6b6b; border-radius: 6px; padding: 12px; display: grid; gap: 12px; justify-items: center; }
+.pdf-page { position: relative; background: #fff; box-shadow: 0 1px 4px #0005; }
+.pdf-page canvas { display: block; }
+.pdf-cadre { position: absolute; background: rgba(255, 221, 0, .35); border: 2px solid #e0b400; border-radius: 3px; }
+.pdf-cadre.actif { background: rgba(255, 221, 0, .5); border-color: var(--braise); box-shadow: 0 0 0 3px rgba(169, 58, 27, .25); }
+.pdf-etiquette { display: none; z-index: 1; position: absolute; left: -2px; bottom: 100%; margin-bottom: 2px; background: #e0b400; color: #1f2326; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.pdf-cadre.actif .pdf-etiquette { display: block; background: var(--braise); color: #fff; }
+.pdf-cadre:hover .pdf-etiquette { display: block; }
+.pdf-cadre.actif { z-index: 2; }
+.pdf-numero { position: absolute; right: 6px; bottom: 4px; font-size: 10px; color: #8a8a8a; }
+.pdf-note { margin: 0; }
+/* Base v1.33 · ticket #109 : prix détaillé par ligne (chiffres alignés à droite, à chasse fixe) */
+.lignes-prix td.n, .lignes-prix th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lignes-prix tfoot td { border-top: 2px solid var(--line); font-weight: 600; }
+.lignes-prix.saisie input, .lignes-prix.saisie select { width: 100%; min-width: 0; }
+.lignes-prix.saisie td.n input { text-align: right; max-width: 9rem; }
+.dlg:has(.lignes-prix.saisie) { width: min(1000px, calc(100vw - 32px)); grid-template-columns: minmax(0, 1fr); }
+/* 25/11 · Messagerie (revue UX, priorités 1 et 3) : le fil interne a son propre fond bleu pâle (couleur « information »)
+   et une bordure fine sur tout le tour, jamais une barre épaisse sur un seul côté (DESIGN.md, partie 4) ;
+   qui lit le fil est écrit à côté du bouton d'envoi ; la règle du canal est une ligne grise, plus un encadré jaune. */
+.fil-interne { background: #f2f5f9; box-shadow: inset 0 0 0 1px #c9d6e6; }
+.fil-interne .message { background: #fff; box-shadow: inset 0 0 0 1px #dde5ef; }
+.fil-interne .message.me { background: #e6edf6; }
+.fil-interne .visibilite { color: #2c5283; font-weight: 500; }
+.info-fil { display: flex; gap: 6px; align-items: flex-start; margin: 0; padding: 10px 22px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.info-fil svg { flex-shrink: 0; margin-top: 1px; }
+.visibilite { display: inline-flex; gap: 5px; align-items: center; color: var(--muted); font-size: 12px; }
+.joindre { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.joindre:focus-within { outline: 2px solid var(--flamme); outline-offset: 1px; }
+.fil-ferme { display: flex; gap: 8px; align-items: center; margin: 14px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 3px; background: var(--tete); color: var(--ink); font-size: 13px; }
+.squelette-message { margin: 15px 0; padding: 15px; border-radius: 3px; background: #f3f3f2; }
+.squelette-message.me { margin-left: auto; }
+.squelette-message i { display: block; height: 9px; border-radius: 2px; background: #e2e4e4; }
+.squelette-message i + i { width: 60%; margin-top: 8px; }

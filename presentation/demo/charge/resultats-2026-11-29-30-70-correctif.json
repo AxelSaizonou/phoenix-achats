@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-29T21:52:58.943Z",
+  "parametres": {
+    "VU_INTERNES": 30,
+    "VU_FOURNISSEURS": 70,
+    "DUREE_S": 60,
+    "REFLEXION_MS": 3000
+  },
+  "phases": {
+    "realiste": {
+      "requetes": 1965,
+      "par_seconde": 30.7,
+      "erreurs": 0,
+      "p50_ms": 24,
+      "p95_ms": 168,
+      "p99_ms": 1070,
+      "routes": {
+        "GET /interne/notifications": {
+          "requetes": 89,
+          "erreurs": 0,
+          "p50_ms": 17,
+          "p95_ms": 32
+        },
+        "GET /interne/projets": {
+          "requetes": 116,
+          "erreurs": 0,
+          "p50_ms": 27,
+          "p95_ms": 80
+        },
+        "GET /interne/rfq": {
+          "requetes": 74,
+          "erreurs": 0,
+          "p50_ms": 18,
+          "p95_ms": 45
+        },
+        "GET /interne/rfq/:id/comparaison": {
+          "requetes": 84,
+          "erreurs": 0,
+          "p50_ms": 43,
+          "p95_ms": 496
+        },
+        "GET /fournisseur/consultations/:id/messages": {
+          "requetes": 338,
+          "erreurs": 0,
+          "p50_ms": 22,
+          "p95_ms": 908
+        },
+        "GET /interne/projets/:id": {
+          "requetes": 108,
+          "erreurs": 0,
+          "p50_ms": 45,
+          "p95_ms": 104
+        },
+        "GET /interne/tableau-de-bord": {
+          "requetes": 96,
+          "erreurs": 0,
+          "p50_ms": 75,
+          "p95_ms": 758
+        },
+        "GET /fournisseur/consultations/:id": {
+          "requetes": 331,
+          "erreurs": 0,
+          "p50_ms": 32,
+          "p95_ms": 110
+        },
+        "GET /fournisseur/consultations": {
+          "requetes": 729,
+          "erreurs": 0,
+          "p50_ms": 20,
+          "p95_ms": 102
+        }
+      }
+    },
+    "pointe": {
+      "requetes": 9554,
+      "par_seconde": 158,
+      "erreurs": 0,
+      "p50_ms": 649,
+      "p95_ms": 903,
+      "p99_ms": 1004,
+      "routes": {
+        "GET /interne/projets": {
+          "requetes": 713,
+          "erreurs": 0,
+          "p50_ms": 419,
+          "p95_ms": 556
+        },
+        "GET /interne/rfq": {
+          "requetes": 438,
+          "erreurs": 0,
+          "p50_ms": 386,
+          "p95_ms": 515
+        },
+        "GET /interne/projets/:id": {
+          "requetes": 684,
+          "erreurs": 0,
+          "p50_ms": 502,
+          "p95_ms": 699
+        },
+        "GET /interne/rfq/:id/comparaison": {
+          "requetes": 490,
+          "erreurs": 0,
+          "p50_ms": 501,
+          "p95_ms": 696
+        },
+        "GET /interne/notifications": {
+          "requetes": 714,
+          "erreurs": 0,
+          "p50_ms": 369,
+          "p95_ms": 521
+        },
+        "GET /fournisseur/consultations": {
+          "requetes": 3128,
+          "erreurs": 0,
+          "p50_ms": 699,
+          "p95_ms": 907
+        },
+        "GET /fournisseur/consultations/:id/messages": {
+          "requetes": 1351,
+          "erreurs": 0,
+          "p50_ms": 708,
+          "p95_ms": 919
+        },
+        "GET /interne/tableau-de-bord": {
+          "requetes": 738,
+          "erreurs": 0,
+          "p50_ms": 612,
+          "p95_ms": 854
+        },
+        "GET /fournisseur/consultations/:id": {
+          "requetes": 1298,
+          "erreurs": 0,
+          "p50_ms": 767,
+          "p95_ms": 994
+        }
+      }
+    }
+  }
+}

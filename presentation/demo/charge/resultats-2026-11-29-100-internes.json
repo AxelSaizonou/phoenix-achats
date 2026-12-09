@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-29T21:33:21.460Z",
+  "parametres": {
+    "VU_INTERNES": 100,
+    "VU_FOURNISSEURS": 0,
+    "DUREE_S": 60,
+    "REFLEXION_MS": 3000
+  },
+  "phases": {
+    "realiste": {
+      "requetes": 1759,
+      "par_seconde": 27.5,
+      "erreurs": 0,
+      "p50_ms": 33,
+      "p95_ms": 612,
+      "p99_ms": 1132,
+      "routes": {
+        "GET /interne/rfq": {
+          "requetes": 220,
+          "erreurs": 0,
+          "p50_ms": 19,
+          "p95_ms": 749
+        },
+        "GET /interne/projets": {
+          "requetes": 313,
+          "erreurs": 0,
+          "p50_ms": 25,
+          "p95_ms": 613
+        },
+        "GET /interne/notifications": {
+          "requetes": 336,
+          "erreurs": 0,
+          "p50_ms": 16,
+          "p95_ms": 87
+        },
+        "GET /interne/projets/:id": {
+          "requetes": 327,
+          "erreurs": 0,
+          "p50_ms": 40,
+          "p95_ms": 412
+        },
+        "GET /interne/rfq/:id/comparaison": {
+          "requetes": 248,
+          "erreurs": 0,
+          "p50_ms": 39,
+          "p95_ms": 714
+        },
+        "GET /interne/tableau-de-bord": {
+          "requetes": 315,
+          "erreurs": 0,
+          "p50_ms": 66,
+          "p95_ms": 335
+        }
+      }
+    },
+    "pointe": {
+      "requetes": 6665,
+      "par_seconde": 109.5,
+      "erreurs": 0,
+      "p50_ms": 892,
+      "p95_ms": 1186,
+      "p99_ms": 1267,
+      "routes": {
+        "GET /interne/notifications": {
+          "requetes": 1332,
+          "erreurs": 0,
+          "p50_ms": 845,
+          "p95_ms": 1122
+        },
+        "GET /interne/projets": {
+          "requetes": 1326,
+          "erreurs": 0,
+          "p50_ms": 863,
+          "p95_ms": 1147
+        },
+        "GET /interne/projets/:id": {
+          "requetes": 1233,
+          "erreurs": 0,
+          "p50_ms": 890,
+          "p95_ms": 1200
+        },
+        "GET /interne/rfq": {
+          "requetes": 752,
+          "erreurs": 0,
+          "p50_ms": 855,
+          "p95_ms": 1122
+        },
+        "GET /interne/rfq/:id/comparaison": {
+          "requetes": 771,
+          "erreurs": 0,
+          "p50_ms": 921,
+          "p95_ms": 1198
+        },
+        "GET /interne/tableau-de-bord": {
+          "requetes": 1251,
+          "erreurs": 0,
+          "p50_ms": 957,
+          "p95_ms": 1257
+        }
+      }
+    }
+  }
+}

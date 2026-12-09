@@ -1,0 +1,50 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "notes": [
+   {
+    "critere": 85,
+    "note": 3,
+    "justification": "La description technique ne mentionne pas de débit, pression ou puissance nominale qui correspondent aux exigences.",
+    "page": 2,
+    "citation": "Total price: EUR 412 000,00"
+   },
+   {
+    "critere": 86,
+    "note": 0,
+    "justification": "Aucune information sur le rendement au point de fonctionnement n'est fournie.",
+    "page": 2,
+    "citation": "Total price: EUR 412 000,00"
+   },
+   {
+    "critere": 87,
+    "note": 0,
+    "justification": "Aucune information sur le NPSH et la marge de cavitation n'est fournie.",
+    "page": 2,
+    "citation": "Total price: EUR 412 000,00"
+   },
+   {
+    "critere": 89,
+    "note": 3,
+    "justification": "La localisation de la livraison est mentionnée mais pas le service local.",
+    "page": 2,
+    "citation": "Delivery terms: DDP Marsa"
+   },
+   {
+    "critere": 90,
+    "note": 1,
+    "justification": "Aucune information sur les matériaux utilisés pour l'eau saumâtre n'est fournie.",
+    "page": 2,
+    "citation": "Total price: EUR 412 000,00"
+   },
+   {
+    "critere": 91,
+    "note": 3,
+    "justification": "Le délai de livraison est mentionné mais pas en semaine exacte.",
+    "page": 2,
+    "citation": "Lead time: 22 weeks ARO"
+   }
+  ]
+ }
+}

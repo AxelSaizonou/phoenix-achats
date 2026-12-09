@@ -1,0 +1,80 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-05",
+ "brut": {
+  "exigences": [
+   {
+    "cible": 1,
+    "operateur": "EGAL",
+    "valeur_texte": "ATEX (Zone ATEX)",
+    "valeur_min": null,
+    "valeur_max": null,
+    "page": 2,
+    "citation": "Orvaine Industrie, project E200 (demonstration, fictitious data)"
+   },
+   {
+    "cible": 2,
+    "operateur": "MIN",
+    "valeur_texte": null,
+    "valeur_min": 42000.0,
+    "valeur_max": null,
+    "page": 1,
+    "citation": "Air flow: minimum 42 000 m3/h per fan at duty point."
+   },
+   {
+    "cible": 3,
+    "operateur": "MAX",
+    "valeur_texte": null,
+    "valeur_min": null,
+    "valeur_max": 1250.0,
+    "page": 2,
+    "citation": "Total mass of fan and motor: maximum 1 250 kg."
+   },
+   {
+    "cible": 4,
+    "operateur": "MAX",
+    "valeur_texte": null,
+    "valeur_min": null,
+    "valeur_max": 82.0,
+    "page": 2,
+    "citation": "Sound pressure level at 1 m: maximum 82 dB(A)."
+   },
+   {
+    "cible": 5,
+    "operateur": "EGAL",
+    "valeur_texte": null,
+    "valeur_min": 0.025,
+    "valeur_max": null,
+    "page": 1,
+    "citation": "Static pressure: 0.025 bar at duty point."
+   },
+   {
+    "cible": 6,
+    "operateur": "EGAL",
+    "valeur_texte": null,
+    "valeur_min": 37.0,
+    "valeur_max": null,
+    "page": 1,
+    "citation": "Rated motor power: 37 kW, 400 V, 50 Hz, IE3 or better."
+   },
+   {
+    "cible": 7,
+    "operateur": "EGAL",
+    "valeur_texte": "C4",
+    "valeur_min": null,
+    "valeur_max": null,
+    "page": 2,
+    "citation": "Coating system according to ISO 12944: C4."
+   },
+   {
+    "cible": 8,
+    "operateur": "MAX",
+    "valeur_texte": null,
+    "valeur_min": null,
+    "valeur_max": 1480.0,
+    "page": 1,
+    "citation": "Rotational speed: maximum 1 480 rpm."
+   }
+  ]
+ }
+}

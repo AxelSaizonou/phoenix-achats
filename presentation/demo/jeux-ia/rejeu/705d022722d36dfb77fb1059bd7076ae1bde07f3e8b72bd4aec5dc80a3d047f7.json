@@ -1,0 +1,168 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Elmotec Industrie GmbH",
+    "page": 1,
+    "citation": "Elmotec Industrie GmbH"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "EMI-26-FAN-552",
+    "page": 1,
+    "citation": "Offer ref. : EMI-26-FAN-552"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-03",
+    "page": 1,
+    "citation": "Date : October 3, 2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "95400.00",
+    "page": 2,
+    "citation": "Total price EUR 95,400.00"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Currency EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "DAP Gent",
+    "page": 2,
+    "citation": "Incoterm DAP Gent"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "16 semaines",
+    "page": 2,
+    "citation": "Lead time 16 weeks"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "Ventilateur axial à tirage induit, 5 pales en aluminium",
+    "page_offre": 1,
+    "citation": "Blades 5, aluminium (no coating stated)"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "5 pales en aluminium (pas de mention d'acrylique réfracté ou aluminium revêtu époxy)",
+    "page_offre": 1,
+    "citation": "Blades 5, aluminium (no coating stated)"
+   },
+   {
+    "exigence": 4,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 5,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 6,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "87 dB(A) à 1 m (supérieur à la limite de 85 dB(A))",
+    "page_offre": 1,
+    "citation": "Noise 87 dB(A) at 1 m"
+   },
+   {
+    "exigence": 7,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 8,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "RAL 7035 (pas de mention du RAL 5012)",
+    "page_offre": 1,
+    "citation": "Colour RAL 7035"
+   },
+   {
+    "exigence": 9,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 10,
+    "statut": "CONFORME",
+    "valeur_offerte": "DAP Gent (conforme à DDP Gent)",
+    "page_offre": 2,
+    "citation": "Incoterm DAP Gent"
+   },
+   {
+    "exigence": 11,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Type de ventilateur",
+    "valeur_exigee": "Ventilateur axial à tirage induit, 6 pales",
+    "valeur_offerte": "Ventilateur axial à tirage induit, 5 pales en aluminium",
+    "description": "Le fournisseur propose un ventilateur avec 5 pales alors que la RFQ demande 6 pales.",
+    "exigence_rfq": "E1. Type : Ventilateur axial à tirage induit",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Couleur",
+    "valeur_exigee": "RAL 5012",
+    "valeur_offerte": "RAL 7035",
+    "description": "La couleur proposée par le fournisseur ne correspond pas à celle exigée dans la RFQ.",
+    "exigence_rfq": "E8. Couleur : RAL 5012",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Prix total",
+    "valeur_exigee": "EUR 97,680.00 (au moins)",
+    "valeur_offerte": "EUR 95,400.00",
+    "description": "Le prix total proposé est inférieur à celui exigé dans la RFQ.",
+    "exigence_rfq": "E10. PRIX TOTAL : EUR 97,680.00",
+    "page_offre": 2
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Délai de livraison",
+    "valeur_exigee": "22 semaines",
+    "valeur_offerte": "16 semaines",
+    "description": "Le délai de livraison proposé est inférieur à celui exigé dans la RFQ.",
+    "exigence_rfq": "E10. Délai : 22 semaines",
+    "page_offre": 2
+   }
+  ],
+  "resume": "L'offre propose un ventilateur axial à tirage induit avec 5 pales en aluminium, couleurs RAL 7035 et un prix total de EUR 95,400.00 pour une livraison en 16 semaines."
+ }
+}

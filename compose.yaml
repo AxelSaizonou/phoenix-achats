@@ -1,0 +1,234 @@
+# Environnement de développement Phoenix (Docker).
+# Séparation physique (décision A + B du 02/11, E-93) reproduite en local :
+#  - réseau « public » : portail et API fournisseur (ce que verra Internet, derrière Front Door) ;
+#  - réseau « prive » : portail et API internes, base, service de traitement (ce que verra le VPN).
+# L'API interne n'est reliée qu'au réseau privé : le portail fournisseur ne peut pas la joindre.
+# Les ports sont publiés sur 127.0.0.1 seulement : seul ton ordinateur y accède.
+services:
+  # Base PostgreSQL 16, installée au premier démarrage : base v1.41 (script unique)
+  # (fichiers 01 à 03, dans cet ordre). Pas de script de mise à jour : une base plus ancienne se
+  # réinstalle par « npm run reinstaller-base -w backend -- --confirmer » (données de dev effacées).
+  # Mot de passe de développement seulement ; en production, il vient du coffre de secrets (Key Vault).
+  database:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: phoenix
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: phoenix_dev_uniquement
+    ports:
+      - "127.0.0.1:${PORT_BASE:-5433}:5432"
+    networks: [prive]
+    volumes:
+      - ./database/Phoenix_BDD_v1.41.sql:/docker-entrypoint-initdb.d/01_Phoenix_BDD_v1.41.sql:ro
+      - ./database:/database:ro
+      - phoenix_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d phoenix"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API fournisseur (ESPACE=fournisseur) : seules les routes /api/fournisseur existent sur ce processus.
+  # Elle rejoint la base par le réseau privé ; elle est la seule API joignable depuis le réseau public.
+  backend-fournisseur:
+    build: .
+    command: npm run dev -w backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ESPACE: fournisseur
+      # E-182 : l'API fournisseur n'ouvre jamais l'éditeur ; sans cette ligne, EDITION_MODE=onlyoffice du .env
+      # l'empêche de démarrer (adresses d'OnlyOffice définies pour l'API interne seulement)
+      EDITION_MODE: simulation
+      LIEN_MODE: api
+      PORT: "3000"
+      TSC_WATCHFILE: DynamicPriorityPolling
+      # E-127 : compte propre à l'API fournisseur (rôle phoenix_api_fournisseur), sans accès aux tables internes
+      DATABASE_URL: postgres://phx_api_fou_dev:${PHX_API_MDP:-}@database:5432/phoenix
+      CORS_ORIGINS: http://localhost:${PORT_PORTAIL_FOURNISSEUR:-5173},http://127.0.0.1:${PORT_PORTAIL_FOURNISSEUR:-5173}
+      STORAGE_DIR: stockage-dev
+    networks: [public, prive]
+    ports:
+      - "127.0.0.1:${PORT_API_FOURNISSEUR:-3000}:3000"
+    volumes:
+      - ./backend/src:/app/backend/src
+      - ./stockage-dev:/app/stockage-dev
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  # API interne (ESPACE=interne) : réseau privé seulement. Son port est publié sur 127.0.0.1
+  # pour simuler un employé connecté par VPN ; en Azure, elle n'aura aucune adresse publique.
+  backend-interne:
+    build: .
+    command: npm run dev -w backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ESPACE: interne
+      PORT: "3001"
+      TSC_WATCHFILE: DynamicPriorityPolling
+      DATABASE_URL: postgres://phx_api_dev:${PHX_API_MDP:-}@database:5432/phoenix
+      CORS_ORIGINS: http://localhost:${PORT_PORTAIL_INTERNE:-5174},http://127.0.0.1:${PORT_PORTAIL_INTERNE:-5174}
+      STORAGE_DIR: stockage-dev
+      # E-182 · Modifier Word et Excel : « simulation » par défaut ; « onlyoffice » avec le service editeur ci-dessous
+      EDITION_MODE: ${EDITION_MODE:-simulation}
+      ONLYOFFICE_URL_PUBLIQUE: http://localhost:${PORT_EDITEUR:-8090}
+      ONLYOFFICE_URL_INTERNE: http://editeur
+      ONLYOFFICE_URL_PHOENIX: http://backend-interne:3001/api
+      ONLYOFFICE_JWT_SECRET: ${ONLYOFFICE_JWT_SECRET:-editeur_dev_uniquement_jamais_en_production}
+    networks: [prive]
+    ports:
+      - "127.0.0.1:${PORT_API_INTERNE:-3001}:3001"
+    volumes:
+      - ./backend/src:/app/backend/src
+      - ./stockage-dev:/app/stockage-dev
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+  # Portail fournisseur : réseau public, il ne connaît que l'API fournisseur. http://localhost:5173
+  frontend-fournisseur:
+    build: .
+    command: npm run dev -w frontend
+    environment:
+      API_PROXY_TARGET: http://backend-fournisseur:3000
+      USE_POLLING: "true"
+      VITE_ESPACE: fournisseur   # C16 : écrans fournisseur seulement
+    networks: [public]
+    ports:
+      - "127.0.0.1:${PORT_PORTAIL_FOURNISSEUR:-5173}:5173"
+    volumes:
+      - ./frontend/src:/app/frontend/src
+      - ./frontend/index.html:/app/frontend/index.html
+    depends_on:
+      backend-fournisseur:
+        condition: service_healthy
+
+  # Portail interne : réseau privé, il ne connaît que l'API interne. http://localhost:5174
+  frontend-interne:
+    build: .
+    command: npm run dev -w frontend
+    environment:
+      API_PROXY_TARGET: http://backend-interne:3001
+      USE_POLLING: "true"
+      VITE_ESPACE: interne       # C16 : écrans internes seulement
+      VITE_PORT: "5174"
+    networks: [prive]
+    ports:
+      - "127.0.0.1:${PORT_PORTAIL_INTERNE:-5174}:5174"
+    volumes:
+      - ./frontend/src:/app/frontend/src
+      - ./frontend/index.html:/app/frontend/index.html
+    depends_on:
+      backend-interne:
+        condition: service_healthy
+
+  # Service Python (antivirus puis extraction des offres), compte phx_traitement_dev (membre de
+  # phoenix_traitement). Sans CLAMAV_HOST, en développement seulement : contrôles locaux, PAS un antivirus.
+  # En production : Defender for Storage (réponse Cyber 15) ; ClamAV reste le repli hors Azure.
+  traitement:
+    image: python:3.12-slim
+    restart: on-failure
+    working_dir: /app/services/traitement
+    command: sh -c "pip install --quiet --no-cache-dir -r requirements.txt && python -u phoenix_traitement.py"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TRAITEMENT_DATABASE_URL: postgres://phx_traitement_dev:${PHX_TRAITEMENT_MDP:-}@database:5432/phoenix
+      STORAGE_DIR: stockage-dev
+      # v1.34 · IA (N50) : off par défaut. Modèle ouvert local : IA_MODE=local, IA_URL=http://ollama:11434/v1 et
+      # IA_MODELE dans .env, avec le service « ollama » ci-dessous. Démonstration sans attendre le modèle : rejeu.
+      # Production : azure-eu (ia_extraction.py).
+      IA_MODE: ${IA_MODE:-off}
+      # Taille de contexte du modèle local, la même pour Ollama et pour le contrôle de troncature du service
+      IA_CONTEXTE_JETONS: ${IA_CONTEXTE_JETONS:-24576}
+    networks: [prive]
+    volumes:
+      - ./services/traitement:/app/services/traitement:ro
+      - ./stockage-dev:/app/stockage-dev
+      # v1.34 · Réponses enregistrées de l'IA, rejouées en démonstration (IA_MODE=rejeu, développement seulement)
+      - ./presentation/demo/jeux-ia/rejeu:/app/presentation/demo/jeux-ia/rejeu:ro
+    depends_on:
+      database:
+        condition: service_healthy
+
+  # v1.34 · Modèle ouvert en local pour l'IA (N50), facultatif : « docker compose --profile ia up -d ollama »,
+  # puis « docker compose exec ollama ollama pull <modèle> ». Réseau privé seulement : aucun document ne sort du poste.
+  ollama:
+    image: ollama/ollama:0.12.6
+    profiles: [ia]
+    networks: [prive]
+    environment:
+      # Par défaut Ollama coupe à 4 096 jetons, sans prévenir : une offre de 60 000 caractères (IA_MAX_CARACTERES)
+      # fait environ 15 000 à 20 000 jetons. 24 576 jetons ≈ 1,5 Go de mémoire en plus pour un modèle 7B.
+      OLLAMA_CONTEXT_LENGTH: ${IA_CONTEXTE_JETONS:-24576}
+    volumes:
+      - ollama_modeles:/root/.ollama
+
+  # Vrai antivirus en local (N8, R-15), facultatif : « docker compose --profile antivirus up -d »
+  # et CLAMAV_HOST=clamav dans .env. Le premier démarrage télécharge les signatures (quelques minutes,
+  # environ 300 Mo) ; le service de traitement attend que clamd réponde. Réseau privé seulement.
+  clamav:
+    image: clamav/clamav:1.4.3
+    profiles: [antivirus]
+    networks: [prive]
+    volumes:
+      - clamav_signatures:/var/lib/clamav
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      start_period: 300s
+      retries: 5
+
+  # E-182 · Éditeur intégré (OnlyOffice Docs Community, licence AGPL v3, 20 connexions simultanées au plus),
+  # facultatif : « docker compose --profile edition up -d » et EDITION_MODE=onlyoffice dans .env. Réseau privé : il lit
+  # les révisions et renvoie les enregistrements à l'API interne ; le navigateur l'ouvre sur http://localhost:8090.
+  # Secret JWT partagé avec l'API : valeur de développement ici, coffre de secrets (Key Vault) en production.
+  editeur:
+    image: onlyoffice/documentserver:10.0.0.1
+    profiles: [edition]
+    networks: [prive]
+    environment:
+      JWT_ENABLED: "true"
+      JWT_SECRET: ${ONLYOFFICE_JWT_SECRET:-editeur_dev_uniquement_jamais_en_production}
+      JWT_HEADER: Authorization
+      JWT_IN_BODY: "true"
+      # L'API interne a une adresse privée (réseau Docker) : OnlyOffice refuse sinon de lui parler
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+    ports:
+      - "127.0.0.1:${PORT_EDITEUR:-8090}:80"
+    volumes:
+      - editeur_donnees:/var/www/onlyoffice/Data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost/healthcheck | grep -q true"]
+      interval: 15s
+      timeout: 5s
+      start_period: 120s
+      retries: 10
+
+networks:
+  public: {}
+  prive: {}
+
+volumes:
+  clamav_signatures: {}
+  editeur_donnees: {}
+  ollama_modeles: {}
+  phoenix_db:

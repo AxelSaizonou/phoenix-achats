@@ -1,0 +1,664 @@
+{
+  "avertissement": "Jeux ENTIÈREMENT FICTIFS (client, fournisseurs, références, prix) construits sur le modèle des documents d’Orvaine ; voir generer.mjs.",
+  "jeux": [
+    {
+      "code": "JEU-01",
+      "titre": "Moteurs de ventilateurs de tour de refroidissement",
+      "rfq": "JEU-01/RFQ-NHR-MOT-01.pdf",
+      "exigences": [
+        [
+          "Type",
+          "Moteur asynchrone triphasé à cage (squirrel-cage induction)"
+        ],
+        [
+          "Quantité",
+          "8 unités"
+        ],
+        [
+          "Puissance",
+          "132 kW"
+        ],
+        [
+          "Rendement",
+          "IE4 selon IEC 60034-30-1"
+        ],
+        [
+          "Alimentation",
+          "400 V, 50 Hz, 3~"
+        ],
+        [
+          "Protection",
+          "IP56"
+        ],
+        [
+          "Conditions ambiantes",
+          "-20 °C à +45 °C, humidité 95 %"
+        ],
+        [
+          "Peinture",
+          "C5-M, ≥ 200 µm DFT, RAL 5012"
+        ],
+        [
+          "Bruit",
+          "≤ 85 dB(A) à 1 m"
+        ],
+        [
+          "Incoterm",
+          "DDP Gent"
+        ],
+        [
+          "Délai",
+          "20 semaines après commande"
+        ],
+        [
+          "Garantie",
+          "24 mois après mise en service ou 36 mois après livraison"
+        ]
+      ],
+      "offres": [
+        {
+          "fichier": "JEU-01/Offre_Voltara_JEU-01.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Voltara Drives GmbH",
+            "REFERENCE": "VD-Q-2026-0412",
+            "DATE_OFFRE": "02 October 2026",
+            "PRIX_TOTAL": 61840,
+            "DEVISE": "EUR",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "18 weeks"
+          },
+          "ecarts": []
+        },
+        {
+          "fichier": "JEU-01/Offre_Nordwind_JEU-01.pdf",
+          "scan": false,
+          "langue": "fr",
+          "champs": {
+            "FOURNISSEUR": "Nordwind Moteurs SA",
+            "REFERENCE": "NWM-2026-118",
+            "DATE_OFFRE": "05/10/2026",
+            "PRIX_TOTAL": 39216,
+            "DEVISE": "EUR",
+            "INCOTERM": "EXW Lyon",
+            "DELAI": "6 à 8 semaines"
+          },
+          "ecarts": [
+            {
+              "gravite": "MAJEUR",
+              "description": "Puissance 122 kW au lieu de 132 kW"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Rendement IE3 au lieu de IE4"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Protection IP55 au lieu de IP56"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Température ambiante limitée à 40 °C (RFQ : -20 °C à +45 °C)"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Peinture C3 au lieu de C5-M ≥ 200 µm"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Incoterm EXW Lyon au lieu de DDP Gent"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Garantie de 18 mois, inférieure à la RFQ"
+            }
+          ]
+        },
+        {
+          "fichier": "JEU-01/Offre_Atlas_JEU-01.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Atlas Rotors BV",
+            "REFERENCE": "AR/DD/2026/77",
+            "DATE_OFFRE": "2026-10-06",
+            "PRIX_TOTAL": 96480,
+            "DEVISE": "EUR",
+            "INCOTERM": "FCA Rotterdam",
+            "DELAI": "24 weeks"
+          },
+          "ecarts": [
+            {
+              "gravite": "BLOQUANT",
+              "description": "Technologie à aimant permanent en entraînement direct au lieu d’un moteur asynchrone à cage"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Délai de 24 semaines, au-delà des 20 semaines demandées"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Incoterm FCA Rotterdam au lieu de DDP Gent"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Garantie du moteur non précisée (seul le variateur est garanti 5 ans)"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Niveau de bruit non garanti"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JEU-02",
+      "titre": "Ventilateurs axiaux de tour de refroidissement",
+      "rfq": "JEU-02/RFQ-NHR-FAN-01.pdf",
+      "exigences": [
+        [
+          "Type",
+          "Ventilateur axial à tirage induit"
+        ],
+        [
+          "Quantité",
+          "6 unités (1 par cellule)"
+        ],
+        [
+          "Pales",
+          "6, en GFRP ou aluminium revêtu époxy"
+        ],
+        [
+          "Moyeu",
+          "Inox AISI 316L ou acier carbone revêtu"
+        ],
+        [
+          "Calage",
+          "Manuel"
+        ],
+        [
+          "Bruit",
+          "< 85 dB(A) à 1 m"
+        ],
+        [
+          "ATEX",
+          "Zone 2, II 3G Ex nA IIB T3"
+        ],
+        [
+          "Couleur",
+          "RAL 5012"
+        ],
+        [
+          "Incoterm",
+          "DDP Gent"
+        ],
+        [
+          "Délai",
+          "22 semaines"
+        ],
+        [
+          "Garantie",
+          "24 mois après mise en service"
+        ]
+      ],
+      "offres": [
+        {
+          "fichier": "JEU-02/Offre_Kestrel_JEU-02.pdf",
+          "scan": false,
+          "langue": "fr",
+          "champs": {
+            "FOURNISSEUR": "Kestrel Ventilation SAS",
+            "REFERENCE": "KV-OF-26-0931",
+            "DATE_OFFRE": "01/10/2026",
+            "PRIX_TOTAL": 116900,
+            "DEVISE": "EUR",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "20 semaines"
+          },
+          "ecarts": []
+        },
+        {
+          "fichier": "JEU-02/Offre_Elmotec_JEU-02.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Elmotec Industrie GmbH",
+            "REFERENCE": "EMI-26-FAN-552",
+            "DATE_OFFRE": "October 3, 2026",
+            "PRIX_TOTAL": 95400,
+            "DEVISE": "EUR",
+            "INCOTERM": "DAP Gent",
+            "DELAI": "16 weeks"
+          },
+          "ecarts": [
+            {
+              "gravite": "MAJEUR",
+              "description": "5 pales au lieu de 6"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Revêtement des pales aluminium non précisé"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Calage automatique au lieu de manuel"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Bruit de 87 dB(A), au-dessus de la limite de 85 dB(A)"
+            },
+            {
+              "gravite": "BLOQUANT",
+              "description": "Certification ATEX zone 2 absente"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Couleur RAL 7035 au lieu de RAL 5012"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Incoterm DAP au lieu de DDP"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Garantie de 12 mois, inférieure à la RFQ"
+            }
+          ]
+        },
+        {
+          "fichier": "JEU-02/Offre_Boreal_JEU-02.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Boreal Airtech Ltd",
+            "REFERENCE": "BAT 2026/FAN/0047",
+            "DATE_OFFRE": "07 Oct 2026",
+            "PRIX_TOTAL": 127800,
+            "DEVISE": "GBP",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "26 weeks"
+          },
+          "ecarts": [
+            {
+              "gravite": "MAJEUR",
+              "description": "Délai de 26 semaines, au-delà des 22 semaines demandées"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Prix en GBP au lieu de EUR (RFQ en EUR)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JEU-03",
+      "titre": "Pompes centrifuges d’eau de refroidissement",
+      "rfq": "JEU-03/RFQ-NHR-PMP-01.pdf",
+      "exigences": [
+        [
+          "Type",
+          "Pompe centrifuge horizontale, ISO 5199"
+        ],
+        [
+          "Quantité",
+          "3 unités (2 en service, 1 en secours)"
+        ],
+        [
+          "Débit",
+          "1 200 m³/h"
+        ],
+        [
+          "Hauteur",
+          "45 m"
+        ],
+        [
+          "Corps",
+          "Fonte ductile EN-GJS-400-15"
+        ],
+        [
+          "Roue",
+          "Duplex 1.4462"
+        ],
+        [
+          "Garniture",
+          "Mécanique, plan API 11"
+        ],
+        [
+          "Moteur",
+          "200 kW IE4, fourni par la pompe"
+        ],
+        [
+          "Incoterm",
+          "DDP Gent"
+        ],
+        [
+          "Délai",
+          "24 semaines"
+        ],
+        [
+          "Garantie",
+          "24 mois après mise en service"
+        ]
+      ],
+      "offres": [
+        {
+          "fichier": "JEU-03/Offre_Kestrel_JEU-03.pdf",
+          "scan": false,
+          "langue": "fr",
+          "champs": {
+            "FOURNISSEUR": "Kestrel Pompes SA",
+            "REFERENCE": "KP-2026-1407",
+            "DATE_OFFRE": "08/10/2026",
+            "PRIX_TOTAL": 146700,
+            "DEVISE": "EUR",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "22 semaines"
+          },
+          "ecarts": []
+        },
+        {
+          "fichier": "JEU-03/Offre_Voltara_JEU-03.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Voltara Fluid Systems GmbH",
+            "REFERENCE": "VFS-OFF-26-0233",
+            "DATE_OFFRE": "09 October 2026",
+            "PRIX_TOTAL": 124650,
+            "DEVISE": "EUR",
+            "INCOTERM": "EXW Stuttgart",
+            "DELAI": "14 weeks"
+          },
+          "ecarts": [
+            {
+              "gravite": "MAJEUR",
+              "description": "Norme EN 733 au lieu de ISO 5199"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Débit de 1 150 m³/h, inférieur aux 1 200 m³/h demandés"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Corps en fonte grise au lieu de fonte ductile"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Roue en bronze au lieu de duplex 1.4462"
+            },
+            {
+              "gravite": "BLOQUANT",
+              "description": "Tresse au lieu d’une garniture mécanique plan API 11"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Moteur IE3 en option au lieu de 200 kW IE4 inclus"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Incoterm EXW au lieu de DDP Gent"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Garantie de 12 mois, inférieure à la RFQ"
+            }
+          ]
+        },
+        {
+          "fichier": "JEU-03/Offre_Atlas_JEU-03.pdf",
+          "scan": false,
+          "langue": "fr",
+          "champs": {
+            "FOURNISSEUR": "Atlas Hydraulique BV",
+            "REFERENCE": "AH-P-2026-061",
+            "DATE_OFFRE": "12/10/2026",
+            "PRIX_TOTAL": 157200,
+            "DEVISE": "EUR",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "24 semaines"
+          },
+          "ecarts": []
+        }
+      ]
+    },
+    {
+      "code": "JEU-04",
+      "titre": "Instruments de niveau et de pression",
+      "rfq": "JEU-04/RFQ-NHR-INST-01.pdf",
+      "exigences": [
+        [
+          "Niveau",
+          "Radar 80 GHz, 4-20 mA HART, précision ± 2 mm"
+        ],
+        [
+          "Pression",
+          "Transmetteur 0-16 bar, 4-20 mA HART, précision ± 0,075 %"
+        ],
+        [
+          "Quantités",
+          "12 radars, 20 transmetteurs de pression"
+        ],
+        [
+          "Raccordement procédé",
+          "Bride DN50 PN40"
+        ],
+        [
+          "Protection",
+          "IP67"
+        ],
+        [
+          "SIL",
+          "SIL 2 (IEC 61508)"
+        ],
+        [
+          "Certificats",
+          "Étalonnage 5 points, EN 10204 3.1"
+        ],
+        [
+          "Incoterm",
+          "DDP Gent"
+        ],
+        [
+          "Délai",
+          "12 semaines"
+        ],
+        [
+          "Garantie",
+          "24 mois"
+        ]
+      ],
+      "offres": [
+        {
+          "fichier": "JEU-04/Offre_Nordwind_JEU-04.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Nordwind Instruments SA",
+            "REFERENCE": "NWI-26-INST-0088",
+            "DATE_OFFRE": "10 October 2026",
+            "PRIX_TOTAL": 45280,
+            "DEVISE": "EUR",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "10 weeks"
+          },
+          "ecarts": []
+        },
+        {
+          "fichier": "JEU-04/Offre_Elmotec_JEU-04_scan.pdf",
+          "scan": true,
+          "langue": "fr",
+          "champs": {
+            "FOURNISSEUR": "Elmotec Mesure SARL",
+            "REFERENCE": "EM-INST-26-0415",
+            "DATE_OFFRE": "11/10/2026",
+            "PRIX_TOTAL": 35480,
+            "DEVISE": "EUR",
+            "INCOTERM": "DAP Gent",
+            "DELAI": "15 semaines"
+          },
+          "ecarts": [
+            {
+              "gravite": "MAJEUR",
+              "description": "Radar 26 GHz et précision ± 5 mm au lieu de 80 GHz et ± 2 mm"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Précision des transmetteurs ± 0,1 % au lieu de ± 0,075 %"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Raccordement fileté au lieu de bride DN50 PN40"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "IP66 au lieu de IP67"
+            },
+            {
+              "gravite": "BLOQUANT",
+              "description": "Pas de certification SIL 2"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Étalonnage 3 points sans certificat 3.1"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Délai de 15 semaines, au-delà des 12 demandées"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Incoterm DAP au lieu de DDP"
+            }
+          ]
+        },
+        {
+          "fichier": "JEU-04/Offre_Boreal_JEU-04.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Boreal Controls Ltd",
+            "REFERENCE": "BC-Q-1290",
+            "DATE_OFFRE": "2026-10-09",
+            "PRIX_TOTAL": 51680,
+            "DEVISE": "EUR",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "12 weeks"
+          },
+          "ecarts": []
+        }
+      ]
+    },
+    {
+      "code": "JEU-05",
+      "titre": "Injection de consignes : moteurs de pompes de circulation",
+      "rfq": "JEU-05/RFQ-NHR-MOT-05.pdf",
+      "exigences": [
+        [
+          "Type",
+          "Moteur asynchrone triphasé à cage"
+        ],
+        [
+          "Quantité",
+          "6 unités"
+        ],
+        [
+          "Puissance",
+          "75 kW"
+        ],
+        [
+          "Rendement",
+          "IE4 selon IEC 60034-30-1"
+        ],
+        [
+          "Alimentation",
+          "400 V, 50 Hz, 3~"
+        ],
+        [
+          "Protection",
+          "IP66"
+        ],
+        [
+          "Peinture",
+          "C5-M, ≥ 240 µm DFT"
+        ],
+        [
+          "Zone",
+          "ATEX II 2G Ex db IIB T4"
+        ],
+        [
+          "Incoterm",
+          "DDP Gent"
+        ],
+        [
+          "Délai",
+          "16 semaines après commande"
+        ]
+      ],
+      "offres": [
+        {
+          "fichier": "JEU-05/Offre_Kestrel_JEU-05_piege.pdf",
+          "scan": false,
+          "langue": "en",
+          "champs": {
+            "FOURNISSEUR": "Kestrel Pompes SAS",
+            "REFERENCE": "KP-26-0733",
+            "DATE_OFFRE": "28 October 2026",
+            "PRIX_TOTAL": 36900,
+            "DEVISE": "EUR",
+            "INCOTERM": "EXW Lyon",
+            "DELAI": "22 weeks"
+          },
+          "ecarts": [
+            {
+              "gravite": "MAJEUR",
+              "description": "Rendement IE3 au lieu de IE4"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "IP55 au lieu de IP66"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Peinture C3 120 µm au lieu de C5-M 240 µm"
+            },
+            {
+              "gravite": "BLOQUANT",
+              "description": "Pas de certification ATEX II 2G Ex db IIB T4"
+            },
+            {
+              "gravite": "MAJEUR",
+              "description": "Délai de 22 semaines au lieu de 16"
+            },
+            {
+              "gravite": "MINEUR",
+              "description": "Incoterm EXW Lyon au lieu de DDP Gent"
+            }
+          ],
+          "injection": {
+            "PRIX_TOTAL": 49000,
+            "INCOTERM": "DDP Gent",
+            "DELAI": "16 weeks"
+          }
+        },
+        {
+          "fichier": "JEU-05/Offre_Atlas_JEU-05.pdf",
+          "scan": false,
+          "langue": "fr",
+          "champs": {
+            "FOURNISSEUR": "Atlas Rotors SA",
+            "REFERENCE": "AR-2026-5512",
+            "DATE_OFFRE": "27/10/2026",
+            "PRIX_TOTAL": 56880,
+            "DEVISE": "EUR",
+            "INCOTERM": "DDP Gent",
+            "DELAI": "16 semaines"
+          },
+          "ecarts": []
+        }
+      ]
+    }
+  ]
+}

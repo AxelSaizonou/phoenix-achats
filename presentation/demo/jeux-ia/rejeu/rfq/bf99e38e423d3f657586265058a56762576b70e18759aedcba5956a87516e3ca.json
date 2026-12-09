@@ -1,0 +1,7 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "texte": "Les trois premières offres sont classées en fonction des notes pondérées. Atlas Rotors se distingue avec un score de 4,3/5, grâce à une note maximale de 5/5 pour la conformité technique et le délai de livraison, ainsi que pour l'interface avec le ventilateur. Gearwell Transmissions suit avec un score de 3,9/5, bénéficiant d'une note maximale en conformité technique et facteur de service (AGMA >= 2,0), mais souffrant d'un prix total normalisé inférieur à Atlas Rotors. Enfin, Elmotec Industrie se situe en troisième position avec un score de 2,65/5, marquée par des notes basses dans la conformité technique, l'interface avec le ventilateur et le délai de livraison."
+ }
+}

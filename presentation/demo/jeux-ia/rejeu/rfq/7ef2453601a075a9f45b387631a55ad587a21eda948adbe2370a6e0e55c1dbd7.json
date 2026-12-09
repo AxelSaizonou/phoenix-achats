@@ -1,0 +1,57 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "notes": [
+   {
+    "critere": 85,
+    "note": 3,
+    "justification": "La conformité technique est partiellement satisfaite. L'offre ne mentionne pas de débit, pression et puissance nominale spécifiques pour les modèles PMP-101 à PMP-103.",
+    "page": 2,
+    "citation": "Delivery terms: DDP Marsa"
+   },
+   {
+    "critere": 86,
+    "note": 0,
+    "justification": "Aucune information sur le rendement au point de fonctionnement n'est fournie dans l'offre.",
+    "page": 2,
+    "citation": "Total price: EUR 455 000,00"
+   },
+   {
+    "critere": 87,
+    "note": 0,
+    "justification": "Aucune information sur le NPSH et la marge de cavitation n'est fournie dans l'offre.",
+    "page": 2,
+    "citation": "Lead time: 26 weeks ARO"
+   },
+   {
+    "critere": 88,
+    "note": 3,
+    "justification": "Le prix total est fourni, mais il ne correspond pas aux exigences de la RFQ pour les débits et pressions spécifiques.",
+    "page": 2,
+    "citation": "Total price: EUR 455 000,00"
+   },
+   {
+    "critere": 89,
+    "note": 3,
+    "justification": "L'offre mentionne le délai de livraison mais ne fournit aucune information sur les pièces et services locaux.",
+    "page": 2,
+    "citation": "Lead time: 26 weeks ARO"
+   },
+   {
+    "critere": 90,
+    "note": 0,
+    "justification": "Aucune information sur le matériau utilisé pour l'eau saumâtre n'est fournie dans l'offre.",
+    "page": 2,
+    "citation": "Posture: Fully compliant, highest price"
+   },
+   {
+    "critere": 91,
+    "note": 0,
+    "justification": "Aucune information sur le délai de livraison n'est fournie dans l'offre.",
+    "page": 2,
+    "citation": "Lead time: 26 weeks ARO"
+   }
+  ]
+ }
+}

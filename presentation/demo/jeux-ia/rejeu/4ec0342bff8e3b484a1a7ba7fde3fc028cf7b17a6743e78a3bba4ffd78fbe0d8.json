@@ -1,0 +1,148 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Nordwind Moteurs SA",
+    "page": 1,
+    "citation": "De : Nordwind Moteurs SA"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "NWM-2026-118",
+    "page": 1,
+    "citation": "Réf. offre : NWM-2026-118"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-05",
+    "page": 1,
+    "citation": "Date : 05/10/2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "39216.00",
+    "page": 2,
+    "citation": "Prix total net 39 216,00 €"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Devise EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": null,
+    "page": 2,
+    "citation": null
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "6 à 8 semaines",
+    "page": 2,
+    "citation": "Délai de livraison 6 à 8 semaines"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "Moteur asynchrone triphasé",
+    "page_offre": 1,
+    "citation": "Type Moteur asynchrone triphasé"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "122 kW",
+    "page_offre": 1,
+    "citation": "Puissance 122 kW"
+   },
+   {
+    "exigence": 4,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 5,
+    "statut": "CONFORME",
+    "valeur_offerte": "400 V, 50 Hz, 3~",
+    "page_offre": 1,
+    "citation": "Température ambiante jusqu’à 40 °C"
+   },
+   {
+    "exigence": 6,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 7,
+    "statut": "CONFORME",
+    "valeur_offerte": "-20 °C à +40 °C",
+    "page_offre": 1,
+    "citation": "Température ambiante jusqu’à 40 °C"
+   },
+   {
+    "exigence": 8,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 9,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 10,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "EXW Lyon",
+    "page_offre": 2,
+    "citation": "Incoterm EXW Lyon"
+   },
+   {
+    "exigence": 11,
+    "statut": "CONFORME",
+    "valeur_offerte": "6 à 8 semaines",
+    "page_offre": 2,
+    "citation": "Délai de livraison 6 à 8 semaines"
+   },
+   {
+    "exigence": 12,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Incoterm",
+    "valeur_exigee": "DDP Gent",
+    "valeur_offerte": "EXW Lyon",
+    "description": "L'offre ne respecte pas l'incoterm demandé.",
+    "exigence_rfq": "E10",
+    "page_offre": 2
+   }
+  ],
+  "resume": "L'offre de Nordwind Moteurs SA propose des moteurs asynchrones triphasés, mais ne répond pas aux exigences en termes de type, puissance et rendement. La protection IP55 est inférieure à la demande, et l'incoterm EXW Lyon n'est pas conforme au DDP Gent requis."
+ }
+}

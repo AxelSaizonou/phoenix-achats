@@ -1,0 +1,4 @@
+# PDF du lot de test : octets exacts (positions internes), jamais de conversion des fins de ligne
+*.pdf binary
+# Scripts shell : fins de ligne Unix même sur un poste Windows, sinon bash refuse de les lancer dans Docker (constaté le 18/11)
+*.sh text eol=lf

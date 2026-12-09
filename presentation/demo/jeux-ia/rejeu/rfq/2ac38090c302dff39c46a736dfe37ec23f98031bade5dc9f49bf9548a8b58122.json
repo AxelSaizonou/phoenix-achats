@@ -1,0 +1,15 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "notes": [
+   {
+    "critere": 78,
+    "note": 3,
+    "justification": "La puissance nominale est indiquée mais la vitesse de rotation est plus élevée que l'exigence (150 rpm contre 148 rpm).",
+    "page": 2,
+    "citation": "Lead time: 20 weeks ARO"
+   }
+  ]
+ }
+}

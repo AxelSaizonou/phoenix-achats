@@ -1,0 +1,46 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+
+# Secrets et configuration locale
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.aws/
+.ssh/
+
+# Fichiers générés et outils locaux
+*.tsbuildinfo
+.vite/
+.idea/
+.vscode/
+
+# Stockage local de développement (fichiers déposés) et environnement Python
+stockage-dev/
+.venv/
+__pycache__/
+
+# Claude Code : réglages et notes personnels, jamais versionnés
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Vidéos : jamais dans le dépôt. Rendus Remotion dans presentation/video/sortie/ ;
+# vidéos finies et références de tiers sur le poste (documents/phoenix-videos, documents/phoenix-inspiration)
+*.mp4
+*.mov
+*.webm
+*.mkv
+
+# Courriels bruts des réunions (liens de partage de l enregistrement, adresses personnelles) : jamais versionnés
+docs/reunions/sources/*.eml
+
+# Documents réels d’Orvaine (OneDrive, autorisés comme jeu de données le 22/11) : jamais dans git
+docs/sources/Doc Source Phoenix/
+presentation/demo/jeux-ia/resultats-ia.json

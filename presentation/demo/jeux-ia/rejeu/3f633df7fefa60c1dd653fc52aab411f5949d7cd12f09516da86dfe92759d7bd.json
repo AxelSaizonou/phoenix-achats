@@ -1,0 +1,134 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Boreal Controls Ltd\nFictitious company · Phoenix test set JEU-04",
+    "page": 1,
+    "citation": "From : Boreal Controls Ltd"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "BC-Q-1290",
+    "page": 1,
+    "citation": "Offer ref. : BC-Q-1290"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-09",
+    "page": 1,
+    "citation": "Date : 2026-10-09"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "51680.00",
+    "page": 2,
+    "citation": "Total price EUR 51,680.00"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Currency EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "DDP Gent",
+    "page": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "12 weeks",
+    "page": 2,
+    "citation": "Lead time 12 weeks"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "±1 mm",
+    "page_offre": 1,
+    "citation": "Level Radar 80 GHz, ±1 mm"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "CONFORME",
+    "valeur_offerte": "12",
+    "page_offre": 2,
+    "citation": "Radar level 80 GHz HART SIL2 12 EUR 2,390.00 EUR 28,680.00"
+   },
+   {
+    "exigence": 4,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 5,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "IP68",
+    "page_offre": 1,
+    "citation": "Ingress IP68"
+   },
+   {
+    "exigence": 6,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 7,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 8,
+    "statut": "CONFORME",
+    "valeur_offerte": "DDP Gent",
+    "page_offre": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "exigence": 9,
+    "statut": "CONFORME",
+    "valeur_offerte": "12 weeks",
+    "page_offre": 2,
+    "citation": "Lead time 12 weeks"
+   },
+   {
+    "exigence": 10,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "36 months",
+    "page_offre": 1,
+    "citation": "Warranty 36 months"
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Garantie",
+    "valeur_exigee": "24 mois",
+    "valeur_offerte": "36 mois",
+    "description": "La garantie offerte (36 mois) est plus longue que celle exigée (24 mois).",
+    "exigence_rfq": "E10. Garantie : 24 mois",
+    "page_offre": 1
+   }
+  ],
+  "resume": "L'offre de Boreal Controls Ltd propose 12 radars et 20 transmetteurs de pression, avec un prix total de 51680 EUR. Les délais sont conformes à l'exigence, mais la garantie est plus longue que demandée."
+ }
+}

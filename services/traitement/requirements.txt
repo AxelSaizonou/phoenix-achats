@@ -1,0 +1,12 @@
+psycopg[binary]==3.2.13
+# Lecture des PDF des offres, toujours dans un processus plafonné (lecture_pdf.py, MS-34) ; 5.9.0 avait 48 CVE (pip-audit du 13/11)
+pypdf==7.1.1
+# Lecture des datasheets Excel remplies (US-03), valeurs calculées seulement
+openpyxl==3.1.5
+# Production Azure seulement (STORAGE_MODE=azure) : lecture du stockage et du verdict Defender
+azure-storage-blob==12.23.1
+azure-identity==1.19.0
+# IA, offres scannées (IA_VISION_PAGES > 0) : pages rendues en images, envoyées au modèle (base v1.34, F9)
+pypdfium2==5.15.2
+# 13.0.0 : la 12.3.0 avait 42 failles connues (pip-audit de la CI locale, 29/11, MS-36) ; rendu dans le processus plafonné
+pillow==13.0.0

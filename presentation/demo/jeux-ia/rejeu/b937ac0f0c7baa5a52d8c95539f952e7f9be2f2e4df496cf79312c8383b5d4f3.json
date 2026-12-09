@@ -1,0 +1,141 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Kestrel Pompes SA",
+    "page": 1,
+    "citation": "À : Orvaine Industrie NV · Projects & Engineering Department\nDe : Kestrel Pompes SA"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "KP-2026-1407",
+    "page": 1,
+    "citation": "Réf. offre : KP-2026-1407"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-08",
+    "page": 1,
+    "citation": "Date : 08/10/2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "146700.00",
+    "page": 2,
+    "citation": "Prix total net 146 700,00 €"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Devise EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "DDP Gent",
+    "page": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "22 semaines",
+    "page": 2,
+    "citation": "Délai de livraison 22 semaines"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "CONFORME",
+    "valeur_offerte": "ISO 5199",
+    "page_offre": 1,
+    "citation": "Norme ISO 5199"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "CONFORME",
+    "valeur_offerte": "1 200 m³/h à 45 m",
+    "page_offre": 1,
+    "citation": "Débit / hauteur 1 200 m³/h à 45 m"
+   },
+   {
+    "exigence": 4,
+    "statut": "CONFORME",
+    "valeur_offerte": "45 m",
+    "page_offre": 1,
+    "citation": "Débit / hauteur 1 200 m³/h à 45 m"
+   },
+   {
+    "exigence": 5,
+    "statut": "CONFORME",
+    "valeur_offerte": "EN-GJS-400-15",
+    "page_offre": 1,
+    "citation": "Corps EN-GJS-400-15"
+   },
+   {
+    "exigence": 6,
+    "statut": "CONFORME",
+    "valeur_offerte": "Duplex 1.4462",
+    "page_offre": 1,
+    "citation": "Roue Duplex 1.4462"
+   },
+   {
+    "exigence": 7,
+    "statut": "CONFORME",
+    "valeur_offerte": "Mécanique, plan API 11",
+    "page_offre": 1,
+    "citation": "Garniture Mécanique, plan API 11"
+   },
+   {
+    "exigence": 8,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 9,
+    "statut": "CONFORME",
+    "valeur_offerte": "DDP Gent",
+    "page_offre": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "exigence": 10,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "22 semaines",
+    "page_offre": 2,
+    "citation": "Délai de livraison 22 semaines"
+   },
+   {
+    "exigence": 11,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Délai de livraison",
+    "valeur_exigee": "24 semaines",
+    "valeur_offerte": "22 semaines",
+    "description": "Le délai de livraison est inférieur à celui exigé.",
+    "exigence_rfq": "E10. Délai : 24 semaines",
+    "page_offre": 2
+   }
+  ],
+  "resume": "L'offre propose une pompe centrifuge horizontale ISO 5199 avec un débit de 1 200 m³/h à 45 m, un corps en fonte ductile EN-GJS-400-15 et une roue duplex 1.4462. La garantie est de 24 mois après la mise en service. Le prix total est de 146 700 € HT, avec livraison DDP Gent dans un délai de 22 semaines."
+ }
+}

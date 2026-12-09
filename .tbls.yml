@@ -1,0 +1,14 @@
+# Documentation du schéma générée par tbls (https://github.com/k1LoW/tbls, MIT) à partir d'une base neuve.
+# Régénérer : voir README (partie base de données). La CI refuse un schéma documenté qui ne correspond plus à la base.
+name: phoenix
+dsn: postgres://postgres@127.0.0.1:5432/phoenix?sslmode=disable
+docPath: architecture/schema
+format:
+  adjust: true
+er:
+  format: svg
+  comment: true
+include:
+  - phoenix.*
+exclude:
+  - phoenix.journal_*

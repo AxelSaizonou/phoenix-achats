@@ -1,0 +1,47 @@
+{
+  "name": "@phoenix/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:navigation": "node --test --test-concurrency=1 tests/navigation.e2e.test.mjs",
+    "test:espaces": "node --test --test-concurrency=1 tests/espaces.build.test.mjs",
+    "build:fournisseur": "tsc --noEmit && vite build --outDir dist/fournisseur --emptyOutDir",
+    "build:interne": "tsc --noEmit && vite build --outDir dist/interne --emptyOutDir",
+    "test:nomenclature": "node --test tests/nomenclature.test.mjs",
+    "test:montants": "node --test tests/montants.test.mjs",
+    "test:logique": "node --test tests/logique.unit.test.mjs",
+    "poids": "node scripts/poids-portail.mjs dist/interne dist/fournisseur",
+    "test:navigation:separes": "PHOENIX_PORTAIL_INTERNE=http://127.0.0.1:5174 PHOENIX_PORTAIL_FOURNISSEUR=http://127.0.0.1:5173 node --test --test-concurrency=1 tests/navigation.e2e.test.mjs",
+    "types:api": "openapi-typescript http://127.0.0.1:3002/api/docs/openapi.json -o src/api-schema.d.ts",
+    "test:xlsx": "node --test tests/xlsx.unit.test.mjs",
+    "test:formats": "node --test tests/formats.unit.test.mjs",
+    "test:surlignage": "node --test tests/surlignage.unit.test.mjs",
+    "test:langue": "node --test tests/langue.unit.test.mjs"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^4.30.0",
+    "@tabler/icons-react": "3.51.0",
+    "@tanstack/react-query": "5.107.1",
+    "@tanstack/react-table": "8.21.3",
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "axe-core": "4.14.0",
+    "openapi-typescript": "7.13.0",
+    "playwright-core": "1.56",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.0"
+  }
+}

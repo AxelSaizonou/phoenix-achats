@@ -1,0 +1,141 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Kestrel Ventilation SAS",
+    "page": 1,
+    "citation": "De : Kestrel Ventilation SAS"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "KV-OF-26-0931",
+    "page": 1,
+    "citation": "Réf. offre : KV-OF-26-0931"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-01",
+    "page": 1,
+    "citation": "Date : 01/10/2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "116900.00",
+    "page": 2,
+    "citation": "Prix total net 116 900,00 €"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Devise EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "DDP Gent",
+    "page": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "20 semaines",
+    "page": 2,
+    "citation": "Délai de livraison 20 semaines"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "CONFORME",
+    "valeur_offerte": "Ventilateur axial à tirage induit",
+    "page_offre": 1,
+    "citation": "Pales 6, GFRP"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "CONFORME",
+    "valeur_offerte": "6, en GFRP",
+    "page_offre": 1,
+    "citation": "Pales 6, GFRP"
+   },
+   {
+    "exigence": 4,
+    "statut": "CONFORME",
+    "valeur_offerte": "AISI 316L",
+    "page_offre": 1,
+    "citation": "Moyeu AISI 316L"
+   },
+   {
+    "exigence": 5,
+    "statut": "CONFORME",
+    "valeur_offerte": "Manuel",
+    "page_offre": 1,
+    "citation": "Calage Manuel"
+   },
+   {
+    "exigence": 6,
+    "statut": "CONFORME",
+    "valeur_offerte": "83 dB(A) à 1 m",
+    "page_offre": 1,
+    "citation": "Bruit 83 dB(A) à 1 m"
+   },
+   {
+    "exigence": 7,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 8,
+    "statut": "CONFORME",
+    "valeur_offerte": "RAL 5012",
+    "page_offre": 1,
+    "citation": "Couleur RAL 5012"
+   },
+   {
+    "exigence": 9,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 10,
+    "statut": "CONFORME",
+    "valeur_offerte": "20 semaines",
+    "page_offre": 2,
+    "citation": "Délai de livraison 20 semaines"
+   },
+   {
+    "exigence": 11,
+    "statut": "CONFORME",
+    "valeur_offerte": "24 mois après mise en service",
+    "page_offre": 1,
+    "citation": "Garantie 24 mois après mise en service"
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Quantité",
+    "valeur_exigee": "6 unités (1 par cellule)",
+    "valeur_offerte": null,
+    "description": "L'offre ne précise pas la quantité demandée.",
+    "exigence_rfq": "E2",
+    "page_offre": null
+   }
+  ],
+  "resume": "L'offre de Kestrel Ventilation SAS propose des ventilateurs axial à tirage induit avec 6 pales en GFRP, un moyeu en AISI 316L, un calage manuel et une puissance sonore inférieure à 85 dB(A). La couleur est RAL 5012. Les ventilateurs sont conformes aux normes ATEX II 3G Ex nA IIB T3 pour la zone 2. La garantie est de 24 mois après mise en service et le délai de livraison est de 20 semaines."
+ }
+}

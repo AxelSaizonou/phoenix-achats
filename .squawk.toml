@@ -1,0 +1,7 @@
+# Contrôle des migrations par Squawk (https://github.com/sbdchd/squawk, Apache-2.0), en CI sur les migrations nouvelles.
+# Règles écartées, avec leur raison :
+#  - prefer-robust-stmts : une migration ne s'exécute qu'une fois, dans une transaction, et reste inscrite dans
+#    phoenix.migration_appliquee (E-128) ; elle n'a pas à être relançable.
+#  - require-concurrent-index-creation : CREATE INDEX CONCURRENTLY est impossible dans une transaction, et les
+#    tables de Phoenix restent petites (quelques milliers de lignes par an).
+excluded_rules = ["prefer-robust-stmts", "require-concurrent-index-creation"]

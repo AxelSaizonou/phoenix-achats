@@ -1,0 +1,229 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Atlas Rotors BV",
+    "page": 1,
+    "citation": "From : Atlas Rotors BV"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "AR/DD/2026/77",
+    "page": 1,
+    "citation": "Offer ref. : AR/DD/2026/77"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-06",
+    "page": 1,
+    "citation": "Date : 2026-10-06"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "96480.00",
+    "page": 2,
+    "citation": "Total price EUR 96,480.00"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Currency EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "FCA Rotterdam",
+    "page": 2,
+    "citation": "Incoterm FCA Rotterdam"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "24 semaines",
+    "page": 2,
+    "citation": "Lead time 24 weeks"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "Permanent magnet direct drive (no gearbox)",
+    "page_offre": 1,
+    "citation": "Type Permanent magnet direct drive (no gearbox)"
+   },
+   {
+    "exigence": 2,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 3,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "140 kW",
+    "page_offre": 1,
+    "citation": "Rated power 140 kW"
+   },
+   {
+    "exigence": 4,
+    "statut": "A_PRECISER",
+    "valeur_offerte": "IE5 equivalent",
+    "page_offre": 1,
+    "citation": "Efficiency IE5 equivalent"
+   },
+   {
+    "exigence": 5,
+    "statut": "CONFORME",
+    "valeur_offerte": "400 V, 50 Hz, 3~",
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 6,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 7,
+    "statut": "CONFORME",
+    "valeur_offerte": "-25 °C to +50 °C",
+    "page_offre": 1,
+    "citation": "Ambient -25 °C to +50 °C"
+   },
+   {
+    "exigence": 8,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 9,
+    "statut": "A_PRECISER",
+    "valeur_offerte": "≤ 85 dB(A) à 1 m",
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 10,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "FCA Rotterdam",
+    "page_offre": 2,
+    "citation": "Incoterm FCA Rotterdam"
+   },
+   {
+    "exigence": 11,
+    "statut": "CONFORME",
+    "valeur_offerte": "24 semaines",
+    "page_offre": 2,
+    "citation": "Lead time 24 weeks"
+   },
+   {
+    "exigence": 12,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Type de moteur",
+    "valeur_exigee": "Moteur asynchrone triphasé à cage (squirrel-cage induction)",
+    "valeur_offerte": "Permanent magnet direct drive (no gearbox)",
+    "description": "Le type de moteur proposé est différent et ne correspond pas aux exigences.",
+    "exigence_rfq": "E1",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Puissance",
+    "valeur_exigee": "132 kW",
+    "valeur_offerte": "140 kW",
+    "description": "La puissance proposée est supérieure à celle exigée.",
+    "exigence_rfq": "E3",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Rendement",
+    "valeur_exigee": "IE4 selon IEC 60034-30-1",
+    "valeur_offerte": "IE5 equivalent",
+    "description": "Le rendement proposé est supérieur à celui exigé, mais le standard n'est pas identique.",
+    "exigence_rfq": "E4",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Protection",
+    "valeur_exigee": "IP56",
+    "valeur_offerte": null,
+    "description": "La protection proposée est absente de l'offre.",
+    "exigence_rfq": "E6",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Conditions ambiantes",
+    "valeur_exigee": "-20 °C à +45 °C, humidité 95 %",
+    "valeur_offerte": "-25 °C to +50 °C",
+    "description": "Les conditions ambiantes proposées ne couvrent pas l'intervalle de température et d'humidité exigé.",
+    "exigence_rfq": "E7",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Peinture",
+    "valeur_exigee": "C5-M, ≥ 200 µm DFT, RAL 5012",
+    "valeur_offerte": null,
+    "description": "La peinture proposée est absente de l'offre.",
+    "exigence_rfq": "E8",
+    "page_offre": 1
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Bruit",
+    "valeur_exigee": "≤ 85 dB(A) à 1 m",
+    "valeur_offerte": null,
+    "description": "Le niveau de bruit proposé est absente de l'offre.",
+    "exigence_rfq": "E9",
+    "page_offre": 2
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Incoterm",
+    "valeur_exigee": "DDP Gent",
+    "valeur_offerte": "FCA Rotterdam",
+    "description": "L'incoterm proposé est différent de celui exigé.",
+    "exigence_rfq": "E10",
+    "page_offre": 2
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Délai",
+    "valeur_exigee": "20 semaines après commande",
+    "valeur_offerte": "24 semaines",
+    "description": "Le délai de livraison proposé est supérieur à celui exigé.",
+    "exigence_rfq": "E11",
+    "page_offre": 2
+   },
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Garantie",
+    "valeur_exigee": "24 mois après mise en service ou 36 mois après livraison",
+    "valeur_offerte": "5 years on the drive",
+    "description": "La garantie proposée est différente de celle exigée.",
+    "exigence_rfq": "E12",
+    "page_offre": 1
+   }
+  ],
+  "resume": "L'offre propose un moteur permanent magnétique direct-axe avec refroidissement, une puissance supérieure à l'exigence et des conditions de fonctionnement différentes. Le délai de livraison est plus long que requis."
+ }
+}

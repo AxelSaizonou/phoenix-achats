@@ -1,0 +1,7 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "texte": "Les trois premières offres sont classées en fonction de leurs notes pondérées. Kestrel Pompes se classe première avec un score de 4,4/5 grâce à des notes maximales dans le rendement au point de fonctionnement et la conformité technique, ainsi que de bonnes notes dans les délais de livraison et le prix (total normalisé). Elmotec Industrie suit avec un score de 4,05/5, bénéficiant d'une note maximale en conformité technique et des notes élevées pour les matériaux et la marge de cavitation. Enfin, Atlas Rotors se classe troisième avec un score de 2,85/5, souffrant de notes basses dans presque tous les critères, notamment la conformité technique, le rendement au point de fonctionnement et les délais de livraison."
+ }
+}

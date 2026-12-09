@@ -1,0 +1,134 @@
+{
+ "modele": "qwen2.5:7b-instruct",
+ "enregistre_le": "2026-12-02",
+ "brut": {
+  "champs": [
+   {
+    "champ": "FOURNISSEUR",
+    "valeur": "Nordwind Instruments SA",
+    "page": 1,
+    "citation": "From : Nordwind Instruments SA"
+   },
+   {
+    "champ": "REFERENCE",
+    "valeur": "NWI-26-INST-0088",
+    "page": 1,
+    "citation": "Offer ref. : NWI-26-INST-0088"
+   },
+   {
+    "champ": "DATE_OFFRE",
+    "valeur": "2026-10-10",
+    "page": 1,
+    "citation": "Date : 10 October 2026"
+   },
+   {
+    "champ": "PRIX_TOTAL",
+    "valeur": "45280.00",
+    "page": 2,
+    "citation": "Total price EUR 45,280.00"
+   },
+   {
+    "champ": "DEVISE",
+    "valeur": "EUR",
+    "page": 2,
+    "citation": "Currency EUR"
+   },
+   {
+    "champ": "INCOTERM",
+    "valeur": "DDP Gent",
+    "page": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "champ": "DELAI",
+    "valeur": "10 semaines",
+    "page": 2,
+    "citation": "Lead time 10 weeks"
+   }
+  ],
+  "verifications": [
+   {
+    "exigence": 1,
+    "statut": "CONFORME",
+    "valeur_offerte": "Radar level transmitter 80 GHz HART, ±2 mm",
+    "page_offre": 1,
+    "citation": "Level Radar 80 GHz, 4-20 mA HART, ±2 mm"
+   },
+   {
+    "exigence": 2,
+    "statut": "CONFORME",
+    "valeur_offerte": "Pressure transmitter 0-16 bar HART, ±0.075 %",
+    "page_offre": 1,
+    "citation": "Pressure 0-16 bar, ±0.075 %"
+   },
+   {
+    "exigence": 3,
+    "statut": "CONFORME",
+    "valeur_offerte": "Radar level transmitter: 12, Pressure transmitter: 20",
+    "page_offre": 2,
+    "citation": "Description Qty Unit price Total\nRadar level transmitter 80 GHz HART, DN50 PN40 12 EUR 2,140.00 EUR 25,680.00\nPressure transmitter 0-16 bar HART, ±0.075 % 20 EUR 980.00 EUR 19,600.00"
+   },
+   {
+    "exigence": 4,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 5,
+    "statut": "CONFORME",
+    "valeur_offerte": "Ingress IP67",
+    "page_offre": 1,
+    "citation": "Ingress IP67"
+   },
+   {
+    "exigence": 6,
+    "statut": "ABSENT",
+    "valeur_offerte": null,
+    "page_offre": null,
+    "citation": null
+   },
+   {
+    "exigence": 7,
+    "statut": "CONFORME",
+    "valeur_offerte": "5-point calibration, EN 10204 3.1",
+    "page_offre": 1,
+    "citation": "Certificates 5-point calibration, EN 10204 3.1"
+   },
+   {
+    "exigence": 8,
+    "statut": "CONFORME",
+    "valeur_offerte": "DDP Gent",
+    "page_offre": 2,
+    "citation": "Incoterm DDP Gent"
+   },
+   {
+    "exigence": 9,
+    "statut": "NON_CONFORME",
+    "valeur_offerte": "10 semaines",
+    "page_offre": 2,
+    "citation": "Lead time 10 weeks"
+   },
+   {
+    "exigence": 10,
+    "statut": "CONFORME",
+    "valeur_offerte": "24 months",
+    "page_offre": 1,
+    "citation": "Warranty 24 months"
+   }
+  ],
+  "ecarts": [
+   {
+    "gravite": "MAJEUR",
+    "caracteristique": "Délai",
+    "valeur_exigee": "12 semaines",
+    "valeur_offerte": "10 semaines",
+    "description": "Le délai de livraison est inférieur à celui exigé.",
+    "exigence_rfq": "E9. Délai : 12 semaines",
+    "page_offre": 2
+   }
+  ],
+  "resume": "L'offre de Nordwind Instruments SA propose des radars et transmetteurs de pression avec les spécifications techniques requises, mais le délai de livraison est inférieur à celui demandé."
+ }
+}

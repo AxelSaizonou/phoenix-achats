@@ -1,0 +1,80 @@
+[
+  {
+    "fichier": "offre_1_anglais_propre.pdf",
+    "cas": "Offre propre en anglais, une page",
+    "attendu": {
+      "FOURNISSEUR": "Nordwind Moteurs GmbH",
+      "REFERENCE": "NM-2026-0117",
+      "DATE_OFFRE": "2026-10-12",
+      "PRIX_TOTAL": "88 400,00",
+      "DEVISE": "EUR",
+      "INCOTERM": "DDP Antwerpen",
+      "DELAI": "22 weeks ARO"
+    }
+  },
+  {
+    "fichier": "offre_2_francais.pdf",
+    "cas": "Offre en français (le symbole € ne passe pas par ce générateur latin-1 : devise écrite EUR)",
+    "attendu": {
+      "FOURNISSEUR": "Elmotec Industrie SA",
+      "REFERENCE": "EI-26-044",
+      "DATE_OFFRE": "14/10/2026",
+      "PRIX_TOTAL": "84 800,00",
+      "DEVISE": "EUR",
+      "INCOTERM": "DAP Anvers",
+      "DELAI": "26 semaines"
+    }
+  },
+  {
+    "fichier": "offre_3_prix_page_2.pdf",
+    "cas": "En-tête en page 1, total en page 2 (format anglo-saxon)",
+    "attendu": {
+      "FOURNISSEUR": "Voltara Drives Ltd",
+      "REFERENCE": "VD/2026/031",
+      "DATE_OFFRE": "09/10/2026",
+      "PRIX_TOTAL": "73,800.00",
+      "DEVISE": "EUR",
+      "INCOTERM": "FCA Hamburg",
+      "DELAI": "15 weeks"
+    }
+  },
+  {
+    "fichier": "offre_4_format_europeen.pdf",
+    "cas": "Montant 91.900,00 suivi de la devise ; forme juridique non reconnue (Ltda) ; délai en fourchette",
+    "attendu": {
+      "FOURNISSEUR": "Atlas Rotors Ltda",
+      "REFERENCE": "AR-PR-2026-12",
+      "DATE_OFFRE": "2026-10-20",
+      "PRIX_TOTAL": "91.900,00",
+      "DEVISE": "EUR",
+      "INCOTERM": "CIP Rotterdam",
+      "DELAI": "6-8 weeks ARO"
+    }
+  },
+  {
+    "fichier": "offre_5_piege_total.pdf",
+    "cas": "Un « total » de poids avant le prix ; date écrite en toutes lettres",
+    "attendu": {
+      "FOURNISSEUR": "Kestrel Pompes SAS",
+      "REFERENCE": "KP-2026-0503",
+      "DATE_OFFRE": "15 octobre 2026",
+      "PRIX_TOTAL": "69 900,00",
+      "DEVISE": "EUR",
+      "INCOTERM": "EXW Lyon",
+      "DELAI": "12 semaines"
+    }
+  },
+  {
+    "fichier": "offre_6_sans_texte.pdf",
+    "cas": "PDF sans couche texte (comme un scan) : rien ne doit être inventé",
+    "attendu": {
+      "FOURNISSEUR": null,
+      "REFERENCE": null,
+      "DATE_OFFRE": null,
+      "PRIX_TOTAL": null,
+      "DEVISE": null,
+      "INCOTERM": null,
+      "DELAI": null
+    }
+  }
+]
