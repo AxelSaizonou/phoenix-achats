@@ -1,6 +1,6 @@
 # Phoenix : application d'achats sur mesure
 
-> **In short (English).** Phoenix is a custom procurement application for an industrial engineering company: it brings the whole path of a component, from the request for quotation (RFQ) to the purchase order, into one secure tool, with a separate portal for suppliers. Stack: PostgreSQL 16 that enforces its own access rules (591 tested rules, row-level security, one database role per API), two NestJS APIs physically separated (employees and suppliers), two React portals, and a Python service that scans files and reads supplier offers (with an optional EU-hosted AI that suggests, never decides). Built in a four-person team from September to December 2026; the client and all data in this repository are fictitious.
+> **In short (English).** Phoenix is a custom procurement application for an industrial engineering company: it brings the whole path of a component, from the request for quotation (RFQ) to the purchase order, into one secure tool, with a separate portal for suppliers. Stack: PostgreSQL 16 that enforces its own access rules (591 tested rules, row-level security, one database role per API), two NestJS APIs physically separated (employees and suppliers), two React portals, and a Python service that scans files and reads supplier offers (with an optional EU-hosted AI that suggests, never decides). Built in a team from September to December 2026; the client and all data in this repository are fictitious.
 
 ## En une phrase
 
@@ -103,14 +103,13 @@ Les réponses d'IA enregistrées pour la proposition d'exigences (`presentation/
 
 ## Équipe
 
-Projet mené en équipe de quatre, de septembre à décembre 2026, pour un client industriel. Le nom du client, ses documents et ses données ne sont pas publiés : tout ce qui est ici est fictif.
+Projet mené en équipe, de septembre à décembre 2026, pour un client industriel. Le nom du client, ses documents et ses données ne sont pas publiés : tout ce qui est ici est fictif.
 
 | Personne | Rôle |
 |---|---|
 | Axel Saizonou | Data et développement : modèle de données et base PostgreSQL, API, portails, service de traitement, business case |
 | Samy | Cybersécurité : analyse de risques EBIOS RM, mesures de sécurité, contributions au service de traitement et à l'API |
 | Alexandre Mombanje | Cloud : architecture Azure, Terraform, déploiement (infrastructure non publiée) |
-| Souha Achour | Application : contributions à la base et aux portails |
 
 ## Droits
 

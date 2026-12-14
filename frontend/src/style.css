@@ -47,7 +47,7 @@ tr.choisi td{background:#f1f8f3}
 .card{grid-template-columns:minmax(0,1fr)}
 .login .right .card .dev select{border:1px solid #d7e0da;padding:9px;border-radius:6px;width:100%;min-width:0}
 /* Lisibilité (05/11, skill presentation-studio-axel, module lisibilité et audit sur rendu).
-   Mêmes teintes que la maquette de Souha, un peu plus foncées : tout texte atteint au moins 4,5:1
+   Mêmes teintes que la maquette d'origine, un peu plus foncées : tout texte atteint au moins 4,5:1
    (WCAG 2.2, mesuré) ; plus aucun texte informatif sous 11 px ; l'accent vert garde un seul sens. */
 :root{--muted:#5f6f75}                                          /* 3,8:1 → 5,2:1 sur blanc, 4,8:1 sur le fond */
 th{color:#5f6d6a;font-size:11px}                                /* 3,2:1 → 5,2:1 ; 10 → 11 px */
