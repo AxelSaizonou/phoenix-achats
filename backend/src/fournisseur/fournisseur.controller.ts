@@ -16,7 +16,7 @@ const NouvelleVersion = z.object({ est_finale: z.preprocess((v) => v === true ||
 const NouvellePiece = z.object({ type_piece: z.string().trim().min(1) });
 const FiltreFil = z.object({ canal: z.enum(['GENERAL', 'PRIVE']) });
 // Lot C (amélioration 13 du 20/11) : pièces obligatoires de la phase « offre » absentes de la dernière version. Seulement les
-// pièces demandées dans le dossier publié : jamais la complétude interne d’Orvaine (écarts techniques, E-08).
+// pièces demandées dans le dossier publié : jamais la complétude interne de Bômi (écarts techniques, E-08).
 const PIECES_MANQUANTES = `(CASE WHEN o.offre_id IS NULL THEN NULL ELSE (SELECT count(*) FROM v_piece_exigee_publiee pe JOIN type_piece tp USING (type_piece)
     WHERE pe.rfq_id = r.rfq_id AND tp.sens = 'DEMANDEE' AND pe.type_piece <> 'OFFRE' AND pe.obligatoire AND COALESCE(pe.phase, 'OFFRE') = 'OFFRE'
       AND NOT EXISTS (SELECT 1 FROM piece_offre po WHERE po.version_id = derniere_version(o.offre_id) AND po.type_piece = pe.type_piece)) END)`;
@@ -44,9 +44,9 @@ const RevisionCorrigeeFou = z.object({ indice_revision: texte(1, 10), commentair
  *  des lignes) ; le filtre sur la visibilité et l'organisation est répété ici, au cas où l'API tournerait sous un autre rôle. */
 const NB_COMMENTAIRES = (doc: string, fou: string) =>
   `(SELECT count(*) FROM v_commentaires_document vc WHERE vc.document_id = ${doc} AND vc.visibilite = 'FOURNISSEUR' AND vc.fournisseur_id = ${fou})`;
-/** Nom montré au fournisseur : ses collègues par leur nom, Orvaine sous son nom d'entreprise (jamais le nom d'un employé). */
+/** Nom montré au fournisseur : ses collègues par leur nom, Bômi sous son nom d'entreprise (jamais le nom d'un employé). */
 const AUTEUR_VU = (alias: string, fou: string) =>
-  `CASE WHEN ${alias}.organisation_id = ${fou} THEN trim(coalesce(${alias}.prenom || ' ', '') || ${alias}.nom) ELSE 'Orvaine Industrie' END`;
+  `CASE WHEN ${alias}.organisation_id = ${fou} THEN trim(coalesce(${alias}.prenom || ' ', '') || ${alias}.nom) ELSE 'Bômi Industrie' END`;
 
 /**
  * Portail fournisseur (E-08, R-DEV-05). Un fournisseur ne voit que les consultations où son compte
@@ -84,7 +84,7 @@ export class FournisseurController {
     return this.db.tx(u.id, async (tx) => {
       const lignes = await tx.query(
         `SELECT i.invitation_id, i.statut AS statut_invitation, r.rfq_id, r.numero_rfq, r.statut AS statut_rfq, r.date_limite, (now() > r.date_limite) AS date_limite_passee,
-                pk.nom AS package_nom, pk.code_package, 'Orvaine Industrie' AS acheteur,
+                pk.nom AS package_nom, pk.code_package, 'Bômi Industrie' AS acheteur,
                 (SELECT count(*) FROM v_dossier_rfq_publie rd WHERE rd.rfq_id = r.rfq_id) AS nb_pieces,
                 o.offre_id, CASE WHEN o.statut = 'NON_RETENUE' AND r.statut <> 'ATTRIBUEE' THEN 'DEPOSEE' ELSE o.statut END AS statut_offre,
                 (SELECT max(numero) FROM version_offre v WHERE v.offre_id = o.offre_id) AS derniere_version,
@@ -268,7 +268,7 @@ export class FournisseurController {
   messages(@Moi() u: Utilisateur, @Param('id', Id) rfqId: number, @Filtres(FiltreFil) f: z.infer<typeof FiltreFil>) {
     return this.db.tx(u.id, async (tx) => {
       await this.acces(tx, u, rfqId, f.canal === 'PRIVE' ? 'MSG_PRIVE' : 'RFQ_CONSULTER');
-      // v1.30 · non_lus : messages d’Orvaine pas encore lus par ce compte (le portail marque ensuite le fil lu)
+      // v1.30 · non_lus : messages de Bômi pas encore lus par ce compte (le portail marque ensuite le fil lu)
       const nonLus = async (canal: string, offre: number | null) => Number((await tx.one(`SELECT messages_non_lus($1, $2, $3) AS n`, [rfqId, canal, offre]))!.n);
       if (f.canal === 'GENERAL') return { messages: await lireFil(tx, rfqId, 'GENERAL', null), ecriture: false, non_lus: await nonLus('GENERAL', null) };
       const offre = await this.offreDe(tx, u, rfqId);
@@ -353,7 +353,7 @@ export class FournisseurController {
   @Idempotent()
   @Post('commandes/:id/documents')
   @Televersement({ reference: { type: 'string', description: 'facultative : générée par la base si absente (E-97)' }, titre: { type: 'string', obligatoire: true }, famille: { type: 'string', obligatoire: true }, indice_revision: { type: 'string', obligatoire: true }, commentaire: { type: 'string' } })
-  @ApiOperation({ summary: 'Déposer un document final (manuel O&M, certificats, plans…) : « à vérifier » par l’ingénieur Orvaine' })
+  @ApiOperation({ summary: 'Déposer un document final (manuel O&M, certificats, plans…) : « à vérifier » par l’ingénieur Bômi' })
   documentFinal(@Moi() u: Utilisateur, @Param('id', Id) commandeId: number, @Corps(DocumentFinal) c: z.infer<typeof DocumentFinal>, @UploadedFile() f: FichierRecu) {
     this.fichiers.verifierTaille(f);
     return this.db.tx(u.id, async (tx) => {
@@ -417,7 +417,7 @@ export class FournisseurController {
   }
 
   @Get('documents/:id/commentaires')
-  @ApiOperation({ summary: 'Commentaires du fournisseur sur un document de son portail, avec leurs réponses ; ni les commentaires internes d’Orvaine, ni ceux d’un autre fournisseur' })
+  @ApiOperation({ summary: 'Commentaires du fournisseur sur un document de son portail, avec leurs réponses ; ni les commentaires internes de Bômi, ni ceux d’un autre fournisseur' })
   commentaires(@Moi() u: Utilisateur, @Param('id', Id) documentId: number) {
     return this.db.tx(u.id, async (tx) => {
       await this.monDocument(tx, u, documentId);
@@ -448,7 +448,7 @@ export class FournisseurController {
   @Idempotent()
   @Post('documents/:id/commentaires')
   @DocCorps(CommentaireFournisseur)
-  @ApiOperation({ summary: 'Ouvrir un commentaire sur une révision qu’il voit (pièce du dossier de sa consultation, document de sa commande) ; lu par Orvaine et lui seul' })
+  @ApiOperation({ summary: 'Ouvrir un commentaire sur une révision qu’il voit (pièce du dossier de sa consultation, document de sa commande) ; lu par Bômi et lui seul' })
   commenter(@Moi() u: Utilisateur, @Param('id', Id) documentId: number, @Corps(CommentaireFournisseur) c: z.infer<typeof CommentaireFournisseur>) {
     return this.db.tx(u.id, async (tx) => {
       await this.monDocument(tx, u, documentId);
@@ -467,7 +467,7 @@ export class FournisseurController {
   @Idempotent()
   @Post('commentaires/:id/reponses')
   @DocCorps(ReponseFournisseur)
-  @ApiOperation({ summary: 'Répondre dans un de ses fils de commentaires ; la correction, la validation et la clôture restent à Orvaine' })
+  @ApiOperation({ summary: 'Répondre dans un de ses fils de commentaires ; la correction, la validation et la clôture restent à Bômi' })
   repondreCommentaire(@Moi() u: Utilisateur, @Param('id', Id) commentaireId: number, @Corps(ReponseFournisseur) c: z.infer<typeof ReponseFournisseur>) {
     return this.db.tx(u.id, async (tx) => {
       const com = await tx.one(
@@ -487,7 +487,7 @@ export class FournisseurController {
   @Idempotent()
   @Post('commentaires/:id/revision-corrigee')
   @Televersement({ indice_revision: { type: 'string', obligatoire: true }, commentaire: { type: 'string', description: 'complément à la note « Corrige le commentaire n° … »' } })
-  @ApiOperation({ summary: 'Déposer, depuis un fil de commentaire, la révision corrigée de son document final : la note de la révision cite le commentaire, une réponse le signale à Orvaine, qui déclare et valide la correction' })
+  @ApiOperation({ summary: 'Déposer, depuis un fil de commentaire, la révision corrigée de son document final : la note de la révision cite le commentaire, une réponse le signale à Bômi, qui déclare et valide la correction' })
   revisionCorrigee(@Moi() u: Utilisateur, @Param('id', Id) commentaireId: number, @Corps(RevisionCorrigeeFou) c: z.infer<typeof RevisionCorrigeeFou>, @UploadedFile() f: FichierRecu) {
     this.fichiers.verifierTaille(f);
     return this.db.tx(u.id, async (tx) => {
@@ -497,16 +497,16 @@ export class FournisseurController {
         [commentaireId, u.organisationId],
       );
       if (!com) throw new NotFoundException('Commentaire introuvable.');
-      // Seulement sur ses propres documents finaux : les pièces du dossier RFQ appartiennent à Orvaine
-      if (!com.commande_id) throw new ForbiddenException('Révision réservée à vos documents finaux : les pièces du dossier appartiennent à Orvaine.');
-      if (!['OUVERT', 'REPONDU'].includes(com.statut)) throw new ConflictException('Commentaire déjà traité ou clos par Orvaine.');
+      // Seulement sur ses propres documents finaux : les pièces du dossier RFQ appartiennent à Bômi
+      if (!com.commande_id) throw new ForbiddenException('Révision réservée à vos documents finaux : les pièces du dossier appartiennent à Bômi.');
+      if (!['OUVERT', 'REPONDU'].includes(com.statut)) throw new ConflictException('Commentaire déjà traité ou clos par Bômi.');
       const cmd = await this.maCommande(tx, u, com.commande_id);
       await this.acces(tx, u, cmd.rfq_id, 'DOC_FINAL_DEPOSER');
       const note = `Corrige le commentaire n° ${commentaireId}${c.commentaire ? ` : ${c.commentaire}` : ''}`;
       const rv = await this.revision(tx, com.document_id, { indice_revision: c.indice_revision, commentaire: note }, f);
-      // La réponse arrive dans « Mes tâches » de l'ING et du PM ; la déclaration « corrigé » reste à Orvaine (règle de la base)
+      // La réponse arrive dans « Mes tâches » de l'ING et du PM ; la déclaration « corrigé » reste à Bômi (règle de la base)
       await tx.query(`INSERT INTO reponse_commentaire (commentaire_id, projet_id, texte, auteur_id) VALUES ($1, 0, $2, 0)`,
-        [commentaireId, `Révision ${rv!.indice_revision} déposée pour corriger ce commentaire${c.commentaire ? ` : ${c.commentaire}` : ''}. À confirmer par Orvaine.`]);
+        [commentaireId, `Révision ${rv!.indice_revision} déposée pour corriger ce commentaire${c.commentaire ? ` : ${c.commentaire}` : ''}. À confirmer par Bômi.`]);
       return { ...rv, note };
     });
   }

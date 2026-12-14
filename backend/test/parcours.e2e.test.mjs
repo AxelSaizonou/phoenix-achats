@@ -33,7 +33,7 @@ test('1. Projet : créé par le PM (qui en devient PM), refusé à l’ING, aute
   const p = await appel('POST', '/interne/projets', t.pm, { code_projet: 'SAISI-IGNORE', nom: 'Projet d’essai E2E', client_id: clients[0].organisation_id, cree_par: 999 });
   etat.projet = p.projet_id;
   etat.code = p.code_projet;
-  assert.match(p.code_projet, /^ORV-\d{4}-\d{3,}$/, 'code projet généré par la base (E-97), valeur envoyée ignorée');
+  assert.match(p.code_projet, /^BMI-\d{4}-\d{3,}$/, 'code projet généré par la base (E-97), valeur envoyée ignorée');
   const fiche = await appel('GET', `/interne/projets/${p.projet_id}`, t.pm);
   assert.equal(fiche.mon_role, 'PM');
   assert.equal(fiche.projet.cree_par_nom, 'Michael Jackson', 'auteur = compte du jeton, pas la valeur envoyée');
@@ -69,7 +69,7 @@ test('3. Package, budget, panel, composants, alias, exigences', async () => {
   const pkReserve = await appel('POST', `/interne/projets/${etat.projet}/packages`, t.pm, { type_package: 'PMP', nom: 'Pompes (réserve, test E-98)' });
   const sansTag = await appel('POST', `/interne/packages/${pkReserve.package_id}/composants`, t.ing, { designation: 'Pompe de réserve, tag client à venir', type_composant: 'POMPE' });
   assert.equal(sansTag.tag ?? null, null, 'composant créé sans tag (E-98)');
-  assert.match(sansTag.reference, /^ORV-\d{4}-\d{3,}-PMP-\d{2,}-\d{3,}$/, 'référence générée (E-97)');
+  assert.match(sansTag.reference, /^BMI-\d{4}-\d{3,}-PMP-\d{2,}-\d{3,}$/, 'référence générée (E-97)');
   etat.k1 = k1.composant_id;
   assert.equal(k1.reference, `${etat.code}-MOT-01-001`, 'référence composant générée (E-97)');
   etat.k2 = k2.composant_id;
@@ -96,7 +96,7 @@ test('3. Package, budget, panel, composants, alias, exigences', async () => {
 
 test('4. Documents : dépôt en quarantaine, validation en 3 étapes et 3 personnes', async () => {
   const ds = await appel('POST', `/interne/projets/${etat.projet}/documents`, t.ing, formulaire(
-    { reference: `ORV-DS-${S}-M-001`, titre: 'Motor datasheet', famille: 'DS', package_id: etat.package, indice_revision: '1', statut_doc: 'IFC', composant_ids: `${etat.k1},${etat.k2}` },
+    { reference: `BMI-DS-${S}-M-001`, titre: 'Motor datasheet', famille: 'DS', package_id: etat.package, indice_revision: '1', statut_doc: 'IFC', composant_ids: `${etat.k1},${etat.k2}` },
     { nom: 'DS_r1.xlsx', contenu: xlsx('DS ' + S) },
   ));
   etat.dsRev = ds.revision_id;
@@ -104,7 +104,7 @@ test('4. Documents : dépôt en quarantaine, validation en 3 étapes et 3 person
   assert.match(ds.reference, new RegExp(`^${etat.code}-MOT-01-\\d{3}-DS$`), 'référence attribuée par la base (E-125)');
   assert.match(ds.chemin_stockage, new RegExp(`^${etat.code.toLowerCase()}/mot-01/doc/${etat.code.toLowerCase()}-mot-01-\\d{3}-ds/rev-1/[0-9a-f]{64}\\.xlsx$`), 'adresse calculée par la base');
   const fiche = await appel('GET', `/interne/documents/${ds.document_id}`, t.ing);
-  assert.ok(fiche.references.some((r) => r.valeur === `ORV-DS-${S}-M-001` && r.type_reference === 'HISTORIQUE'), 'ancienne référence gardée (E-125)');
+  assert.ok(fiche.references.some((r) => r.valeur === `BMI-DS-${S}-M-001` && r.type_reference === 'HISTORIQUE'), 'ancienne référence gardée (E-125)');
   const lettre = await appel('POST', `/interne/projets/${etat.projet}/documents`, t.ing, formulaire(
     { titre: 'Lettre RFQ', famille: 'RFQ', package_id: etat.package, indice_revision: '1' },
     { nom: 'Lettre_RFQ.pdf', contenu: pdf([['Lettre RFQ ' + S]]) },
@@ -334,7 +334,7 @@ test('7 ter. Documents de Phoenix cités dans la messagerie (base v1.27, E-154) 
   assert.ok(hors.statut >= 400 && hors.statut < 500 && /dossier RFQ publié/.test(hors.message), `fournisseur : document interne refusé par la base (${hors.statut} ${hors.message})`);
   const apres = await appel('GET', `/fournisseur/consultations/${etat.rfq}/messages?canal=PRIVE`, t.fouA);
   assert.ok(!apres.messages.some((x) => x.contenu === `Refusé ${S}`), 'refus : le message n’est pas enregistré non plus');
-  // Orvaine : la grille interne ne part pas dans le canal général, mais se cite dans le canal interne
+  // Bômi : la grille interne ne part pas dans le canal général, mais se cite dans le canal interne
   const gen = await refus('POST', `/interne/rfq/${etat.rfq}/messages`, t.ing, formulaire({ canal: 'GENERAL', contenu: `Annonce ${S}`, citations: JSON.stringify([{ revision_id: note.revision_id }]) }));
   assert.ok(gen.statut >= 400 && gen.statut < 500, 'général : document interne refusé');
   const fils = await appel('GET', `/interne/rfq/${etat.rfq}/fils`, t.ing);
@@ -350,7 +350,7 @@ test('7 quater. Commentaires de document ouverts au fournisseur (base v1.31, N49
   const doc = pieceA.document_id;
   assert.ok(doc, 'dossier : identifiant du document de chaque pièce');
   assert.equal(Number(pieceA.nb_commentaires), 0, 'dossier : nombre de commentaires du fournisseur');
-  // Orvaine : la base propose les fournisseurs qui voient la révision (dossier publié de leur consultation)
+  // Bômi : la base propose les fournisseurs qui voient la révision (dossier publié de leur consultation)
   const proposes = await appel('GET', `/interne/revisions/${etat.lettreRev}/fournisseurs`, t.ing);
   assert.deepEqual(proposes.map((f) => Number(f.fournisseur_id)).sort(), [etat.fouA, etat.fouB].sort(), 'fournisseurs proposés : les deux invités');
   assert.equal((await refus('GET', `/interne/revisions/${etat.lettreRev}/fournisseurs`, t.sav)).statut, 403, 'SAV : ne choisit pas de fournisseur (fil tenu par l’ING et le PM)');
@@ -362,10 +362,10 @@ test('7 quater. Commentaires de document ouverts au fournisseur (base v1.31, N49
   assert.equal(pourA.visibilite, 'FOURNISSEUR');
   await appel('POST', `/interne/documents/${doc}/commentaires`, t.ing, { revision_id: etat.lettreRev, texte: `Note interne sur A ${S}` });
 
-  // Fournisseur A : son seul fil, Orvaine sous son nom d'entreprise, aucun champ interne
+  // Fournisseur A : son seul fil, Bômi sous son nom d'entreprise, aucun champ interne
   const vuA = await appel('GET', `/fournisseur/documents/${doc}/commentaires`, t.fouA);
   assert.equal(vuA.commentaires.length, 1, 'A : seulement le commentaire ouvert pour lui');
-  assert.equal(vuA.commentaires[0].ouvert_par_nom, 'Orvaine Industrie', 'A : jamais le nom de l’employé');
+  assert.equal(vuA.commentaires[0].ouvert_par_nom, 'Bômi Industrie', 'A : jamais le nom de l’employé');
   assert.deepEqual(vuA.revisions.map((r) => r.revision_id), [etat.lettreRev], 'A : seulement la révision publiée');
   const brutA = JSON.stringify(vuA);
   assert.doesNotMatch(brutA, /Note interne|Gims|visibilite|fournisseur_id|motif|corrige|a_verifier|en_vigueur/i, 'A : ni commentaire interne, ni nom, ni champ interne');
@@ -377,8 +377,8 @@ test('7 quater. Commentaires de document ouverts au fournisseur (base v1.31, N49
   await appel('POST', `/fournisseur/commentaires/${pourA.commentaire_id}/reponses`, t.fouA, { texte: `Livraison en 15 semaines ${S}` });
   const fil = (await appel('GET', `/interne/documents/${doc}/commentaires`, t.ing)).find((c) => c.commentaire_id === pourA.commentaire_id);
   assert.equal(fil.statut, 'REPONDU');
-  assert.equal(fil.fournisseur_nom, 'Nordwind Moteurs', 'Orvaine : fournisseur du fil');
-  assert.equal(fil.reponses[0].auteur_fournisseur, true, 'Orvaine : réponse marquée comme venant du fournisseur');
+  assert.equal(fil.fournisseur_nom, 'Nordwind Moteurs', 'Bômi : fournisseur du fil');
+  assert.equal(fil.reponses[0].auteur_fournisseur, true, 'Bômi : réponse marquée comme venant du fournisseur');
   const tachesIng = await appel('GET', '/interne/taches', t.ing);
   assert.ok(tachesIng.some((x) => x.titre === 'Lire la réponse du fournisseur' && x.detail.startsWith('Nordwind Moteurs · Lettre RFQ (') && x.lien === `/documents/${doc}#commentaires`), 'ING : réponse du fournisseur dans « Mes tâches », document nommé en clair, code entre parenthèses (N45)');
   // A ouvre son propre commentaire : la base impose la visibilité FOURNISSEUR et son organisation
@@ -393,12 +393,12 @@ test('7 quater. Commentaires de document ouverts au fournisseur (base v1.31, N49
   const sien = vuA2.commentaires.find((c) => c.commentaire_id === deA.commentaire_id);
   assert.equal(sien.ouvert_par_vous, true);
   assert.equal(sien.statut, 'REPONDU');
-  assert.equal(sien.reponses[0].auteur, 'Orvaine Industrie');
+  assert.equal(sien.reponses[0].auteur, 'Bômi Industrie');
   assert.equal(sien.reponses[0].de_vous, false);
   assert.doesNotMatch(JSON.stringify(vuA2), /Jackson|Gims/, 'A : aucun nom d’employé');
   assert.equal(Number((await appel('GET', `/fournisseur/consultations/${etat.rfq}`, t.fouA)).dossier.find((p) => p.revision_id === etat.lettreRev).nb_commentaires), 2, 'A : compteur du dossier');
   assert.equal(Number((await appel('GET', `/fournisseur/consultations/${etat.rfq}`, t.fouB)).dossier.find((p) => p.revision_id === etat.lettreRev).nb_commentaires), 0, 'B : compteur à zéro');
-  // Hors de son portail : le document interne du projet n'existe pas pour lui ; la clôture reste à Orvaine
+  // Hors de son portail : le document interne du projet n'existe pas pour lui ; la clôture reste à Bômi
   const noteInterne = (await appel('GET', `/interne/projets/${etat.projet}/documents`, t.ing)).find((d) => d.titre === `Grille interne d’analyse ${S}`);
   assert.equal((await refus('GET', `/fournisseur/documents/${noteInterne.document_id}/commentaires`, t.fouA)).statut, 404, 'document interne : introuvable');
   assert.equal((await refus('POST', `/fournisseur/documents/${noteInterne.document_id}/commentaires`, t.fouA, { revision_id: noteInterne.revision_id ?? etat.lettreRev, texte: 'x' })).statut, 404);
@@ -551,13 +551,13 @@ test('11. Documents finaux du fournisseur, vérification ING, SAV', async () => 
   assert.equal((await refus('GET', `/interne/commandes/${etat.commande}/fichier`, t.sav)).statut >= 400, true);
 
   // N61 (Axel, 27/11) : le fournisseur dépose, depuis un fil de commentaire, la révision corrigée de SON document final ;
-  // la note cite le commentaire, une réponse le signale à Orvaine, qui déclare puis valide la correction (quatre yeux)
+  // la note cite le commentaire, une réponse le signale à Bômi, qui déclare puis valide la correction (quatre yeux)
   const fichierPdf = (nom, texte) => ({ nom, contenu: pdf([[texte]]) });
   const d2 = await appel('POST', `/fournisseur/commandes/${etat.commande}/documents`, t.fouA, formulaire({ titre: 'Certificat matière', famille: 'OM', indice_revision: '0' }, fichierPdf('Cert_0.pdf', 'Certificat')));
   const cm = await appel('POST', `/interne/documents/${d2.document_id}/commentaires`, t.ing, { revision_id: d2.revision_id, texte: `Nuance des roues absente ${S}`, visibilite: 'FOURNISSEUR', fournisseur_id: etat.fouA });
-  assert.equal((await refus('POST', `/interne/commentaires/${cm.commentaire_id}/revision-corrigee`, t.ing, formulaire({ indice_revision: '1' }, fichierPdf('x.pdf', 'x')))).statut, 409, 'Orvaine ne dépose pas la révision d’un document du fournisseur');
+  assert.equal((await refus('POST', `/interne/commentaires/${cm.commentaire_id}/revision-corrigee`, t.ing, formulaire({ indice_revision: '1' }, fichierPdf('x.pdf', 'x')))).statut, 409, 'Bômi ne dépose pas la révision d’un document du fournisseur');
   assert.equal((await refus('POST', `/fournisseur/commentaires/${cm.commentaire_id}/revision-corrigee`, t.fouB, formulaire({ indice_revision: '1' }, fichierPdf('x.pdf', 'x')))).statut, 404, 'B : commentaire introuvable');
-  assert.equal((await refus('POST', `/fournisseur/commentaires/${etat.comDossier}/revision-corrigee`, t.fouA, formulaire({ indice_revision: '9' }, fichierPdf('x.pdf', 'x')))).statut, 403, 'pièce du dossier : elle appartient à Orvaine');
+  assert.equal((await refus('POST', `/fournisseur/commentaires/${etat.comDossier}/revision-corrigee`, t.fouA, formulaire({ indice_revision: '9' }, fichierPdf('x.pdf', 'x')))).statut, 403, 'pièce du dossier : elle appartient à Bômi');
   const rc = await appel('POST', `/fournisseur/commentaires/${cm.commentaire_id}/revision-corrigee`, t.fouA, formulaire({ indice_revision: '1', commentaire: 'nuance 1.4517 ajoutée' }, fichierPdf('Cert_1.pdf', 'Certificat 1.4517')));
   assert.equal(rc.note, `Corrige le commentaire n° ${cm.commentaire_id} : nuance 1.4517 ajoutée`, 'note de la révision');
   const fil = (await appel('GET', `/interne/documents/${d2.document_id}/commentaires`, t.ing)).find((x) => x.commentaire_id === cm.commentaire_id);
@@ -603,7 +603,7 @@ test('12. Journal : PM oui, SAV et ING non ; lectures journalisées ; pas d’e-
 });
 
 test('13. Quarantaine : fichier EICAR rejeté, jamais téléchargeable', async () => {
-  const d = await appel('POST', `/interne/projets/${etat.projet}/documents`, t.ing, formulaire({ reference: `ORV-EICAR-${S}`, titre: 'Essai antivirus', famille: 'AUTRE', indice_revision: '0' }, { nom: 'eicar.pdf', contenu: pdfEicar() }));
+  const d = await appel('POST', `/interne/projets/${etat.projet}/documents`, t.ing, formulaire({ reference: `BMI-EICAR-${S}`, titre: 'Essai antivirus', famille: 'AUTRE', indice_revision: '0' }, { nom: 'eicar.pdf', contenu: pdfEicar() }));
   traitement();
   const doc = await appel('GET', `/interne/documents/${d.document_id}`, t.ing);
   assert.equal(doc.revisions[0].statut_antivirus, 'REJETE');

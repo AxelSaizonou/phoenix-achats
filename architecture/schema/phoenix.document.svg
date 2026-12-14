@@ -76,7 +76,7 @@
 <text text-anchor="start" x="325.78" y="-405.8" font-family="Arial Bold" font-size="18.00">phoenix.projet</text>
 <text text-anchor="start" x="430.25" y="-405.8" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="461.37" y="-405.8" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="139.92" y="-391.4" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. ORV&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
+<text text-anchor="start" x="139.92" y="-391.4" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. BMI&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
 <polygon fill="none" stroke="black" points="132.92,-351.2 132.92,-382 747.6,-382 747.6,-351.2 132.92,-351.2"/>
 <text text-anchor="start" x="139.92" y="-363.4" font-family="Arial" font-size="14.00">projet_id </text>
 <text text-anchor="start" x="197.51" y="-363.4" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
@@ -199,7 +199,7 @@
 <text text-anchor="start" x="1844.8" y="-298" font-family="Arial Bold" font-size="18.00">phoenix.niveau_classification</text>
 <text text-anchor="start" x="2059.23" y="-298" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="2090.35" y="-298" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="1785.12" y="-283.6" font-family="Arial" font-size="14.00" fill="#333333">Liste contrôlée : 4 niveaux Orvaine PMT&#45;IS&#45;TEM&#45;008 (P&#45;05), avec leur rang</text>
+<text text-anchor="start" x="1785.12" y="-283.6" font-family="Arial" font-size="14.00" fill="#333333">Liste contrôlée : 4 niveaux Bômi PMT&#45;IS&#45;TEM&#45;008 (P&#45;05), avec leur rang</text>
 <polygon fill="none" stroke="black" points="1778.12,-243.4 1778.12,-274.2 2250.41,-274.2 2250.41,-243.4 1778.12,-243.4"/>
 <text text-anchor="start" x="1785.12" y="-255.6" font-family="Arial" font-size="14.00">code </text>
 <text text-anchor="start" x="1819.37" y="-255.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
@@ -409,7 +409,7 @@
 <text text-anchor="start" x="1435.79" y="-1749.6" font-family="Arial Bold" font-size="18.00">phoenix.alias_composant</text>
 <text text-anchor="start" x="1618.25" y="-1749.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="1649.36" y="-1749.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="1083.89" y="-1735.2" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
+<text text-anchor="start" x="1083.89" y="-1735.2" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
 <polygon fill="none" stroke="black" points="1076.89,-1695 1076.89,-1725.8 2101.64,-1725.8 2101.64,-1695 1076.89,-1695"/>
 <text text-anchor="start" x="1083.89" y="-1707.2" font-family="Arial" font-size="14.00">alias_id </text>
 <text text-anchor="start" x="1135.25" y="-1707.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

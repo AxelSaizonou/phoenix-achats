@@ -1,10 +1,10 @@
 -- =============================================================================
 -- PROJET PHOENIX · Base de données du MVP V1 · PostgreSQL 16 · version 1.40
--- Fichier : Phoenix_BDD_v1.41.sql · Livrable 4 · Pôle Data, groupe 1 · 05/12/2026 (v1.41 : l'IA dans le MVP1, usage 2, E-172 : exigences proposées par l'IA depuis une datasheet PDF d’Orvaine, chacune avec la phrase lue et sa page, à vérifier par l'ING ou le PM ; RFQ non publiable tant qu'une exigence de l'IA n'est pas vérifiée ; migration 0029 · v1.40 : modifier Word et Excel dans Phoenix, R-07, E-182 : sessions d'édition en ligne dans l'éditeur intégré (OnlyOffice), à plusieurs, SharePoint abandonné le 03/12, une session ouverte par document, figée en nouvelle révision ou abandonnée ; migration 0028 · v1.39 : projets CONFIDENTIAL acceptés pour l'IA hébergée en UE (Azure OpenAI), E-184 (accord oral d’Orvaine à la réunion du 29/11, confirmation écrite demandée) ; SECRET toujours refusé ; migration 0027 · v1.38 : habilitation Secret du PM, E-181 : le plafond du PM rejoint celui de l'ING (SECRET) sur les 18 droits où il était CONFIDENTIAL ; l'habilitation de la personne (E-146) reste exigée · v1.37 : circuit de validation d'un document technique, N58 : vérification par le responsable technique du projet, un ING désigné par le PM, approbation par le PM seul, taux d'approbation au premier passage · v1.36 : l'IA dans le MVP1, E-172 et E-173 : projet CONFIDENTIAL jamais envoyé à l'IA hébergée tant qu’Orvaine n'a pas répondu, notes proposées par l'IA rangées à part de la notation (le traitement n'écrit jamais une note), explication du classement calculé, dite périmée si une note change, demandes par l'ING ou le PM dans la file de travaux, rien pour l'API fournisseur ; migration 0024 · v1.35 : fin de session après inactivité décidée par la base (E-170) : 30 min, 15 pour l'ADM, vérifiée à chaque appel de l'API, seule une nouvelle connexion rouvre une session fermée ; migration 0023 · v1.34 : extraction des offres par l'IA, contrôlée par Python (E-124) : source et contrôle de chaque valeur extraite, analyse et écarts proposés par l'IA réservés aux internes, jamais pour un projet SECRET ; N50, migration 0022 ; v1.33 : prix détaillé par ligne, déposé par le fournisseur en une fois, une ligne par composant ou par frais du package, montant et total calculés par la base, une seule devise par version, lignes cloisonnées par fournisseur ; ticket #109, migration 0021 ; v1.32 : tolérance en % sur une exigence chiffrée, état « dans la tolérance » à confirmer par l'ingénieur, écart au seuil calculé ; exigence interne jamais envoyée au fournisseur : ni comparée, ni extraite, ni objet d'un écart, jamais non négociable ; remarques d’Orvaine relevées par le pôle Cyber, ticket #109, migration 0020 ; v1.31 : commentaires ouverts au fournisseur, visibilité INTERNE ou FOURNISSEUR fixée à l'ouverture, seulement sur une révision qu'il voit déjà, jamais ceux d'un concurrent, E-158, migration 0019 ; v1.30 : messages non lus par fil et par compte, table lecture_fil ; alertes de la cloche pour la réponse à une clarification, un commentaire ouvert, une réponse à un commentaire et une correction à valider, envoyées seulement à qui lit l'objet, migration 0018 ; v1.29 : une demande de clarification porte toujours sa question, déposée dans le fil privé du fournisseur avec le changement de statut, fonction demander_clarification, E-156 ; v1.28 : commentaires sur les documents, liés aux révisions : ouvert sur une révision et un endroit précis, réponses, corrigé par une révision postérieure, validé par une seconde personne ou clos sans suite avec motif, hérité par les révisions suivantes, tables commentaire_document et reponse_commentaire, vue v_commentaires_document, R-08 étape 2, E-155, migration 0016 ; v1.27 : documents cités dans la messagerie, une révision de document avec page et section, la base décide de ce qui est citable : interne = documents lisibles du projet, général et privé = dossier RFQ publié, table citation_document et fonction revisions_citables, E-154 ; v1.26 : avancement d'un projet = moyenne des étapes d'achat de ses packages, de 10 % en préparation à 100 % commandé, vue v_package_etape, E-153 ; v1.25 : le PM a tous les droits de l'ING en plus des siens ; critères et poids écrits par l'ING ou le PM à tout moment, jamais figés (remplace E-99) ; imports Excel d’Orvaine, exigences d'une datasheet et liste de composants avec aperçu (US-03) ; v1.24 : la confidentialité est décidée par la base, R-DEV-06 : acces_projet, sécurité au niveau des lignes sur les documents ; v1.23 : habilitation par personne et niveau de document qui ne baisse pas, E-146 ; prix normalisé saisi par le PM, E-145 ; journal métier et technique, lecture par l'ING, annotations de l'ADM, E-147 ; anonymisation à la fin de la conservation ou sur décision du DPO, E-144 ; référence de document toujours attribuée, E-125 ; v1.22 : demande de réactivation d'un contact fournisseur, alerte aux ADM ; v1.21 : rôle propre à l'API fournisseur, E-127 étape 1 ; v1.20 : une RFQ en brouillon s'annule et se reprend ; v1.19 : réactivation d'un compte avec motif ; v1.18 : clés d'idempotence des dépôts, C41 ; v1.17 : alerte « offre déposée », table notification remplie par la base, C40 ; v1.16 : numéro de RFQ attribué par la base ; v1.15 : index des clés étrangères lues par l'application ; v1.14 : rôle SAV, annulation d'un projet, caractéristiques proposées ; v1.13 : suivi des migrations, E-128)
+-- Fichier : Phoenix_BDD_v1.41.sql · Livrable 4 · Pôle Data, groupe 1 · 05/12/2026 (v1.41 : l'IA dans le MVP1, usage 2, E-172 : exigences proposées par l'IA depuis une datasheet PDF de Bômi, chacune avec la phrase lue et sa page, à vérifier par l'ING ou le PM ; RFQ non publiable tant qu'une exigence de l'IA n'est pas vérifiée ; migration 0029 · v1.40 : modifier Word et Excel dans Phoenix, R-07, E-182 : sessions d'édition en ligne dans l'éditeur intégré (OnlyOffice), à plusieurs, SharePoint abandonné le 03/12, une session ouverte par document, figée en nouvelle révision ou abandonnée ; migration 0028 · v1.39 : projets CONFIDENTIAL acceptés pour l'IA hébergée en UE (Azure OpenAI), E-184 (accord oral de Bômi à la réunion du 29/11, confirmation écrite demandée) ; SECRET toujours refusé ; migration 0027 · v1.38 : habilitation Secret du PM, E-181 : le plafond du PM rejoint celui de l'ING (SECRET) sur les 18 droits où il était CONFIDENTIAL ; l'habilitation de la personne (E-146) reste exigée · v1.37 : circuit de validation d'un document technique, N58 : vérification par le responsable technique du projet, un ING désigné par le PM, approbation par le PM seul, taux d'approbation au premier passage · v1.36 : l'IA dans le MVP1, E-172 et E-173 : projet CONFIDENTIAL jamais envoyé à l'IA hébergée tant que Bômi n'a pas répondu, notes proposées par l'IA rangées à part de la notation (le traitement n'écrit jamais une note), explication du classement calculé, dite périmée si une note change, demandes par l'ING ou le PM dans la file de travaux, rien pour l'API fournisseur ; migration 0024 · v1.35 : fin de session après inactivité décidée par la base (E-170) : 30 min, 15 pour l'ADM, vérifiée à chaque appel de l'API, seule une nouvelle connexion rouvre une session fermée ; migration 0023 · v1.34 : extraction des offres par l'IA, contrôlée par Python (E-124) : source et contrôle de chaque valeur extraite, analyse et écarts proposés par l'IA réservés aux internes, jamais pour un projet SECRET ; N50, migration 0022 ; v1.33 : prix détaillé par ligne, déposé par le fournisseur en une fois, une ligne par composant ou par frais du package, montant et total calculés par la base, une seule devise par version, lignes cloisonnées par fournisseur ; ticket #109, migration 0021 ; v1.32 : tolérance en % sur une exigence chiffrée, état « dans la tolérance » à confirmer par l'ingénieur, écart au seuil calculé ; exigence interne jamais envoyée au fournisseur : ni comparée, ni extraite, ni objet d'un écart, jamais non négociable ; remarques de Bômi relevées par le pôle Cyber, ticket #109, migration 0020 ; v1.31 : commentaires ouverts au fournisseur, visibilité INTERNE ou FOURNISSEUR fixée à l'ouverture, seulement sur une révision qu'il voit déjà, jamais ceux d'un concurrent, E-158, migration 0019 ; v1.30 : messages non lus par fil et par compte, table lecture_fil ; alertes de la cloche pour la réponse à une clarification, un commentaire ouvert, une réponse à un commentaire et une correction à valider, envoyées seulement à qui lit l'objet, migration 0018 ; v1.29 : une demande de clarification porte toujours sa question, déposée dans le fil privé du fournisseur avec le changement de statut, fonction demander_clarification, E-156 ; v1.28 : commentaires sur les documents, liés aux révisions : ouvert sur une révision et un endroit précis, réponses, corrigé par une révision postérieure, validé par une seconde personne ou clos sans suite avec motif, hérité par les révisions suivantes, tables commentaire_document et reponse_commentaire, vue v_commentaires_document, R-08 étape 2, E-155, migration 0016 ; v1.27 : documents cités dans la messagerie, une révision de document avec page et section, la base décide de ce qui est citable : interne = documents lisibles du projet, général et privé = dossier RFQ publié, table citation_document et fonction revisions_citables, E-154 ; v1.26 : avancement d'un projet = moyenne des étapes d'achat de ses packages, de 10 % en préparation à 100 % commandé, vue v_package_etape, E-153 ; v1.25 : le PM a tous les droits de l'ING en plus des siens ; critères et poids écrits par l'ING ou le PM à tout moment, jamais figés (remplace E-99) ; imports Excel de Bômi, exigences d'une datasheet et liste de composants avec aperçu (US-03) ; v1.24 : la confidentialité est décidée par la base, R-DEV-06 : acces_projet, sécurité au niveau des lignes sur les documents ; v1.23 : habilitation par personne et niveau de document qui ne baisse pas, E-146 ; prix normalisé saisi par le PM, E-145 ; journal métier et technique, lecture par l'ING, annotations de l'ADM, E-147 ; anonymisation à la fin de la conservation ou sur décision du DPO, E-144 ; référence de document toujours attribuée, E-125 ; v1.22 : demande de réactivation d'un contact fournisseur, alerte aux ADM ; v1.21 : rôle propre à l'API fournisseur, E-127 étape 1 ; v1.20 : une RFQ en brouillon s'annule et se reprend ; v1.19 : réactivation d'un compte avec motif ; v1.18 : clés d'idempotence des dépôts, C41 ; v1.17 : alerte « offre déposée », table notification remplie par la base, C40 ; v1.16 : numéro de RFQ attribué par la base ; v1.15 : index des clés étrangères lues par l'application ; v1.14 : rôle SAV, annulation d'un projet, caractéristiques proposées ; v1.13 : suivi des migrations, E-128)
 -- Un seul script installe tout (E-120) : tables, rôles et droits SQL, matrice des 77 droits.
 -- À exécuter une fois, par l'administrateur du serveur, sur une base vide.
 -- Sources : récapitulatif consolidé (docs/Phoenix_Recap_v4.25.md),
---           user stories MVP V1, grille Orvaine ORV-BID-MOT-01.
+--           user stories MVP V1, grille Bômi BMI-BID-MOT-01.
 --
 -- Version 1.1 : corrige les 5 fragilités relevées le 19/10 :
 --  1. l'auteur de chaque action est l'utilisateur connecté, imposé par la base ;
@@ -59,9 +59,9 @@
 --  - Comptes de la base (E-69) : script séparé Phoenix_Comptes_v1.0.sql.
 -- Version 1.6 (27/10/2026) : recherche universelle d'un composant (E-85, US-24, US-28).
 --  - Le SAV, l'ingénieur ou le PM tape n'importe quelle écriture liée à un composant :
---    tag de la convention maîtresse du projet, tag MARSA (client), tag Orvaine, tag EPC,
+--    tag de la convention maîtresse du projet, tag MARSA (client), tag Bômi, tag EPC,
 --    référence fournisseur, ancien tag, numéro de série, référence d'un document qui le
---    décrit (Orvaine ou externe), numéro de commande, ou un mot de sa désignation.
+--    décrit (Bômi ou externe), numéro de commande, ou un mot de sa désignation.
 --  - normaliser_code() : la comparaison ignore casse, espaces, tirets, points et accents
 --    (« 42pmp fan 001 » = « 42PMP-FAN-001 ») ; d'abord les correspondances exactes, puis
 --    les partielles (au moins 3 caractères).
@@ -90,12 +90,12 @@
 -- Version 1.7 (03/11/2026) : décisions d'Axel du 03/11 (Phoenix_Analyse_Ecarts_v1.0, partie 5) et
 -- compte rendu client du 26/10 :
 --  E-96  Nature (équipement, composant, instrument) déduite du type du composant ;
---        l'écran ne la demande plus. La distinction d’Orvaine (D-16) reste en base.
+--        l'écran ne la demande plus. La distinction de Bômi (D-16) reste en base.
 --  E-97  Identifiants générés par Phoenix, sans saisie (D-19, P-03, DV-02, CR du 26/10) :
---          projet     ORV-2026-001              (préfixe, année, numéro remis à 1 chaque année)
+--          projet     BMI-2026-001              (préfixe, année, numéro remis à 1 chaque année)
 --          package    MOT-01                    (type du package, rang dans le projet)
---          composant  ORV-2026-001-MOT-01-003   (nouvelle colonne composant.reference)
---          document   ORV-2026-001-MOT-01-007-DS (famille EN FIN, demande du client)
+--          composant  BMI-2026-001-MOT-01-003   (nouvelle colonne composant.reference)
+--          document   BMI-2026-001-MOT-01-007-DS (famille EN FIN, demande du client)
 --        Préfixe et nombre de chiffres : paramètres gérés par l'ADM (table parametre).
 --        Un identifiant n'est jamais réutilisé ni modifié. Une valeur fournie explicitement
 --        reste acceptée pour le projet, le package et le document (reprise de l'existant,
@@ -127,7 +127,7 @@
 --  E-111 Types de composant par type de package (A5) : table type_package_composant, gérée
 --        par l'ADM. Un composant n'entre que dans un package dont le type l'admet. Quatre
 --        types de composant ajoutés (arbre, accouplement, actionneur, capteur de vibrations).
---        [HYPOTHÈSE] liste de départ à valider avec les ingénieurs d’Orvaine.
+--        [HYPOTHÈSE] liste de départ à valider avec les ingénieurs de Bômi.
 --  E-106 Exigence supprimable tant que la RFQ n'est pas publiée (A6), avec un motif tracé
 --        au journal (action SUPPRESSION) ; après la publication, on la désactive seulement.
 --  Convention pour l'API : une action qui exige un motif le pose dans la même transaction,
@@ -302,7 +302,7 @@ CREATE TABLE niveau_classification (
 );
 INSERT INTO niveau_classification VALUES
   ('PUBLIC','Public',1,true), ('RESTRICTED','Restreint',2,true),
-  ('CONFIDENTIAL','Confidentiel (données clients)',3,true), ('SECRET','Secret (savoir-faire Orvaine)',4,true);
+  ('CONFIDENTIAL','Confidentiel (données clients)',3,true), ('SECRET','Secret (savoir-faire Bômi)',4,true);
 
 CREATE TABLE type_package (code text PRIMARY KEY, libelle text NOT NULL, actif boolean NOT NULL DEFAULT true);
 INSERT INTO type_package VALUES ('FAN','Ventilateur',true), ('MOT','Moteur',true), ('GBX','Réducteur',true),
@@ -319,14 +319,14 @@ INSERT INTO type_composant VALUES
   ('POMPE','Pompe','EQUIPEMENT',true), ('FILTRE','Filtre','EQUIPEMENT',true),
   ('VANNE','Vanne','COMPOSANT',true), ('INSTRUMENT','Instrument','INSTRUMENT',true),
   ('AUTRE','Autre','COMPOSANT',true),
-  -- v1.8 · E-111 : sous-ensembles courants d'un package [HYPOTHÈSE, à valider par Orvaine]
+  -- v1.8 · E-111 : sous-ensembles courants d'un package [HYPOTHÈSE, à valider par Bômi]
   ('ARBRE','Arbre de transmission','COMPOSANT',true), ('ACCOUPLEMENT','Accouplement','COMPOSANT',true),
   ('ACTIONNEUR','Actionneur de vanne','COMPOSANT',true), ('CAPTEUR_VIBRATION','Capteur de vibrations','INSTRUMENT',true);
 
 -- v1.8 · E-111 (A5, réunion du 04/11) : types de composant admis par type de package. Le
 -- package regroupe des composants ; un package « Moteur » ne propose plus un « Ventilateur ».
 -- Géré par l'ADM : ajout et retrait (un retrait ne touche pas les composants déjà créés).
--- [HYPOTHÈSE] liste de départ à valider avec les ingénieurs d’Orvaine ; TOUR n'est admis
+-- [HYPOTHÈSE] liste de départ à valider avec les ingénieurs de Bômi ; TOUR n'est admis
 -- dans aucun package (une tour est un ensemble de packages, pas un composant d'achat).
 CREATE TABLE type_package_composant (
   type_package   text NOT NULL REFERENCES type_package,
@@ -409,7 +409,7 @@ INSERT INTO caracteristique VALUES
   ('DELAI_LIVRAISON','Délai de livraison','NUMERIQUE','semaine',true);
 
 -- v1.14 : caractéristiques proposées quand on saisit les exigences d'un composant. Simple proposition :
--- aucune valeur préremplie, l'ingénieur ajoute ou ignore. [HYPOTHÈSE] liste à valider avec Orvaine.
+-- aucune valeur préremplie, l'ingénieur ajoute ou ignore. [HYPOTHÈSE] liste à valider avec Bômi.
 CREATE TABLE type_composant_caracteristique (
   type_composant  text NOT NULL REFERENCES type_composant,
   caracteristique text NOT NULL REFERENCES caracteristique,
@@ -459,7 +459,7 @@ CREATE TABLE permission (
 CREATE TABLE organisation (
   organisation_id   bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   nom               text NOT NULL,
-  type_organisation text NOT NULL CHECK (type_organisation IN ('ORVAINE','FOURNISSEUR','CLIENT','EPC')),
+  type_organisation text NOT NULL CHECK (type_organisation IN ('BOMI','FOURNISSEUR','CLIENT','EPC')),
   pays              char(2),
   numero_tva        text,
   actif             boolean NOT NULL DEFAULT true,
@@ -591,9 +591,9 @@ DECLARE t text; moi text := role_defaut_de(utilisateur_courant());
 BEGIN
   SELECT type_organisation INTO t FROM organisation WHERE organisation_id = NEW.organisation_id;
   IF (NEW.role_defaut = 'FOU') <> (t = 'FOURNISSEUR') THEN
-    PERFORM refuser('un compte FOU appartient à un fournisseur, un compte interne à Orvaine');
+    PERFORM refuser('un compte FOU appartient à un fournisseur, un compte interne à Bômi');
   END IF;
-  IF NEW.role_defaut <> 'FOU' AND t <> 'ORVAINE' THEN PERFORM refuser('compte interne hors Orvaine'); END IF;
+  IF NEW.role_defaut <> 'FOU' AND t <> 'BOMI' THEN PERFORM refuser('compte interne hors Bômi'); END IF;
   -- v1.11 · E-121 : le rôle ne sert pas à contourner E-07
   IF TG_OP = 'UPDATE' AND NEW.role_defaut IS DISTINCT FROM OLD.role_defaut AND utilisateur_courant() IS NOT NULL THEN
     IF NEW.utilisateur_id = utilisateur_courant() THEN
@@ -931,7 +931,7 @@ CREATE TABLE alias_composant (
   projet_id          bigint NOT NULL,
   valeur             text NOT NULL CHECK (length(trim(valeur)) > 0),
   valeur_norm        text GENERATED ALWAYS AS (phoenix.normaliser_code(valeur)) STORED,  -- v1.6 · recherche
-  type_alias         text NOT NULL CHECK (type_alias IN ('CLIENT','EPC','ORVAINE','FOURNISSEUR','HISTORIQUE','SERIE')),
+  type_alias         text NOT NULL CHECK (type_alias IN ('CLIENT','EPC','BOMI','FOURNISSEUR','HISTORIQUE','SERIE')),
   statut             text NOT NULL DEFAULT 'A_CONTROLER' CHECK (statut IN ('A_CONTROLER','VALIDE')),
   actif              boolean NOT NULL DEFAULT true,
   source_document_id bigint,
@@ -1021,7 +1021,7 @@ END $$;
 CREATE TRIGGER a_auteur BEFORE INSERT ON reference_externe FOR EACH ROW EXECUTE FUNCTION trg_auteur('cree_par');
 CREATE TRIGGER b_regle  BEFORE INSERT ON reference_externe FOR EACH ROW EXECUTE FUNCTION trg_reference_externe();
 
--- Validation d'une révision en 3 étapes, comme le cartouche Orvaine : auteur, vérification,
+-- Validation d'une révision en 3 étapes, comme le cartouche Bômi : auteur, vérification,
 -- approbation (DV-05). Trois personnes distinctes ; un refus arrête la révision.
 CREATE TABLE validation (
   validation_id  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -1082,7 +1082,7 @@ CREATE TABLE exigence (
   cree_le            timestamptz NOT NULL DEFAULT now(),
   -- v1.32 · ticket #109 (P1-2) : écart accepté autour du seuil, en % (1 500 ± 5 % → 1 453 « dans la tolérance »)
   tolerance_pct      numeric(4,1) CONSTRAINT exigence_tolerance_bornes CHECK (tolerance_pct > 0 AND tolerance_pct <= 50),
-  -- v1.32 · ticket #109 (P1-6) : faux = champ interne d’Orvaine, jamais envoyé au fournisseur
+  -- v1.32 · ticket #109 (P1-6) : faux = champ interne de Bômi, jamais envoyé au fournisseur
   visible_fournisseur boolean NOT NULL DEFAULT true,
   -- v1.41 · E-172 (usage 2) : exigence proposée par l'IA (methode IMPORT_IA) : hébergement de l'IA, page et phrase lues,
   -- vérification par l'ING ou le PM (posée par la base, une fois ; la RFQ ne se publie pas avant)
@@ -1314,7 +1314,7 @@ BEGIN
 END $$;
 CREATE TRIGGER b_identifiant BEFORE INSERT OR UPDATE ON rfq FOR EACH ROW EXECUTE FUNCTION trg_identifiant_rfq();
 
--- Types de pièces d'un dossier RFQ (envoyées par Orvaine) et d'un dossier d'offre (demandées)
+-- Types de pièces d'un dossier RFQ (envoyées par Bômi) et d'un dossier d'offre (demandées)
 CREATE TABLE type_piece (
   type_piece text PRIMARY KEY,
   libelle    text NOT NULL,
@@ -1394,7 +1394,7 @@ BEGIN
   IF p_doc <> projet_de_rfq(r.rfq_id) THEN PERFORM refuser('document d''un autre projet'); END IF;
   IF orig = 'FOURNISSEUR' THEN PERFORM refuser('document fournisseur exclu du dossier RFQ'); END IF;
   IF (SELECT sens FROM type_piece WHERE type_piece = r.type_piece) <> 'ENVOYEE' THEN
-    PERFORM refuser('le dossier RFQ ne contient que des pièces envoyées par Orvaine');
+    PERFORM refuser('le dossier RFQ ne contient que des pièces envoyées par Bômi');
   END IF;
   RETURN NEW;
 END $$;
@@ -1418,7 +1418,7 @@ BEGIN
   END IF;
   IF TG_OP <> 'DELETE' AND NEW.phase <> 'OFFRE'
      AND (SELECT sens FROM type_piece WHERE type_piece = NEW.type_piece) = 'ENVOYEE' THEN
-    PERFORM refuser('pièce envoyée par Orvaine : elle fait partie du dossier RFQ (phase OFFRE)');
+    PERFORM refuser('pièce envoyée par Bômi : elle fait partie du dossier RFQ (phase OFFRE)');
   END IF;
   RETURN COALESCE(NEW, OLD);
 END $$;
@@ -2386,13 +2386,13 @@ CREATE TABLE parametre (
 );
 INSERT INTO parametre VALUES
   ('ARCHIVAGE_DELAI_MOIS', '36',
-   'Mois sans activité après l''installation et la clôture avant archivage automatique (E-78 : 2 à 3 ans) [HYPOTHÈSE 36, à valider par Orvaine]');
+   'Mois sans activité après l''installation et la clôture avant archivage automatique (E-78 : 2 à 3 ans) [HYPOTHÈSE 36, à valider par Bômi]');
 INSERT INTO parametre (code, valeur, libelle) VALUES
-  ('REF_PREFIXE_PROJET', 'ORV', 'Préfixe des codes projet générés (E-97) : ORV-2026-001'),
+  ('REF_PREFIXE_PROJET', 'BMI', 'Préfixe des codes projet générés (E-97) : BMI-2026-001'),
   ('REF_CHIFFRES_PROJET', '3', 'Chiffres du numéro de projet dans l''année (E-97) : 001'),
   ('REF_CHIFFRES_PACKAGE', '2', 'Chiffres du rang d''un package de même type (E-97) : MOT-01'),
-  ('REF_CHIFFRES_COMPOSANT', '3', 'Chiffres du numéro de composant dans son package (E-97) : ORV-2026-001-MOT-01-003'),
-  ('REF_CHIFFRES_DOCUMENT', '3', 'Chiffres du numéro de document dans son package (E-97) : ORV-2026-001-MOT-01-007-DS');
+  ('REF_CHIFFRES_COMPOSANT', '3', 'Chiffres du numéro de composant dans son package (E-97) : BMI-2026-001-MOT-01-003'),
+  ('REF_CHIFFRES_DOCUMENT', '3', 'Chiffres du numéro de document dans son package (E-97) : BMI-2026-001-MOT-01-007-DS');
 CREATE TRIGGER b_regle BEFORE INSERT OR UPDATE ON parametre FOR EACH ROW EXECUTE FUNCTION trg_referentiel();
 
 -- =============================================================================
@@ -2434,7 +2434,7 @@ DECLARE prefixe text; annee text := to_char(current_date, 'YYYY'); ch integer;
 BEGIN
   IF TG_OP = 'INSERT' THEN
     IF NEW.code_projet IS NULL OR trim(NEW.code_projet) = '' THEN
-      prefixe := parametre_texte('REF_PREFIXE_PROJET', 'ORV');
+      prefixe := parametre_texte('REF_PREFIXE_PROJET', 'BMI');
       ch := chiffres_reference('REF_CHIFFRES_PROJET', 3);
       LOOP
         NEW.code_projet := prefixe || '-' || annee || '-'
@@ -2471,7 +2471,7 @@ BEGIN
 END $$;
 CREATE TRIGGER b_identifiant BEFORE INSERT OR UPDATE ON package FOR EACH ROW EXECUTE FUNCTION trg_identifiant_package();
 
--- Composant : référence générée (ORV-2026-001-MOT-01-003), nature déduite du type (E-96).
+-- Composant : référence générée (BMI-2026-001-MOT-01-003), nature déduite du type (E-96).
 CREATE FUNCTION trg_identifiant_composant() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE cp text; ck text; ch integer;
 BEGIN
@@ -2494,7 +2494,7 @@ BEGIN
 END $$;
 CREATE TRIGGER b_identifiant BEFORE INSERT OR UPDATE ON composant FOR EACH ROW EXECUTE FUNCTION trg_identifiant_composant();
 
--- Document : référence générée, famille en fin (ORV-2026-001-MOT-01-007-DS, DV-03 modifiée).
+-- Document : référence générée, famille en fin (BMI-2026-001-MOT-01-007-DS, DV-03 modifiée).
 CREATE FUNCTION trg_identifiant_document() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE cp text; ck text; portee text; ch integer;
 BEGIN
@@ -3055,9 +3055,9 @@ SELECT pk.package_id, pk.code_package, pk.budget_min_eur, pk.budget_max_eur, pn.
 -- 10 bis. RECHERCHE UNIVERSELLE D'UN COMPOSANT · v1.6 · E-85 · US-24, US-28, P-03
 -- =============================================================================
 -- Un même composant porte plusieurs écritures selon qui l'a nommé : convention maîtresse
--- du projet (composant.tag), tag MARSA (alias CLIENT), tag Orvaine (ORVAINE), tag de l'EPC,
+-- du projet (composant.tag), tag MARSA (alias CLIENT), tag Bômi (BOMI), tag de l'EPC,
 -- référence du fournisseur, ancien tag (HISTORIQUE), numéro de série (SERIE). Il est aussi
--- relié aux documents qui le décrivent (référence Orvaine et références externes) et à la
+-- relié aux documents qui le décrivent (référence Bômi et références externes) et à la
 -- commande de son package. Quelle que soit l'écriture tapée, la recherche ramène le
 -- composant ; la fiche affiche ensuite tout ce qui lui est lié (v_sav_composant,
 -- v_sav_documents, v_composant_identifiants).
@@ -3186,10 +3186,10 @@ SELECT pr.projet_id, pr.code_projet, pr.statut,
 -- =============================================================================
 COMMENT ON TABLE role               IS 'Rôles comme données (D-09) : ING, PM, SAV, ADM, FOU';
 COMMENT ON TABLE permission         IS 'Droits par rôle, chargés depuis la matrice RBAC du pôle Cyber';
-COMMENT ON TABLE organisation       IS 'Orvaine, fournisseurs, client final, EPC. US-01, US-04';
+COMMENT ON TABLE organisation       IS 'Bômi, fournisseurs, client final, EPC. US-01, US-04';
 COMMENT ON TABLE utilisateur        IS 'Compte nominatif ; role_defaut = groupe RBAC. US-07, US-25';
 COMMENT ON TABLE affectation        IS 'Rôle effectif (ING, PM, SAV) d''une personne sur un projet. D-12, C-07';
-COMMENT ON TABLE projet             IS 'Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01';
+COMMENT ON TABLE projet             IS 'Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01';
 COMMENT ON TABLE package            IS 'Package (ex. MOT-01) : budget, panel, RFQ. US-01, US-04';
 COMMENT ON TABLE composant          IS 'Une ligne par tag physique ; nature équipement, composant ou instrument. US-02, US-24, C-01, C-02';
 COMMENT ON TABLE panel              IS 'Fournisseurs pressentis pour un package. US-04';
@@ -3203,7 +3203,7 @@ COMMENT ON TABLE rfq_revision       IS 'Indices publiés d''une RFQ révisée : 
 COMMENT ON VIEW  v_dossier_rfq_publie IS 'Dossier RFQ tel que publié aux fournisseurs (sans la révision en préparation, E-104)';
 COMMENT ON VIEW  v_piece_exigee_publiee IS 'Pièces demandées publiées (sans la révision en préparation, E-104)';
 COMMENT ON TABLE rfq_document       IS 'Dossier RFQ : révisions en vigueur visibles des fournisseurs. US-05, US-08';
-COMMENT ON TABLE critere            IS 'Grille pondérée (modèle ORV-BID), poids du PM. US-05, US-16';
+COMMENT ON TABLE critere            IS 'Grille pondérée (modèle BMI-BID), poids du PM. US-05, US-16';
 COMMENT ON TABLE invitation         IS 'Fournisseur consulté, compte activé. US-06, US-07';
 COMMENT ON TABLE offre              IS 'Une offre par fournisseur et par RFQ ; statut à transitions contrôlées. US-10, US-21';
 COMMENT ON TABLE transition_offre   IS 'Transitions de statut d''offre autorisées (E-15)';
@@ -3219,17 +3219,17 @@ COMMENT ON TABLE type_piece         IS 'Types de pièces du dossier RFQ (envoyé
 COMMENT ON TABLE piece_exigee       IS 'Liste des pièces d''une RFQ, dans les deux sens ; contrôle de complétude';
 COMMENT ON TABLE piece_offre        IS 'Pièces typées d''une version d''offre (datasheet remplie, ITP annoté, GA…)';
 COMMENT ON TABLE prix_normalise     IS 'Prix normalisé par version d''offre, saisi par le PM avec justification (D1, E-145), lu par l''ING';
-COMMENT ON TABLE niveau_classification IS 'Liste contrôlée : 4 niveaux Orvaine SEC-CLASS-001 (P-05), avec leur rang';
+COMMENT ON TABLE niveau_classification IS 'Liste contrôlée : 4 niveaux Bômi SEC-CLASS-001 (P-05), avec leur rang';
 COMMENT ON TABLE type_package       IS 'Liste contrôlée : FAN, MOT, GBX, VLV, PMP, INST (D-20, DV-02)';
 COMMENT ON TABLE type_composant     IS 'Liste contrôlée : types de composant et leur nature';
 COMMENT ON TABLE type_package_composant IS 'Types de composant admis par type de package (E-111, v1.8) ; géré par l''ADM';
-COMMENT ON TABLE type_composant_caracteristique IS 'Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l''ADM ; [HYPOTHÈSE] liste à valider avec Orvaine';
+COMMENT ON TABLE type_composant_caracteristique IS 'Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l''ADM ; [HYPOTHÈSE] liste à valider avec Bômi';
 COMMENT ON TABLE famille_document   IS 'Liste contrôlée : familles de documents (DV-03)';
 COMMENT ON TABLE statut_documentaire IS 'Liste contrôlée : DFT, IFE, IFA, IFC, FIN, SUP';
 COMMENT ON TABLE devise             IS 'Liste contrôlée : devises ISO 4217';
 COMMENT ON TABLE unite              IS 'Liste contrôlée : unités et grandeurs';
 COMMENT ON TABLE caracteristique    IS 'Liste contrôlée : lignes de datasheet (type de valeur, unité)';
-COMMENT ON TABLE alias_composant    IS 'Autres écritures du tag d''un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)';
+COMMENT ON TABLE alias_composant    IS 'Autres écritures du tag d''un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)';
 COMMENT ON TABLE reference_externe  IS 'Références client, EPC, fournisseur ou historiques d''un document (D-25)';
 COMMENT ON TABLE validation         IS 'Auteur, vérification, approbation d''une révision, trois personnes (DV-05, C-09)';
 COMMENT ON TABLE exigence           IS 'Valeur exigée par caractéristique et composant ; figée à la publication (P-04) ; supprimable avant, avec motif (E-106)';
@@ -3279,7 +3279,7 @@ COMMENT ON COLUMN utilisateur.id_annuaire IS 'Identifiant du compte dans son ann
 --   phoenix_traitement : services automatiques (extraction Python, antivirus, tâches
 --                        planifiées). Lit tout ; écrit seulement les valeurs extraites, le
 --                        résultat antivirus, l'état des travaux et l'archivage.
---   phoenix_lecture    : diagnostic par l'IT d’Orvaine (DBeaver), lecture seule, comptes
+--   phoenix_lecture    : diagnostic par l'IT de Bômi (DBeaver), lecture seule, comptes
 --                        nominatifs. Les données confidentielles restent visibles : accès
 --                        à accorder au cas par cas et à tracer (question Cyber 14).
 -- =============================================================================
@@ -3751,7 +3751,7 @@ REVOKE ALL ON FUNCTION demander_reactivation(bigint, bigint) FROM PUBLIC;
 -- API interne seulement : jamais l'API fournisseur (E-127)
 GRANT EXECUTE ON FUNCTION demander_reactivation(bigint, bigint) TO phoenix_api;
 
--- v1.23 · Décisions du 17/11 après la réunion Orvaine du 16/11 (migration 0011)
+-- v1.23 · Décisions du 17/11 après la réunion Bômi du 16/11 (migration 0011)
 
 -- Rang d'un niveau de classification (Public 1 … Secret 4)
 CREATE FUNCTION rang_niveau(n text) RETURNS smallint LANGUAGE sql STABLE AS $$
@@ -3916,7 +3916,7 @@ GRANT SELECT, INSERT ON annotation_journal TO phoenix_api;
 GRANT USAGE ON SEQUENCE annotation_journal_annotation_id_seq TO phoenix_api;
 GRANT SELECT ON habilitation, categorie_journal, annotation_journal TO phoenix_traitement, phoenix_lecture;
 INSERT INTO parametre (code, valeur, libelle) VALUES
-  ('CONSERVATION_ANNEES', '25', 'Années de conservation après la clôture d''un projet avant toute anonymisation (E-144 : 25 ans, prolongeable par décision écrite d’Orvaine)');
+  ('CONSERVATION_ANNEES', '25', 'Années de conservation après la clôture d''un projet avant toute anonymisation (E-144 : 25 ans, prolongeable par décision écrite de Bômi)');
 
 -- v1.24 · La confidentialité est décidée par la base (R-DEV-06 : la base est la seule source de vérité) ; l'API applique.
 -- Avant la v1.24, le plafond du rôle et l'habilitation n'étaient contrôlés en lecture que par l'API (droits.service.ts).
@@ -3996,8 +3996,8 @@ GRANT EXECUTE ON FUNCTION niveau_autorise(text, text, text, bigint), acces_proje
   TO phoenix_api, phoenix_api_fournisseur, phoenix_traitement;
 
 -- =============================================================================
--- v1.25 · IMPORTS EXCEL DEMANDÉS PAR ORVAINE (US-03) · décisions d'Axel du 17/11
--- 1. Exigences lues dans une datasheet Excel déposée par Orvaine : l'ING ou le PM demande l'import d'une révision,
+-- v1.25 · IMPORTS EXCEL DEMANDÉS PAR BOMI (US-03) · décisions d'Axel du 17/11
+-- 1. Exigences lues dans une datasheet Excel déposée par Bômi : l'ING ou le PM demande l'import d'une révision,
 --    le service Python écrit les exigences trouvées (méthode IMPORT_EXCEL, révision source), sans écraser une
 --    exigence déjà saisie ; l'ING contrôle ensuite le tableau des exigences.
 -- 2. Liste de composants en Excel : le fichier passe l'antivirus, le service Python lit les lignes dans une table
@@ -4109,7 +4109,7 @@ BEGIN
   RETURN n;
 END $$;
 
--- Demande d'import des exigences d'une datasheet Excel d’Orvaine (révision lisible par l'appelant : la sécurité au
+-- Demande d'import des exigences d'une datasheet Excel de Bômi (révision lisible par l'appelant : la sécurité au
 -- niveau des lignes s'applique, une révision au-dessus de son habilitation est « introuvable »)
 CREATE FUNCTION demander_import_exigences(p_revision bigint) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE d record;
@@ -4629,7 +4629,7 @@ END $$;
 CREATE TRIGGER d_alerte AFTER INSERT ON reponse_commentaire FOR EACH ROW EXECUTE FUNCTION trg_alerter_reponse();
 
 -- Réponse du fournisseur pendant une clarification : ING et PM du projet prévenus au premier message du fournisseur
--- qui suit un message d’Orvaine (pas une alerte par message d'une même réponse). L'API fournisseur ne lit pas la
+-- qui suit un message de Bômi (pas une alerte par message d'une même réponse). L'API fournisseur ne lit pas la
 -- table notification : le doublon s'évite par le fil, pas par les alertes déjà envoyées.
 CREATE FUNCTION trg_alerter_clarification() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE avant boolean := est_auto(); p bigint; libelle text;
@@ -4672,15 +4672,15 @@ GRANT SELECT, INSERT, UPDATE (dernier_message_id, lu_le) ON lecture_fil TO phoen
 GRANT SELECT ON lecture_fil TO phoenix_traitement, phoenix_lecture;
 
 -- =============================================================================
--- v1.31 · COMMENTAIRES OUVERTS AU FOURNISSEUR (remarque 7 d’Orvaine, N49 option A, E-158) · choix d'Axel du 24/11
+-- v1.31 · COMMENTAIRES OUVERTS AU FOURNISSEUR (remarque 7 de Bômi, N49 option A, E-158) · choix d'Axel du 24/11
 -- Un fournisseur commente, et répond, seulement sur une révision qu'il voit déjà dans son portail :
 --  - une pièce du dossier RFQ publié d'une consultation où son compte a activé son invitation ;
 --  - une révision d'un document final qu'il a déposé pour sa commande.
 -- Il ne lit que les commentaires de visibilité FOURNISSEUR ouverts pour son organisation : ni les commentaires
--- internes d’Orvaine, ni ceux d'un concurrent sur la même pièce. La visibilité et le fournisseur sont fixés à
+-- internes de Bômi, ni ceux d'un concurrent sur la même pièce. La visibilité et le fournisseur sont fixés à
 -- l'ouverture et ne changent plus (un commentaire interne ne devient jamais visible du fournisseur).
--- Côté Orvaine, l'ING et le PM ouvrent un commentaire FOURNISSEUR pour un fournisseur qui voit la révision ; le SAV
--- garde les commentaires internes. Le fournisseur ne corrige, ne valide ni ne clôt : ces suites restent à Orvaine.
+-- Côté Bômi, l'ING et le PM ouvrent un commentaire FOURNISSEUR pour un fournisseur qui voit la révision ; le SAV
+-- garde les commentaires internes. Le fournisseur ne corrige, ne valide ni ne clôt : ces suites restent à Bômi.
 -- =============================================================================
 ALTER TABLE commentaire_document ADD COLUMN visibilite text NOT NULL DEFAULT 'INTERNE';
 ALTER TABLE commentaire_document ADD COLUMN fournisseur_id bigint REFERENCES organisation;
@@ -4727,7 +4727,7 @@ LANGUAGE sql STABLE AS $$
    ORDER BY o.nom
 $$;
 
--- Ouverture d'un commentaire : la règle de la v1.28 pour Orvaine, plus la visibilité ; une règle propre au fournisseur
+-- Ouverture d'un commentaire : la règle de la v1.28 pour Bômi, plus la visibilité ; une règle propre au fournisseur
 CREATE OR REPLACE FUNCTION trg_commentaire_document() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE uid bigint := utilisateur_courant(); fou bigint := fournisseur_courant(); doc bigint; proj bigint;
         suivi text[] := ARRAY['statut','revision_correction_id','corrige_par','corrige_le','valide_par','valide_le',
@@ -4771,7 +4771,7 @@ BEGIN
     RETURN NEW;
   END IF;
   IF fou IS NOT NULL THEN
-    PERFORM refuser('commentaire : la correction, la validation et la clôture sont faites par Orvaine');
+    PERFORM refuser('commentaire : la correction, la validation et la clôture sont faites par Bômi');
   END IF;
   IF OLD.statut IN ('VALIDE','CLOS_SANS_SUITE') THEN
     PERFORM refuser('commentaire clos : il ne change plus, sa trace est conservée (ouvrir un nouveau commentaire)');
@@ -4813,7 +4813,7 @@ BEGIN
 END $$;
 
 -- Réponse : le fournisseur répond seulement dans un fil ouvert pour son organisation, sur une révision qu'il voit
--- encore ; côté Orvaine, un fil ouvert au fournisseur est tenu par l'ING et le PM
+-- encore ; côté Bômi, un fil ouvert au fournisseur est tenu par l'ING et le PM
 CREATE OR REPLACE FUNCTION trg_reponse_commentaire() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE c commentaire_document%ROWTYPE; fou bigint := fournisseur_courant();
 BEGIN
@@ -4918,7 +4918,7 @@ GRANT SELECT ON v_commentaires_document TO phoenix_api_fournisseur;
 GRANT USAGE ON SEQUENCE commentaire_document_commentaire_id_seq, reponse_commentaire_reponse_id_seq TO phoenix_api_fournisseur;
 
 -- =============================================================================
--- v1.32 · TOLÉRANCE ET EXIGENCES INTERNES (remarques d’Orvaine, ticket #109, P1-2 et P1-6)
+-- v1.32 · TOLÉRANCE ET EXIGENCES INTERNES (remarques de Bômi, ticket #109, P1-2 et P1-6)
 -- Tolérance : colonne exigence.tolerance_pct (plus haut) ; v_comparaison donne l'écart au seuil et l'état
 -- TOLERANCE. Exigence interne : colonne exigence.visible_fournisseur. Elle ne part jamais chez le fournisseur :
 -- la lettre RFQ ne la reprend pas (API), l'extraction de la datasheet ne la cherche pas (traitement),
@@ -4937,13 +4937,13 @@ CREATE TRIGGER c_exigence_interne BEFORE INSERT OR UPDATE OF exigence_id ON ecar
   FOR EACH ROW EXECUTE FUNCTION trg_ecart_exigence_interne();
 
 COMMENT ON COLUMN exigence.tolerance_pct IS 'Écart accepté autour du seuil, en % (0 exclu, 50 au plus) ; jamais sur une exigence non négociable ni texte (v1.32, ticket #109)';
-COMMENT ON COLUMN exigence.visible_fournisseur IS 'Faux = champ interne d’Orvaine : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)';
+COMMENT ON COLUMN exigence.visible_fournisseur IS 'Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)';
 
 REVOKE ALL ON FUNCTION trg_ecart_exigence_interne() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION trg_ecart_exigence_interne() TO phoenix_api, phoenix_traitement;
 
 -- =============================================================================
--- v1.33 · PRIX DÉTAILLÉ PAR LIGNE (remarques T1 et T12 d’Orvaine, ticket #109, P1-1)
+-- v1.33 · PRIX DÉTAILLÉ PAR LIGNE (remarques T1 et T12 de Bômi, ticket #109, P1-1)
 -- Le fournisseur chiffre sa version d'offre ligne par ligne : un composant du package, ou des frais du package
 -- (transport, essais, documentation) quand la ligne n'a pas de composant. Le montant de chaque ligne et le total sont
 -- calculés par la base, jamais saisis. Les lignes d'une version se déposent en une seule instruction et ne changent
@@ -5088,7 +5088,7 @@ CREATE TRIGGER c_ia BEFORE INSERT ON valeur_extraite FOR EACH ROW EXECUTE FUNCTI
 CREATE TABLE analyse_ia (
   version_id  bigint PRIMARY KEY REFERENCES version_offre,
   modele      text NOT NULL CHECK (length(modele) BETWEEN 1 AND 100),
-  -- LOCAL : modèle ouvert sur le poste ou le serveur d’Orvaine ; UE : Azure OpenAI, zone de données UE
+  -- LOCAL : modèle ouvert sur le poste ou le serveur de Bômi ; UE : Azure OpenAI, zone de données UE
   hebergement text NOT NULL CHECK (hebergement IN ('LOCAL','UE')),
   resume      text NOT NULL CHECK (length(resume) BETWEEN 1 AND 1500),
   -- TEXTE : texte des pages ; IMAGES : pages rendues en images, pour une offre scannée (aucun texte, F9)
@@ -5245,7 +5245,7 @@ GRANT SELECT ON session_activite TO phoenix_traitement, phoenix_lecture;
 -- Décisions d'Axel des 29 et 30/11 : l'IA lit, résume et explique ; l'humain note et choisit.
 --  - E-173 : SECRET jamais envoyé à l'IA, quel que soit l'hébergement (v1.34). Le service le vérifie avant l'envoi,
 --    la base refuse le résultat s'il passait quand même. v1.39 (E-184) : le refus des projets CONFIDENTIAL vers l'IA
---    hébergée en UE (Azure OpenAI, compte d’Orvaine) est levé (accord oral d’Orvaine à la réunion du 29/11, confirmation écrite demandée, question client 26).
+--    hébergée en UE (Azure OpenAI, compte de Bômi) est levé (accord oral de Bômi à la réunion du 29/11, confirmation écrite demandée, question client 26).
 --  - E-172, usage 3 : l'IA propose une note par critère noté à la main, avec sa justification. La proposition est
 --    rangée à part (suggestion_note_ia) : le traitement n'a aucun droit sur la table note, seule la note de
 --    l'ingénieur entre dans le score et le top 3 (E-12, TR-26 inchangés).
@@ -5412,14 +5412,14 @@ GRANT EXECUTE ON FUNCTION exiger_ia_hebergement(bigint, text), trg_analyse_ia_he
 GRANT EXECUTE ON FUNCTION demander_ia_rfq(bigint, text) TO phoenix_api;
 
 -- =============================================================================
--- v1.37 · CIRCUIT DE VALIDATION D'UN DOCUMENT TECHNIQUE (N58 ; ticket #109, P1-3 ; remarques T3 et T4 d’Orvaine)
--- Orvaine : « l'ingénieur émet, le chef de l'ingénierie valide le calcul, puis le PM vérifie la cohérence (budget,
--- délais, transport) ; le PM ne valide pas les calculs ». Question 25 posée à Orvaine le 24/11, sans réponse le 29/11 :
+-- v1.37 · CIRCUIT DE VALIDATION D'UN DOCUMENT TECHNIQUE (N58 ; ticket #109, P1-3 ; remarques T3 et T4 de Bômi)
+-- Bômi : « l'ingénieur émet, le chef de l'ingénierie valide le calcul, puis le PM vérifie la cohérence (budget,
+-- délais, transport) ; le PM ne valide pas les calculs ». Question 25 posée à Bômi le 24/11, sans réponse le 29/11 :
 -- proposition par défaut codée (un ingénieur désigné sur chaque projet, plutôt qu'un rôle à part).
 --  - Cartouche « établi / vérifié / approuvé » inchangé : trois personnes distinctes, dans cet ordre (DV-05).
 --  - Vérification : réservée au responsable technique du projet, un ING désigné par le PM (ou l'ADM), un seul à la
 --    fois (affectation.responsable_technique). La marque ne donne aucun droit hors de son projet (moindre privilège)
---    et devient un rôle à part plus tard sans perte de données si Orvaine le demande.
+--    et devient un rôle à part plus tard sans perte de données si Bômi le demande.
 --    Exception : quand le responsable technique est lui-même l'auteur de la révision, un autre ING du projet vérifie
 --    (vérification par une personne autre que l'auteur, comme le niveau de contrôle DSL2 de l'annexe B de
 --    l'Eurocode 0, NBN EN 1990, et la revue des documents d'ISO 9001, 7.5.2).
@@ -5559,7 +5559,7 @@ GRANT SELECT ON v_kpi_validation_documents TO phoenix_api, phoenix_lecture;
 --    Word (.docx) ou Excel (.xlsx) déclaré sain par l'antivirus. Un PDF ou un dessin ne se modifie pas en ligne.
 --  - L'éditeur est choisi par la base : INTEGRE (OnlyOffice Docs hébergé par Phoenix) quelle que soit la
 --    classification ; le fichier ne sort jamais de Phoenix et plusieurs personnes le modifient ensemble. SharePoint,
---    prévu jusqu'à CONFIDENTIAL, est abandonné (décision d'Axel du 03/12 : il attendait le consentement d’Orvaine).
+--    prévu jusqu'à CONFIDENTIAL, est abandonné (décision d'Axel du 03/12 : il attendait le consentement de Bômi).
 --  - Ouvrir, figer ou abandonner : ING ou PM affecté au projet, avec le droit de dépôt au niveau du document
 --    (plafond du rôle et habilitation de la personne, E-146, E-181), sur un projet modifiable.
 --  - Une seule session ouverte par document. Tant qu'elle l'est, aucune révision n'est déposée à côté et la
@@ -5712,8 +5712,8 @@ GRANT SELECT, INSERT, UPDATE ON session_edition TO phoenix_api;
 GRANT SELECT ON session_edition TO phoenix_traitement, phoenix_lecture, phoenix_api_fournisseur;
 
 -- =============================================================================
--- v1.41 · IA, USAGE 2 : EXIGENCES PROPOSÉES PAR L'IA DEPUIS UNE DATASHEET PDF DE ORVAINE (E-172, E-184)
--- Décision d'Axel du 29/11 : les quatre usages de l'IA entrent dans le MVP1. Une datasheet d’Orvaine en PDF (et non en
+-- v1.41 · IA, USAGE 2 : EXIGENCES PROPOSÉES PAR L'IA DEPUIS UNE DATASHEET PDF DE BOMI (E-172, E-184)
+-- Décision d'Axel du 29/11 : les quatre usages de l'IA entrent dans le MVP1. Une datasheet de Bômi en PDF (et non en
 -- Excel) est lue par l'IA, qui propose les exigences de chaque composant lié, chacune avec la phrase recopiée et sa
 -- page (vérifiées par Python avant l'écriture). L'humain garde la main :
 --  - une exigence de l'IA (methode IMPORT_IA) est écrite par le traitement seul, jamais créée par une personne ;
@@ -5747,7 +5747,7 @@ GRANT EXECUTE ON FUNCTION trg_rfq_exigences_ia() TO phoenix_api, phoenix_traitem
 COMMENT ON SCHEMA phoenix IS 'Phoenix · base v1.41 (05/12/2026), script unique Phoenix_BDD_v1.41.sql';
 
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (1, 'suivi_migrations', 'e812bd4e67fcc4b93883fedc89b80a9c577b22b2c767e217b00aa9c916752689');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (2, 'sav_annulation_caracteristiques', 'c621f1566e0c5bb6696c317466ae99596b1218aa65cc19ef27d106273469e62e');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (2, 'sav_annulation_caracteristiques', 'd2d40303eb810f5db874c23148c6c91bb341dd3257067c9c1b034ed3dae9d105');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (3, 'index_cles_etrangeres', '690c3b59f3009a4dfde130aa3b7894fe424ec85e25718d022c50bed5b333894a');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (4, 'numero_rfq', 'dd73b21a85478746a39f3cdb6ace38fd77f9380bf88c7378601f0d7e43d340b8');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (5, 'notification_offre_deposee', 'edc42a70efee17ac422621b6f78b6bd0f963846a226d80042b71fd14fc7bf0af');
@@ -5756,25 +5756,25 @@ INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (7, 'reac
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (8, 'annulation_rfq_brouillon', '72a4cf67fa497ed006ed3e56b0db04029d3aeb8678f6b410041656fcfe03f21b');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (9, 'role_api_fournisseur', 'f7dde0fee0d0d3f34fd1ab206d1f0993c45cc5f0fd6050a121bb4296e79aa61d');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (10, 'demande_reactivation', 'cf35a196fec8a3987ea2469dca823f0fe03c4bc0c53a063a632eb5442bdeb6a7');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (11, 'habilitation_journal_prix', '828c793917104b2e3b49a5c21ae736bf53c7eb1bb72e694c5e5a7ac5b53db77b');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (11, 'habilitation_journal_prix', 'f25aaffb1f949e12538fb57090f4eeb62973939c0eba59977dc4e2967c552f6c');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (12, 'confidentialite_par_la_base', 'e455a9e08667c62e8141fa84ac98bdc40c5600c7972dcd3d0d85a09f6c9ce39f');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (13, 'droits_ing_pm_grille_imports', '565e2f44ee37d43a74ef427cd7d2b37fc1e6bb96b602a773e203f6746f16e9a0');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (13, 'droits_ing_pm_grille_imports', '02ae89030fd0b8f9a70ee4feb1889ec2285cf7e49bbb1500be8421e6514a89f4');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (14, 'avancement_par_etape', '32d8382ef6b4a51503b0ecf3f4c57c56273aaa0ca2df1468ae97aa5f14fe3233');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (15, 'documents_cites_messagerie', 'dba7137a649a9c54d6b7c14c2d57ba3e28e3ef780f17398e507e957382da4ef9');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (16, 'commentaires_documents', '6233a79c352055c2fa4c7bbc78a985d4d7dbd10b8bc0c3bd88d4815bf4edc04a');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (17, 'clarification_avec_question', '907b9481f4d486602f69e3d28f322910240486239f2e303e126457a45bf5e7d2');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (18, 'non_lus_et_alertes', 'a08b104ddcd42079c2ae427e84559ad30a6eaecae713317434fc5506fcecb44e');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (19, 'commentaires_fournisseur', 'c8dd9aaf6382caf56fd45028ba7a7a0366ce5125d323e3e714407105e835223d');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (20, 'tolerance_exigences_internes', '744b193d480ea442d81ab1b91d38886b92cfbeaf2bbad6452ea52047e92d2f72');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (21, 'prix_par_ligne', 'd304c091f9430f93de97799f3d251e40f78a7b025a3af27dc48c914936d2dc07');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (22, 'extraction_ia', '58e75cf471763773ed11f0d741be60da075eb06767325a55b325ff4545789125');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (23, 'fin_session_inactivite', 'c7c5a418ac06826b775746f1060149c07eb80aca6e722a1c1dbc6613c8dd9015');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (24, 'ia_notes_explication', '2714c9e8f3a0e9873ff57c927b492fd4474a2f879a90a60a213db2fed2ebf170');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (25, 'circuit_validation', '348b1ec16b1d673e6fc813b3f651062a55c425a4d1b9d209cb98411c40018fee');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (18, 'non_lus_et_alertes', 'c141f8a8a534873629e417228f8665849004dddd2aae59873f814f471cb8c492');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (19, 'commentaires_fournisseur', 'cbac7c2627246278ded821cb22c1410e51ec3ea125b5054ce7a218eaeda24061');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (20, 'tolerance_exigences_internes', '3bf07a2b800e06852e82c72944a1fcde19577831536f4105bbfba7712b79566d');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (21, 'prix_par_ligne', 'fb118dfc4e8adc075fd37a39d89bcc435a309030ed92f5674eb7111d497de68e');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (22, 'extraction_ia', 'dda3ea14bca9663a2a3db4e0e3afde17c582953c9a5a98d5c3a14e4cb13d5252');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (23, 'fin_session_inactivite', 'c7c237bd7c6c8e46c029e84b22a6013ebf75fba9140fe23d0639c8b6aeb2cf3a');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (24, 'ia_notes_explication', '4d8dd758d8c176176fc99ec1b287e8acb3fcc30941a508e9f7be308d5a78ed04');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (25, 'circuit_validation', '02916fa680ef013cdac0b08074e8e5af6a98af46b5e85f2d1dd3aeabc505875a');
 INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (26, 'habilitation_secret_pm', 'a395ebb8f9442d1646093fc7807c4444b2a6bb6eaa7270a0918ec4c92e58c3fa');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (27, 'ia_confidential_azure', '8648f8d2ff2218dfb538276be2dc215fe6c698ee321a2cc6cb229bc035706049');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (28, 'edition_en_ligne', 'd63168939d3806c31182a9c743dd6fd21d9bd612f296deebf09894355334a8c3');
-INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (29, 'ia_exigences_datasheet', 'b8bc2d696b64510229c44ad29363253aefa1feb90211f9a018a9b2b37e47d62a');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (27, 'ia_confidential_azure', '5224fdda31554f1149c5b7bf9803564a8b29088d815f797bc7452e53d7b4b0a8');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (28, 'edition_en_ligne', '8e0a47f76cbeb38a017f3747940b35ef49d5f4fc31cf799feafbe15b52d17594');
+INSERT INTO migration_appliquee (numero, nom, empreinte_sha256) VALUES (29, 'ia_exigences_datasheet', '23772cf07b1d5e9af34ba4a9acd4307974388307708cb6a38af92fb27e9e2485');
 
 RESET ROLE;
 

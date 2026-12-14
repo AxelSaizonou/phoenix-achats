@@ -1,5 +1,5 @@
 -- Migration 0024 · passe une base v1.35 en v1.36 (30/11/2026). L'IA dans le MVP1 (E-172, E-173, décisions d'Axel
---  des 29 et 30/11) : projet CONFIDENTIAL jamais envoyé à l'IA hébergée tant qu’Orvaine n'a pas répondu (Q5) ;
+--  des 29 et 30/11) : projet CONFIDENTIAL jamais envoyé à l'IA hébergée tant que Bômi n'a pas répondu (Q5) ;
 --  notes proposées par l'IA rangées à part de la notation (usage 3) ; explication du classement calculé (usage 4).
 -- Exécutée par backend/scripts/migrer-base.mjs, dans une transaction, sous le rôle phoenix_migration.
 
@@ -11,7 +11,7 @@ SET LOCAL statement_timeout = '5min';
 -- =============================================================================
 -- v1.36 · IA DANS LE MVP1 (E-172, E-173) : HÉBERGEMENT SELON LA CLASSIFICATION, AIDE À LA NOTATION, TOP 3 EXPLIQUÉ
 -- Décisions d'Axel des 29 et 30/11 : l'IA lit, résume et explique ; l'humain note et choisit.
---  - E-173 : un projet CONFIDENTIAL n'est jamais envoyé à l'IA hébergée hors du poste (Azure UE) tant qu’Orvaine n'a pas
+--  - E-173 : un projet CONFIDENTIAL n'est jamais envoyé à l'IA hébergée hors du poste (Azure UE) tant que Bômi n'a pas
 --    répondu à Q5 (D-28) ; SECRET jamais, quel que soit l'hébergement (v1.34). Le service le vérifie avant l'envoi,
 --    la base refuse le résultat s'il passait quand même.
 --  - E-172, usage 3 : l'IA propose une note par critère noté à la main, avec sa justification. La proposition est
@@ -32,7 +32,7 @@ BEGIN
     PERFORM refuser('IA : un projet SECRET n''est jamais envoyé à l''IA');
   END IF;
   IF c = 'CONFIDENTIAL' AND p_hebergement = 'UE' THEN
-    PERFORM refuser('IA : un projet CONFIDENTIAL n''est pas envoyé à l''IA hébergée (E-173, en attente d’Orvaine, Q5)');
+    PERFORM refuser('IA : un projet CONFIDENTIAL n''est pas envoyé à l''IA hébergée (E-173, en attente de Bômi, Q5)');
   END IF;
 END $$;
 

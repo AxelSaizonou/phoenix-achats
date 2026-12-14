@@ -106,9 +106,9 @@ function MauvaisPortail({ fournisseur }: { fournisseur: boolean }) {
   const { deconnexion } = useSession();
   return (
     <div className="login"><div className="right"><div className="card">
-      <h2>{fournisseur ? 'Portail réservé aux fournisseurs' : 'Portail réservé aux collaborateurs Orvaine'}</h2>
+      <h2>{fournisseur ? 'Portail réservé aux fournisseurs' : 'Portail réservé aux collaborateurs Bômi'}</h2>
       <Notice k="err">{fournisseur
-        ? 'Votre compte est un compte Orvaine : utilisez le portail interne, joignable par le VPN d’Orvaine.'
+        ? 'Votre compte est un compte Bômi : utilisez le portail interne, joignable par le VPN de Bômi.'
         : 'Votre compte est un compte fournisseur : utilisez le portail fournisseur reçu avec votre invitation.'}</Notice>
       <Btn k="primary" onClick={deconnexion}>Se déconnecter</Btn>
     </div></div></div>

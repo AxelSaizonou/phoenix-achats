@@ -1,4 +1,4 @@
--- Migration 0019 · passe une base v1.30 en v1.31 (24/11/2026). Remarque 7 d’Orvaine du 22/11, option A de la note
+-- Migration 0019 · passe une base v1.30 en v1.31 (24/11/2026). Remarque 7 de Bômi du 22/11, option A de la note
 --  Phoenix_Note_Messagerie_Document (N49), choisie par Axel le 24/11, E-158 : un fil de discussion par document avec
 --  le fournisseur, en étendant les commentaires de la v1.28. Chaque commentaire porte une visibilité : INTERNE (jamais
 --  vu par un fournisseur) ou FOURNISSEUR (vu par ce seul fournisseur, jamais par ses concurrents).
@@ -8,15 +8,15 @@ SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '5min';
 
 -- =============================================================================
--- v1.31 · COMMENTAIRES OUVERTS AU FOURNISSEUR (remarque 7 d’Orvaine, N49 option A, E-158) · choix d'Axel du 24/11
+-- v1.31 · COMMENTAIRES OUVERTS AU FOURNISSEUR (remarque 7 de Bômi, N49 option A, E-158) · choix d'Axel du 24/11
 -- Un fournisseur commente, et répond, seulement sur une révision qu'il voit déjà dans son portail :
 --  - une pièce du dossier RFQ publié d'une consultation où son compte a activé son invitation ;
 --  - une révision d'un document final qu'il a déposé pour sa commande.
 -- Il ne lit que les commentaires de visibilité FOURNISSEUR ouverts pour son organisation : ni les commentaires
--- internes d’Orvaine, ni ceux d'un concurrent sur la même pièce. La visibilité et le fournisseur sont fixés à
+-- internes de Bômi, ni ceux d'un concurrent sur la même pièce. La visibilité et le fournisseur sont fixés à
 -- l'ouverture et ne changent plus (un commentaire interne ne devient jamais visible du fournisseur).
--- Côté Orvaine, l'ING et le PM ouvrent un commentaire FOURNISSEUR pour un fournisseur qui voit la révision ; le SAV
--- garde les commentaires internes. Le fournisseur ne corrige, ne valide ni ne clôt : ces suites restent à Orvaine.
+-- Côté Bômi, l'ING et le PM ouvrent un commentaire FOURNISSEUR pour un fournisseur qui voit la révision ; le SAV
+-- garde les commentaires internes. Le fournisseur ne corrige, ne valide ni ne clôt : ces suites restent à Bômi.
 -- =============================================================================
 ALTER TABLE commentaire_document ADD COLUMN visibilite text NOT NULL DEFAULT 'INTERNE';
 ALTER TABLE commentaire_document ADD COLUMN fournisseur_id bigint REFERENCES organisation;
@@ -63,7 +63,7 @@ LANGUAGE sql STABLE AS $$
    ORDER BY o.nom
 $$;
 
--- Ouverture d'un commentaire : la règle de la v1.28 pour Orvaine, plus la visibilité ; une règle propre au fournisseur
+-- Ouverture d'un commentaire : la règle de la v1.28 pour Bômi, plus la visibilité ; une règle propre au fournisseur
 CREATE OR REPLACE FUNCTION trg_commentaire_document() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE uid bigint := utilisateur_courant(); fou bigint := fournisseur_courant(); doc bigint; proj bigint;
         suivi text[] := ARRAY['statut','revision_correction_id','corrige_par','corrige_le','valide_par','valide_le',
@@ -107,7 +107,7 @@ BEGIN
     RETURN NEW;
   END IF;
   IF fou IS NOT NULL THEN
-    PERFORM refuser('commentaire : la correction, la validation et la clôture sont faites par Orvaine');
+    PERFORM refuser('commentaire : la correction, la validation et la clôture sont faites par Bômi');
   END IF;
   IF OLD.statut IN ('VALIDE','CLOS_SANS_SUITE') THEN
     PERFORM refuser('commentaire clos : il ne change plus, sa trace est conservée (ouvrir un nouveau commentaire)');
@@ -149,7 +149,7 @@ BEGIN
 END $$;
 
 -- Réponse : le fournisseur répond seulement dans un fil ouvert pour son organisation, sur une révision qu'il voit
--- encore ; côté Orvaine, un fil ouvert au fournisseur est tenu par l'ING et le PM
+-- encore ; côté Bômi, un fil ouvert au fournisseur est tenu par l'ING et le PM
 CREATE OR REPLACE FUNCTION trg_reponse_commentaire() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE c commentaire_document%ROWTYPE; fou bigint := fournisseur_courant();
 BEGIN

@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, jwtVerify, type JWTPayload, type JWTVerifyGetKey } from 'jose';
 
-// Deux annuaires d'identité : les fournisseurs (Entra External ID) et les employés Orvaine (Entra ID).
+// Deux annuaires d'identité : les fournisseurs (Entra External ID) et les employés Bômi (Entra ID).
 // Un jeton ne vaut que pour l'annuaire qui l'a émis (R-DEV-01 : l'identité vient du jeton).
 // Socle C1 (30/10), repris dans l'application v2 le 02/11 : JetonsService s'appuie sur ces fonctions.
 export type Annuaire = 'fournisseur' | 'interne';

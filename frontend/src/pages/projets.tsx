@@ -180,7 +180,7 @@ function NouveauProjet({ surFermer, surCree }: { surFermer: () => void; surCree:
   };
   return (
     <Dialogue titre="Nouveau projet" surFermer={surFermer} onSubmit={soumettre} actions={<><Btn onClick={surFermer}>Annuler</Btn><button className="btn primary" type="submit" disabled={occupe}>Créer le projet</button></>}>
-      <Notice>Le <b>code du projet</b> est attribué par Phoenix à la création : <span className="mono">ORV-{new Date().getFullYear()}-001</span>, puis 002, 003… (numéro remis à 1 chaque année). Il ne se modifie plus ensuite.</Notice>
+      <Notice>Le <b>code du projet</b> est attribué par Phoenix à la création : <span className="mono">BMI-{new Date().getFullYear()}-001</span>, puis 002, 003… (numéro remis à 1 chaque année). Il ne se modifie plus ensuite.</Notice>
       <Champ label="Nom"><input required value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} placeholder="Cooling water system" /></Champ>
       <div className="grid2">
         <Champ label="Client">
@@ -263,7 +263,7 @@ export function FicheProjet() {
                     <Table entetes={['Personne', 'Rôle', 'Habilitation']} lignes={f.equipe} rendu={(x: any) => [<Personne nom={x.nom} />, x.responsable_technique ? <span className="pile">{ROLE[x.role]}<Badge c="blue">Responsable technique</Badge></span> : ROLE[x.role], x.habilitation ? CLASSIFICATION[x.habilitation] : <span className="muted" title="Aucune habilitation fixée : le plafond du rôle s’applique">Standard</span>]} />
                   </Panel>
                   {f.qualite && (
-                    // v1.37 · N58 (remarque T4 d’Orvaine) : une demande de modification laisse une trace mesurable de la qualité de l'ingénierie
+                    // v1.37 · N58 (remarque T4 de Bômi) : une demande de modification laisse une trace mesurable de la qualité de l'ingénierie
                     <Panel titre="Qualité des documents techniques">
                       <div className="pad values">
                         <div><label>{traduire('Approuvés au premier passage')}</label><b>{f.qualite.pct_premier_passage == null ? '—' : `${String(f.qualite.pct_premier_passage).replace('.', ',')} %`}</b><small className="tag" style={{ display: 'block', marginTop: 4 }}>{traduire('{n} sur {total} approuvé(s)', { n: f.qualite.approuves_premier_passage, total: f.qualite.documents_approuves })}</small></div>
@@ -339,7 +339,7 @@ function EquipeProjet({ projetId, surFermer, surFait }: { projetId: number; surF
       onSubmit={() => void executer(() => api('POST', `/interne/projets/${projetId}/equipe`, corpsVerifie<'/api/interne/projets/{id}/equipe', 'post'>({ utilisateur_id: Number(f.utilisateur_id), role_code: f.role_code })), 'Personne affectée au projet').then((r) => { if (r) setF({ ...f, utilisateur_id: '' }); fait(r); })}
       actions={<><Btn onClick={surFermer}>Fermer</Btn><button className="btn primary" type="submit" disabled={occupe || !f.utilisateur_id}>Affecter</button></>}>
       <Notice>Vous affectez les ingénieurs et les SAV de ce projet. Un autre PM est affecté par l’ADM. Retirer une personne désactive son affectation : l’historique reste au journal.</Notice>
-      {/* v1.37 · N58 (remarque T3 d’Orvaine) : le responsable technique vérifie les documents techniques, le PM les approuve */}
+      {/* v1.37 · N58 (remarque T3 de Bômi) : le responsable technique vérifie les documents techniques, le PM les approuve */}
       <Notice>Le responsable technique est l’ingénieur qui vérifie les documents techniques du projet (calculs, conformité) avant votre approbation. Un seul à la fois ; en désigner un autre lui transfère la vérification.</Notice>
       <Charge d={d}>
         {(x: any) => (

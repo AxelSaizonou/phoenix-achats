@@ -114,7 +114,7 @@ export class MessagesController {
           ...offres.map((o) => ({
             canal: 'PRIVE', offre_id: o.offre_id, titre: `Privé · ${o.fournisseur}`, nb: o.nb_prive, non_lus: Number(o.non_lus_prive),
             ouvert: !ferme && (!r!.offre_preselectionnee || r!.offre_preselectionnee === o.offre_id),
-            sous_titre: r!.offre_preselectionnee ? (r!.offre_preselectionnee === o.offre_id ? 'Présélectionné' : 'Fermé après la présélection') : 'Orvaine et ce fournisseur',
+            sous_titre: r!.offre_preselectionnee ? (r!.offre_preselectionnee === o.offre_id ? 'Présélectionné' : 'Fermé après la présélection') : 'Bômi et ce fournisseur',
           })),
           ...offres.map((o) => ({ canal: 'INTERNE', offre_id: o.offre_id, titre: `Interne · offre ${o.fournisseur}`, nb: o.nb_interne, non_lus: Number(o.non_lus_interne), ouvert: true, sous_titre: 'ING et PM uniquement' })),
         ],

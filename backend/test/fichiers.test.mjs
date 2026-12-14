@@ -146,7 +146,7 @@ before(async () => {
 
   const S = Date.now();
   for (const [cle, f] of Object.entries(ESSAIS)) {
-    const r = await appel('POST', `/interne/projets/${projet}/documents`, jetons.ing, formulaire(`ORV-FIC-${cle}-${S}`, f));
+    const r = await appel('POST', `/interne/projets/${projet}/documents`, jetons.ing, formulaire(`BMI-FIC-${cle}-${S}`, f));
     assert.equal(r.statut, 201, `${cle} : ${JSON.stringify(r.corps)}`);
     depots[cle] = r.corps;
   }
@@ -206,13 +206,13 @@ test('4. un lien falsifié est refusé, un lien expiré aussi ; chaque télécha
 
 test('5. refus dès le dépôt : fichier trop gros (413), contenu différent du format annoncé (415)', async () => {
   const gros = { nom: 'gros.pdf', contenu: Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(1024 * 1024 + 10)]) };
-  assert.equal((await appel('POST', `/interne/projets/${projet}/documents`, jetons.ing, formulaire(`ORV-FIC-gros-${Date.now()}`, gros))).statut, 413);
+  assert.equal((await appel('POST', `/interne/projets/${projet}/documents`, jetons.ing, formulaire(`BMI-FIC-gros-${Date.now()}`, gros))).statut, 413);
   for (const f of [
     { nom: 'facture.pdf', contenu: Buffer.from('MZ\x90\x00 programme Windows') },
     { nom: 'offre.docx', contenu: pdf([['PDF deguise']]) },
     { nom: 'page.html', contenu: Buffer.from('<html><script>alert(1)</script></html>') },
   ]) {
-    const r = await appel('POST', `/interne/projets/${projet}/documents`, jetons.ing, formulaire(`ORV-FIC-faux-${Date.now()}`, f));
+    const r = await appel('POST', `/interne/projets/${projet}/documents`, jetons.ing, formulaire(`BMI-FIC-faux-${Date.now()}`, f));
     assert.equal(r.statut, 415, `${f.nom} → ${r.statut}`);
   }
 });

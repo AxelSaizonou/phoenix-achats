@@ -1,12 +1,12 @@
 // Projet de démonstration complet CW500 (24/11) : refroidissement d'une raffinerie côtière, lot 5 (tour de
 // refroidissement de 8 cellules, bassin de pompage, filtration), six packages menés à des étapes différentes.
 //
-// Inspiré de la STRUCTURE d'un dossier réel d’Orvaine (demande d'Axel du 24/11) : découpage du lot 5 en tour, bassin et
+// Inspiré de la STRUCTURE d'un dossier réel de Bômi (demande d'Axel du 24/11) : découpage du lot 5 en tour, bassin et
 // filtration ; spécifications A (bases et normes), B (fonctionnel), C (instrumentation et sécurité), D (essais, O&M,
 // repérage) ; notes de calcul, datasheets, checklists, plans d'inspection et d'essais, liste des soumissionnaires, P&ID,
 // plan d'ensemble, HAZOP ; contraintes d'un site marin chaud et classé ATEX. ANONYMISÉ (décision d'Axel du 24/11) :
 // client, EPC, site, fournisseurs, tags et montants sont inventés ; aucun texte, prix ni nom de fichier réel n'est repris.
-// Les textes des PDF sont en anglais, comme les dossiers d'achat d’Orvaine, et en ASCII (police standard du PDF).
+// Les textes des PDF sont en anglais, comme les dossiers d'achat de Bômi, et en ASCII (police standard du PDF).
 
 export const CW500 = {
   code: 'CW500',
@@ -23,11 +23,11 @@ const COMMERCIAL = ['Delivery: DDP Marsa; EXW EU acceptable if duly justified', 
   'Warranty: 24 months after commissioning or 36 months after delivery', 'Offers through the Phoenix supplier portal only'];
 const lettre = (lotCode, objet, perimetre, exigences) => ({
   titre: `Lettre RFQ ${objet} ${lotCode}`, nom: `RFQ-CW500-${lotCode}.pdf`,
-  pages: [[`REQUEST FOR QUOTATION - LOT ${lotCode}`, 'Orvaine Industrie, project CW500 (demonstration, fictitious data)', ...perimetre], [...SITE, ...exigences], COMMERCIAL],
+  pages: [[`REQUEST FOR QUOTATION - LOT ${lotCode}`, 'Bômi Industrie, project CW500 (demonstration, fictitious data)', ...perimetre], [...SITE, ...exigences], COMMERCIAL],
 });
 const numeros = (prefixe, de, nb) => Array.from({ length: nb }, (_, i) => `${prefixe}-${String(de + i).padStart(3, '0')}`);
 
-// Dossier du projet (avant les packages) : ce que l'EPC, le client et Orvaine ont écrit
+// Dossier du projet (avant les packages) : ce que l'EPC, le client et Bômi ont écrit
 export const DOSSIER = [
   ['SPEC', 'A1 - Bases de conception du lot 5', 'EPC', 'TECH-SPEC-A1 Design basis: 8-cell induced draft cooling tower, pumping basin, side-stream filtration'],
   ['SPEC', 'A2 - Codes et normes applicables', 'EPC', 'TECH-SPEC-A2 Codes: IEC 60079, IEC 60204, ISO 12944 (C5-M), ISO 1940, ISO 3746, EN ISO 12100'],

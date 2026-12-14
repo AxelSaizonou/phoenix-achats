@@ -61,7 +61,7 @@ export function Coque({ fil, children }: { fil: ReactNode; children: ReactNode }
       <GardeInactivite />
       <aside className={replie ? 'replie' : undefined} data-visite="menu">
         <Marque />
-        <div className="space">{traduire('ESPACE DE TRAVAIL')}<strong>{r === 'FOU' ? session.compte.organisation : 'Orvaine Industrie'}</strong></div>
+        <div className="space">{traduire('ESPACE DE TRAVAIL')}<strong>{r === 'FOU' ? session.compte.organisation : 'Bômi Industrie'}</strong></div>
         <div className="navlabel">{traduire(r === 'FOU' ? 'Portail fournisseur' : r === 'ADM' ? 'Administration' : 'Pilotage des achats')}</div>
         <nav aria-label="Navigation principale">
           {(NAV[groupe] ?? []).filter(([chemin]) => chemin !== '/journal' || session.affectations.some((a) => a.role === 'PM' || a.role === 'ING')).map(([chemin, icone, libelle]) => (
@@ -114,9 +114,9 @@ export function Coque({ fil, children }: { fil: ReactNode; children: ReactNode }
         </div>
       </header>
       <main>
-        <div className="bread">{traduire(r === 'FOU' ? 'Espace fournisseur' : 'Espace Orvaine')} <span style={{ margin: '0 8px' }}>/</span> {typeof fil === 'string' ? traduire(fil) : fil}</div>
+        <div className="bread">{traduire(r === 'FOU' ? 'Espace fournisseur' : 'Espace Bômi')} <span style={{ margin: '0 8px' }}>/</span> {typeof fil === 'string' ? traduire(fil) : fil}</div>
         {children}
-        <footer><span>PHOENIX · Orvaine Industrie · <a href="/confidentialite" style={{ color: 'inherit' }}>{traduire('Protection des données')}</a></span><span>MVP V1 · base v1.41</span></footer>
+        <footer><span>PHOENIX · Bômi Industrie · <a href="/confidentialite" style={{ color: 'inherit' }}>{traduire('Protection des données')}</a></span><span>MVP V1 · base v1.41</span></footer>
       </main>
       {visite.ouverte && <VisiteGuidee role={r} surFin={visite.terminer} />}
     </>

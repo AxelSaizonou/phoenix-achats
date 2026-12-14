@@ -228,7 +228,7 @@
 <text text-anchor="start" x="895.67" y="-1688" font-family="Arial Bold" font-size="18.00">phoenix.alias_composant</text>
 <text text-anchor="start" x="1078.13" y="-1688" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="1109.24" y="-1688" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="543.77" y="-1673.6" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
+<text text-anchor="start" x="543.77" y="-1673.6" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
 <polygon fill="none" stroke="black" points="536.77,-1633.4 536.77,-1664.2 1561.52,-1664.2 1561.52,-1633.4 536.77,-1633.4"/>
 <text text-anchor="start" x="543.77" y="-1645.6" font-family="Arial" font-size="14.00">alias_id </text>
 <text text-anchor="start" x="595.13" y="-1645.6" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
@@ -337,7 +337,7 @@
 <polygon fill="none" stroke="black" points="1666.14,-1279.2 1666.14,-1310 2664.14,-1310 2664.14,-1279.2 1666.14,-1279.2"/>
 <text text-anchor="start" x="1673.14" y="-1291.4" font-family="Arial" font-size="14.00">visible_fournisseur </text>
 <text text-anchor="start" x="1792.98" y="-1291.4" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<text text-anchor="start" x="1850.58" y="-1291.4" font-family="Arial" font-size="14.00"> Faux = champ interne d’Orvaine : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
+<text text-anchor="start" x="1850.58" y="-1291.4" font-family="Arial" font-size="14.00"> Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
 <polygon fill="none" stroke="black" points="1666.14,-1248.4 1666.14,-1279.2 2664.14,-1279.2 2664.14,-1248.4 1666.14,-1248.4"/>
 <text text-anchor="start" x="1673.14" y="-1260.6" font-family="Arial" font-size="14.00">ia_hebergement </text>
 <text text-anchor="start" x="1778.22" y="-1260.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>

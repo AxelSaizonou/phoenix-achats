@@ -1,6 +1,6 @@
 // Jeux fictifs pour l'IA d'extraction des offres (N50, décision d'Axel du 24/11).
-// Construits sur le modèle des documents réels d’Orvaine (structure d'une RFQ en 10 sections, offres mêlant anglais et
-// français, écarts du type de ceux relevés par l'équipe Orvaine), mais ENTIÈREMENT FICTIFS : client, fournisseurs,
+// Construits sur le modèle des documents réels de Bômi (structure d'une RFQ en 10 sections, offres mêlant anglais et
+// français, écarts du type de ceux relevés par l'équipe Bômi), mais ENTIÈREMENT FICTIFS : client, fournisseurs,
 // références et prix inventés. Aucun document réel n'entre dans le dépôt ni n'est envoyé à un service d'IA.
 // Équipements et caractéristiques techniques réalistes (moteurs IE4, ventilateurs axiaux, pompes, instruments).
 //
@@ -25,11 +25,11 @@ const require = createRequire(join(ici, '../../../frontend/package.json'));
 const { chromium } = require('playwright-core');
 
 const CLIENT = { nom: 'Nordhaven Refining NV', site: 'Raffinerie de Nordhaven, Unité 300', adresse: 'Havenweg 12, 9000 Gent (BE)' };
-const ACHETEUR = 'Orvaine Industrie NV · Projects & Engineering Department';
+const ACHETEUR = 'Bômi Industrie NV · Projects & Engineering Department';
 
 // ------------------------------------------------------------------ Les 4 jeux
 // champs : les 7 informations d'en-tête lues par Phoenix (table valeur_extraite) ; ecarts : ce qu'un ingénieur de
-// Orvaine relèverait en comparant l'offre à la RFQ (gravité : BLOQUANT, MAJEUR, MINEUR).
+// Bômi relèverait en comparant l'offre à la RFQ (gravité : BLOQUANT, MAJEUR, MINEUR).
 const JEUX = [
   {
     code: 'JEU-01', titre: 'Moteurs de ventilateurs de tour de refroidissement', rfq: 'RFQ-NHR-MOT-01', date: '15-09-2026',
@@ -271,7 +271,7 @@ async function pdf(html, chemin, scan = false) {
   await page.pdf({ path: chemin, format: 'A4', printBackground: true });
 }
 
-const attendu = { avertissement: 'Jeux ENTIÈREMENT FICTIFS (client, fournisseurs, références, prix) construits sur le modèle des documents d’Orvaine ; voir generer.mjs.', jeux: [] };
+const attendu = { avertissement: 'Jeux ENTIÈREMENT FICTIFS (client, fournisseurs, références, prix) construits sur le modèle des documents de Bômi ; voir generer.mjs.', jeux: [] };
 for (const j of JEUX) {
   const dossier = join(ici, j.code);
   mkdirSync(dossier, { recursive: true });

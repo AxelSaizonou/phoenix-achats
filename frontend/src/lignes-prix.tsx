@@ -20,7 +20,7 @@ export function TableLignesPrix({ lignes, total }: { lignes: LignePrix[]; total?
   return (
     <div style={{ overflow: 'auto' }}>
       <table className="lignes-prix">
-        <thead><tr><th>{t('Ligne')}</th><th>{t('Repère Orvaine')}</th><th>{t('Désignation')}</th><th className="n">{t('Qté')}</th><th className="n">{t('Prix unitaire HT')}</th><th className="n">{t('Total HT')}</th></tr></thead>
+        <thead><tr><th>{t('Ligne')}</th><th>{t('Repère Bômi')}</th><th>{t('Désignation')}</th><th className="n">{t('Qté')}</th><th className="n">{t('Prix unitaire HT')}</th><th className="n">{t('Total HT')}</th></tr></thead>
         <tbody>
           {lignes.map((l) => (
             <tr key={l.numero}>
@@ -83,12 +83,12 @@ export function SaisieLignesPrix({ versionId, numero, composants, devises, surFe
       </div>
       <div style={{ overflow: 'auto' }}>
         <table className="lignes-prix saisie">
-          <thead><tr><th>{t('Ligne')}</th><th>{t('Repère Orvaine')}</th><th>{t('Désignation')}</th><th className="n">{t('Qté')}</th><th className="n">{t('Prix unitaire HT')}</th><th className="n">{t('Total HT')}</th><th /></tr></thead>
+          <thead><tr><th>{t('Ligne')}</th><th>{t('Repère Bômi')}</th><th>{t('Désignation')}</th><th className="n">{t('Qté')}</th><th className="n">{t('Prix unitaire HT')}</th><th className="n">{t('Total HT')}</th><th /></tr></thead>
           <tbody>
             {lues.map((l, i) => (
               <tr key={i}>
                 <td className="n">{i + 1}</td>
-                <td><select aria-label={t('Repère Orvaine, ligne {n}', { n: i + 1 })} value={l.composant} onChange={(e) => {
+                <td><select aria-label={t('Repère Bômi, ligne {n}', { n: i + 1 })} value={l.composant} onChange={(e) => {
                   const k = composants.find((c) => String(c.composant_id) === e.target.value);
                   maj(i, { composant: e.target.value, ...(k && !l.libelle.trim() ? { libelle: k.designation } : {}) });
                 }}>

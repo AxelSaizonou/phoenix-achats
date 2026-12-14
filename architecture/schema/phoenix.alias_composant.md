@@ -2,7 +2,7 @@
 
 ## Description
 
-Autres écritures du tag d'un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)
+Autres écritures du tag d'un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)
 
 ## Columns
 
@@ -28,7 +28,7 @@ Autres écritures du tag d'un composant (client, EPC, Orvaine, fournisseur, anci
 | ------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | alias_composant_check                             | CHECK       | CHECK (((statut = 'A_CONTROLER'::text) OR (valide_par IS NOT NULL)))                                                                   |
 | alias_composant_statut_check                      | CHECK       | CHECK ((statut = ANY (ARRAY['A_CONTROLER'::text, 'VALIDE'::text])))                                                                    |
-| alias_composant_type_alias_check                  | CHECK       | CHECK ((type_alias = ANY (ARRAY['CLIENT'::text, 'EPC'::text, 'ORVAINE'::text, 'FOURNISSEUR'::text, 'HISTORIQUE'::text, 'SERIE'::text]))) |
+| alias_composant_type_alias_check                  | CHECK       | CHECK ((type_alias = ANY (ARRAY['CLIENT'::text, 'EPC'::text, 'BOMI'::text, 'FOURNISSEUR'::text, 'HISTORIQUE'::text, 'SERIE'::text]))) |
 | alias_composant_valeur_check                      | CHECK       | CHECK ((length(TRIM(BOTH FROM valeur)) > 0))                                                                                           |
 | alias_composant_cree_par_fkey                     | FOREIGN KEY | FOREIGN KEY (cree_par) REFERENCES utilisateur(utilisateur_id)                                                                          |
 | alias_composant_valide_par_fkey                   | FOREIGN KEY | FOREIGN KEY (valide_par) REFERENCES utilisateur(utilisateur_id)                                                                        |

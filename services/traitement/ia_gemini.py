@@ -1,7 +1,7 @@
 """Prototype d'extraction des offres par IA (Gemini, Google), en attendant le service Azure en Europe (E-76).
 
 Décisions d'Axel du 24/11 : prototype avec Gemini, offre gratuite ; donc SEULEMENT les jeux fictifs
-(presentation/demo/jeux-ia), jamais un document réel d’Orvaine. Ce module refuse tout fichier hors de ces jeux.
+(presentation/demo/jeux-ia), jamais un document réel de Bômi. Ce module refuse tout fichier hors de ces jeux.
 
 - Clé : lue dans le fichier indiqué par GEMINI_CLE_FICHIER (par défaut hors du dépôt, sur le poste d'Axel), envoyée
   dans l'en-tête x-goog-api-key, jamais affichée ni écrite dans un journal.

@@ -72,7 +72,7 @@
 <text text-anchor="start" x="289.89" y="-1056.6" font-family="Arial Bold" font-size="18.00">phoenix.type_composant_caracteristique</text>
 <text text-anchor="start" x="584.29" y="-1056.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="615.41" y="-1056.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="50.2" y="-1042.2" font-family="Arial" font-size="14.00" fill="#333333">Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l&#39;ADM ; [HYPOTHÈSE] liste à valider avec Orvaine</text>
+<text text-anchor="start" x="50.2" y="-1042.2" font-family="Arial" font-size="14.00" fill="#333333">Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l&#39;ADM ; [HYPOTHÈSE] liste à valider avec Bômi</text>
 <polygon fill="none" stroke="black" points="43.2,-1002 43.2,-1032.8 955.47,-1032.8 955.47,-1002 43.2,-1002"/>
 <text text-anchor="start" x="50.2" y="-1014.2" font-family="Arial" font-size="14.00">type_composant </text>
 <text text-anchor="start" x="156.82" y="-1014.2" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
@@ -148,7 +148,7 @@
 <polygon fill="none" stroke="black" points="1060.34,-817.2 1060.34,-848 2058.33,-848 2058.33,-817.2 1060.34,-817.2"/>
 <text text-anchor="start" x="1067.34" y="-829.4" font-family="Arial" font-size="14.00">visible_fournisseur </text>
 <text text-anchor="start" x="1187.17" y="-829.4" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<text text-anchor="start" x="1244.78" y="-829.4" font-family="Arial" font-size="14.00"> Faux = champ interne d’Orvaine : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
+<text text-anchor="start" x="1244.78" y="-829.4" font-family="Arial" font-size="14.00"> Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
 <polygon fill="none" stroke="black" points="1060.34,-786.4 1060.34,-817.2 2058.33,-817.2 2058.33,-786.4 1060.34,-786.4"/>
 <text text-anchor="start" x="1067.34" y="-798.6" font-family="Arial" font-size="14.00">ia_hebergement </text>
 <text text-anchor="start" x="1172.41" y="-798.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>

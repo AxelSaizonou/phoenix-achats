@@ -2,7 +2,7 @@
 
 ## Description
 
-Grille pondérée (modèle ORV-BID), poids du PM. US-05, US-16
+Grille pondérée (modèle BMI-BID), poids du PM. US-05, US-16
 
 ## Columns
 

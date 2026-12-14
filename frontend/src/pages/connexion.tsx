@@ -33,8 +33,8 @@ export function Connexion() {
         <div>
           <Marque taille={30} />
           <h1>{traduire('Achats de composants')}</h1>
-          {/* 23/11 (demande d’Orvaine du 22/11) : le portail interne publié ne montre pas le mot « fournisseur » */}
-          <p className="intro">{traduire(import.meta.env.VITE_ESPACE === 'interne' ? 'Orvaine Industrie · ingénieurs, chefs de projet et SAV.' : 'Orvaine Industrie · ingénieurs, chefs de projet, SAV et fournisseurs invités.')}</p>
+          {/* 23/11 (demande de Bômi du 22/11) : le portail interne publié ne montre pas le mot « fournisseur » */}
+          <p className="intro">{traduire(import.meta.env.VITE_ESPACE === 'interne' ? 'Bômi Industrie · ingénieurs, chefs de projet et SAV.' : 'Bômi Industrie · ingénieurs, chefs de projet, SAV et fournisseurs invités.')}</p>
           {/* Ce que l'outil garantit, en faits vérifiables, plutôt qu'un slogan (DESIGN.md, partie 1) */}
           <ul className="garanties">
             <li><IconRoute size={16} stroke={1.6} aria-hidden />{traduire('De la spécification à la commande, dans un seul dossier, sans échange par mail.')}</li>
@@ -43,7 +43,7 @@ export function Connexion() {
             <li><IconShieldCheck size={16} stroke={1.6} aria-hidden />{traduire('Double facteur obligatoire pour tous les comptes.')}</li>
           </ul>
         </div>
-        <div style={{ fontSize: 11 }}>{traduire('Orvaine Industrie · données confidentielles · accès journalisé · ')}<a href="/confidentialite" style={{ color: 'inherit' }}>{traduire('Protection des données')}</a></div>
+        <div style={{ fontSize: 11 }}>{traduire('Bômi Industrie · données confidentielles · accès journalisé · ')}<a href="/confidentialite" style={{ color: 'inherit' }}>{traduire('Protection des données')}</a></div>
       </div>
       <div className="right">
         <div className="card">
@@ -54,7 +54,7 @@ export function Connexion() {
               <button type="button" lang="en" aria-pressed={langue === 'en'} onClick={() => langue !== 'en' && changerLangue('en')}>English</button>
             </div>
             <h2>{traduire('Se connecter')}</h2>
-            <p className="sub" style={{ margin: '4px 0 0' }}>{traduire(import.meta.env.VITE_ESPACE === 'fournisseur' ? 'Portail fournisseur' : import.meta.env.VITE_ESPACE === 'interne' ? 'Espace Orvaine' : 'Espace Orvaine et portail fournisseur')}</p>
+            <p className="sub" style={{ margin: '4px 0 0' }}>{traduire(import.meta.env.VITE_ESPACE === 'fournisseur' ? 'Portail fournisseur' : import.meta.env.VITE_ESPACE === 'interne' ? 'Espace Bômi' : 'Espace Bômi et portail fournisseur')}</p>
           </div>
           {erreur && <Notice k="err">{erreur}</Notice>}
           {motif && <Notice>{motif}</Notice>}
@@ -63,8 +63,8 @@ export function Connexion() {
             <>
               {import.meta.env.VITE_ESPACE !== 'fournisseur' && (
                 <>
-                  <p className="sub">{traduire('Collaborateur Orvaine')}</p>
-                  <Btn k="primary" disabled={!configuration.interne} onClick={() => void executer(() => connexionEntra('interne'))}><IconLogin2 size={16} stroke={1.6} aria-hidden />{traduire('Se connecter avec le compte Microsoft Orvaine')}</Btn>
+                  <p className="sub">{traduire('Collaborateur Bômi')}</p>
+                  <Btn k="primary" disabled={!configuration.interne} onClick={() => void executer(() => connexionEntra('interne'))}><IconLogin2 size={16} stroke={1.6} aria-hidden />{traduire('Se connecter avec le compte Microsoft Bômi')}</Btn>
                   <p className="tag" style={{ margin: 0 }}>{traduire('Authentification unique (Entra ID) et double facteur obligatoire.')}</p>
                 </>
               )}
@@ -122,7 +122,7 @@ export function Activation() {
           {(i: any) => (
             <>
               <h2>Invitation à la consultation {i.numero_rfq}</h2>
-              <p className="sub" style={{ margin: 0 }}>Orvaine Industrie invite {i.organisation} à remettre une offre pour le package <b>{i.code_package} · {i.package_nom}</b>. Date limite : {echeance(i.date_limite)} (heure de Bruxelles).</p>
+              <p className="sub" style={{ margin: 0 }}>Bômi Industrie invite {i.organisation} à remettre une offre pour le package <b>{i.code_package} · {i.package_nom}</b>. Date limite : {echeance(i.date_limite)} (heure de Bruxelles).</p>
               <Etapes items={['E-mail vérifié', 'Double facteur', 'Conditions', 'Accès']} courante={i.statut === 'ACTIVEE' ? 4 : 2} />
               {configuration?.mode === 'dev'
                 ? <Notice>Mode développement : l’e-mail et le double facteur ne sont <b>pas</b> vérifiés ici. En production, ils sont imposés par l’annuaire fournisseurs (Entra External ID) avant d’arriver sur cette page.</Notice>

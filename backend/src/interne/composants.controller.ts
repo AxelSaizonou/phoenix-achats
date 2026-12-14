@@ -13,7 +13,7 @@ import { FichierRecu, FichiersService } from '../fichiers/fichiers.service';
 
 const ModifPackage = z.object({ nom: texte(2, 200).optional(), budget_min_eur: montant.nullable().optional(), budget_max_eur: montant.nullable().optional() });
 const AjoutPanel = z.object({ fournisseur_id: id });
-// E-97 : la référence (ORV-2026-001-MOT-01-003) est générée par la base. E-98 : le tag client est
+// E-97 : la référence (BMI-2026-001-MOT-01-003) est générée par la base. E-98 : le tag client est
 // facultatif à la création. E-96 : la nature vient du type, elle n'est plus saisie.
 const NouveauComposant = z.object({
   tag: texte(1, 80).optional(),
@@ -29,7 +29,7 @@ const ModifComposant = z.object({
 const VerifTag = z.object({ projet: id, tag: z.string().trim().min(1).max(80), sauf: id.optional() });
 const NouvelAlias = z.object({
   valeur: texte(1, 120),
-  type_alias: z.enum(['CLIENT', 'EPC', 'ORVAINE', 'FOURNISSEUR', 'HISTORIQUE', 'SERIE']),
+  type_alias: z.enum(['CLIENT', 'EPC', 'BOMI', 'FOURNISSEUR', 'HISTORIQUE', 'SERIE']),
   source_document_id: id.optional(),
 });
 const NouvelleExigence = z
@@ -400,7 +400,7 @@ export class ComposantsController {
     );
   }
 
-  // ------------------------------------------------------------------ Imports Excel d’Orvaine (US-03, base v1.25)
+  // ------------------------------------------------------------------ Imports Excel de Bômi (US-03, base v1.25)
   // Les règles sont dans la base (trg_import_liste, appliquer_import_liste, demander_import_exigences) ;
   // l'API vérifie le droit, range le fichier, puis relaie la réponse de la base.
 
@@ -487,7 +487,7 @@ export class ComposantsController {
   }
 
   @Post('revisions/:id/import-exigences')
-  @ApiOperation({ summary: 'Lire les exigences d’une datasheet d’Orvaine : Excel par Python, PDF par l’IA (exigences proposées, à vérifier) ; une exigence déjà saisie n’est jamais écrasée' })
+  @ApiOperation({ summary: 'Lire les exigences d’une datasheet de Bômi : Excel par Python, PDF par l’IA (exigences proposées, à vérifier) ; une exigence déjà saisie n’est jamais écrasée' })
   importerExigences(@Moi() u: Utilisateur, @Param('id', Id) revisionId: number) {
     return this.db.tx(u.id, async (tx) => {
       const ctx = await contexte(tx, 'revision', revisionId);

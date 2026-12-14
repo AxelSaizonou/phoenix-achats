@@ -34,7 +34,7 @@ function emisJusteMaintenant(emisLe) {
 }
 
 const F = ['fournisseur', 'https://fournisseurs.test', 'phoenix-fournisseur'];
-const I = ['interne', 'https://orvaine.test', 'phoenix-interne'];
+const I = ['interne', 'https://bomi.test', 'phoenix-interne'];
 
 describe('verifierJeton', () => {
   test('accepte un jeton de son propre annuaire et renvoie l’identifiant et l’adresse', async () => {
@@ -94,11 +94,11 @@ describe('chargerConfigAnnuaire', () => {
 
   test('lit la configuration depuis l’environnement (variables ENTRA_*)', () => {
     const config = chargerConfigAnnuaire('interne', {
-      ENTRA_INTERNE_ISSUER: 'https://orvaine.test',
+      ENTRA_INTERNE_ISSUER: 'https://bomi.test',
       ENTRA_INTERNE_AUDIENCE: 'phoenix-interne',
-      ENTRA_INTERNE_JWKS_URI: 'https://orvaine.test/cles.json',
+      ENTRA_INTERNE_JWKS_URI: 'https://bomi.test/cles.json',
     });
-    assert.equal(config.emetteur, 'https://orvaine.test');
+    assert.equal(config.emetteur, 'https://bomi.test');
     assert.equal(config.audience, 'phoenix-interne');
     assert.equal(config.annuaire, 'interne');
   });
@@ -139,7 +139,7 @@ describe('preuve du MFA dans le jeton (acrs)', () => {
   });
 
   test('chargerConfigAnnuaire lit ENTRA_INTERNE_MFA_ACRS', () => {
-    const env = { ENTRA_INTERNE_ISSUER: 'https://orvaine.test', ENTRA_INTERNE_AUDIENCE: 'a', ENTRA_INTERNE_JWKS_URI: 'https://orvaine.test/k.json' };
+    const env = { ENTRA_INTERNE_ISSUER: 'https://bomi.test', ENTRA_INTERNE_AUDIENCE: 'a', ENTRA_INTERNE_JWKS_URI: 'https://bomi.test/k.json' };
     assert.equal(chargerConfigAnnuaire('interne', env).contexteMfa, undefined);
     assert.equal(chargerConfigAnnuaire('interne', { ...env, ENTRA_INTERNE_MFA_ACRS: 'c1' }).contexteMfa, 'c1');
   });
@@ -153,7 +153,7 @@ describe('démarrage en production', async () => {
   const configJs = fileURLToPath(new URL('../dist/config.js', import.meta.url));
   const base = {
     PATH: process.env.PATH, NODE_ENV: 'production', DATABASE_URL: 'postgres://x@localhost/x',
-    ENTRA_INTERNE_ISSUER: 'https://orvaine.test', ENTRA_INTERNE_AUDIENCE: 'a', ENTRA_INTERNE_JWKS_URI: 'https://orvaine.test/k.json',
+    ENTRA_INTERNE_ISSUER: 'https://bomi.test', ENTRA_INTERNE_AUDIENCE: 'a', ENTRA_INTERNE_JWKS_URI: 'https://bomi.test/k.json',
     // autres garde-fous de production satisfaits, pour isoler celui qui est testé
     STORAGE_MODE: 'azure', AZURE_STORAGE_ACCOUNT: 'phoenixtest', LINK_SECRET: 'y'.repeat(32),
   };

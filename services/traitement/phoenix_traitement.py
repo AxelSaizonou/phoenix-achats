@@ -23,7 +23,7 @@ Travaux traités :
   IMPORT_DATASHEET  datasheet Excel remplie par le fournisseur (openpyxl, valeurs calculées) : une valeur
                     offerte par exigence, avec sa cellule ; introuvable, ambiguë ou autre unité → « non
                     trouvée » avec la raison. Règle de lecture dans datasheet.py. L'ingénieur valide ensuite.
-                    v1.41 : datasheet d’Orvaine (exigences) en PDF lue par l'IA si IA_MODE ≠ off (usage 2) ;
+                    v1.41 : datasheet de Bômi (exigences) en PDF lue par l'IA si IA_MODE ≠ off (usage 2) ;
                     chaque exigence proposée porte sa phrase et sa page, vérifiées par Python, et reste
                     « à vérifier » par l'ING ou le PM : la base refuse la publication de la RFQ avant.
 Non traité (laissé en attente, visible dans la supervision) :
@@ -532,7 +532,7 @@ def traiter_import_datasheet(conn: psycopg.Connection, travail: dict) -> tuple[b
         (travail["fichier_id"],),
     ).fetchone()
     if p is None:
-        return traiter_exigences_orvaine(conn, travail)  # v1.25 : datasheet d’Orvaine, import demandé par l'ING ou le PM
+        return traiter_exigences_bomi(conn, travail)  # v1.25 : datasheet de Bômi, import demandé par l'ING ou le PM
     version_id, chemin, statut, rfq_id = p
     if statut != "SAIN":
         return False, "fichier non sain"
@@ -569,11 +569,11 @@ def traiter_import_datasheet(conn: psycopg.Connection, travail: dict) -> tuple[b
     return True, f"{nb} / {len(valeurs)} valeurs lues dans la datasheet, à valider par l'ingénieur"
 
 
-def traiter_exigences_orvaine(conn: psycopg.Connection, travail: dict) -> tuple[bool, str]:
-    """v1.25 · US-03 : exigences lues dans une datasheet Excel d’Orvaine, pour les composants liés à ce document.
+def traiter_exigences_bomi(conn: psycopg.Connection, travail: dict) -> tuple[bool, str]:
+    """v1.25 · US-03 : exigences lues dans une datasheet Excel de Bômi, pour les composants liés à ce document.
     Caractéristiques cherchées : celles du type de chaque composant (toutes, si le type n'en propose aucune).
     Une exigence déjà saisie n'est jamais écrasée ; l'ING contrôle ensuite le tableau des exigences."""
-    from datasheet import ClasseurIllisible, Exigence, est_xlsx, lire_datasheet_orvaine
+    from datasheet import ClasseurIllisible, Exigence, est_xlsx, lire_datasheet_bomi
 
     r = conn.execute(
         """SELECT rv.revision_id, f.chemin_stockage, f.statut_antivirus, d.document_id
@@ -609,7 +609,7 @@ def traiter_exigences_orvaine(conn: psycopg.Connection, travail: dict) -> tuple[
     exigences = [Exigence(i, tuple(x for x in (l[2], l[3]) if x), l[4], l[5], l[6], l[7]) for i, l in cible.items()]
     ecrites = 0
     try:
-        valeurs = lire_datasheet_orvaine(contenu, exigences)
+        valeurs = lire_datasheet_bomi(contenu, exigences)
     except ClasseurIllisible as e:
         return True, f"classeur Excel illisible ({e}) : exigences à saisir à la main"
     trouvees = sum(1 for v in valeurs if v.trouve)
@@ -631,7 +631,7 @@ def traiter_exigences_orvaine(conn: psycopg.Connection, travail: dict) -> tuple[
 
 
 def exigences_par_ia(conn: psycopg.Connection, contenu: bytes, lignes: list, revision_id: int) -> tuple[bool, str]:
-    """v1.41 · E-172, usage 2 : datasheet PDF d’Orvaine lue par l'IA ; chaque exigence gardée porte sa phrase recopiée,
+    """v1.41 · E-172, usage 2 : datasheet PDF de Bômi lue par l'IA ; chaque exigence gardée porte sa phrase recopiée,
     vérifiée sur sa page par Python, et reste « à vérifier » par l'ING ou le PM (la base refuse la publication avant)."""
     from lecture_pdf import PdfIllisible, lire_textes_pdf
 
@@ -877,7 +877,7 @@ def limites_par_tour() -> dict[str, int]:
     l'antivirus, pour qu'un lot d'offres ne retarde pas l'analyse des autres dépôts (ER12, analyse de risques v1.5)."""
     if IA is None or IA.mode == "off":
         return {}
-    # v1.41 : une datasheet PDF d’Orvaine est lue par l'IA (usage 2) : un import par tour aussi
+    # v1.41 : une datasheet PDF de Bômi est lue par l'IA (usage 2) : un import par tour aussi
     return {"EXTRACTION_OFFRE": 1, "IMPORT_DATASHEET": 1, "SUGGESTION_NOTES_IA": 1, "EXPLICATION_CLASSEMENT_IA": 1}
 
 

@@ -1,4 +1,4 @@
-// Imports Excel d’Orvaine (US-03, base v1.25). Les règles sont dans la base ; l'écran demande, montre l'aperçu, puis confirme.
+// Imports Excel de Bômi (US-03, base v1.25). Les règles sont dans la base ; l'écran demande, montre l'aperçu, puis confirme.
 //  - Liste de composants : antivirus, lecture par le service Python dans un aperçu, création par l'ING ou le PM.
 //  - Exigences d'une datasheet : lecture demandée sur une révision Excel ; une exigence déjà saisie n'est jamais écrasée.
 //    v1.41 · E-172, usage 2 : une datasheet PDF est lue par l'IA ; exigences proposées, à vérifier avant la publication.

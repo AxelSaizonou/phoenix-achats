@@ -1,5 +1,5 @@
 -- Migration 0023 · passe une base v1.34 en v1.35 (29/11/2026). Fin de session après inactivité décidée par la base
---  (E-170, décision d'Axel du 29/11 : « tout doit être décidé par la base » ; remarque T6 d’Orvaine, N59). Les portails
+--  (E-170, décision d'Axel du 29/11 : « tout doit être décidé par la base » ; remarque T6 de Bômi, N59). Les portails
 --  (PR #125) ne faisaient que fermer l'écran : un jeton encore valable (8 h) passait toujours. Reprise réécrite du travail
 --  du 25/11 resté sur une branche jamais fusionnée (étiquette archive/2026-11-29/fin-session-base).
 -- Exécutée par backend/scripts/migrer-base.mjs, dans une transaction, sous le rôle phoenix_migration.

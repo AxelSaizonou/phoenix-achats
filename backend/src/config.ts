@@ -15,7 +15,7 @@ const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3000),
   // Séparation physique (décision A + B du 02/11, E-93) : le même code est déployé deux fois.
-  // interne : routes /api/interne seulement, jetons de l'annuaire Orvaine, aucune adresse publique.
+  // interne : routes /api/interne seulement, jetons de l'annuaire Bômi, aucune adresse publique.
   // fournisseur : routes /api/fournisseur seulement, jetons de l'annuaire fournisseurs, derrière Front Door.
   // tous : les deux espaces dans un seul processus, développement et tests uniquement.
   ESPACE: z.enum(['interne', 'fournisseur', 'tous']).default('tous'),

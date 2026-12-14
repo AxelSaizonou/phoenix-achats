@@ -100,7 +100,7 @@
 <text text-anchor="start" x="1279.38" y="-375" font-family="Arial Bold" font-size="18.00">phoenix.organisation</text>
 <text text-anchor="start" x="1430.85" y="-375" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="1461.96" y="-375" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="1255.12" y="-360.6" font-family="Arial" font-size="14.00" fill="#333333">Orvaine, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
+<text text-anchor="start" x="1255.12" y="-360.6" font-family="Arial" font-size="14.00" fill="#333333">Bômi, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
 <polygon fill="none" stroke="black" points="1248.12,-320.4 1248.12,-351.2 1586.59,-351.2 1586.59,-320.4 1248.12,-320.4"/>
 <text text-anchor="start" x="1255.12" y="-332.6" font-family="Arial" font-size="14.00">organisation_id </text>
 <text text-anchor="start" x="1353.97" y="-332.6" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

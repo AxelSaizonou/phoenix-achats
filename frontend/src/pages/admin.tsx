@@ -95,13 +95,13 @@ function NouveauCompte({ surFermer, surCree }: { surFermer: () => void; surCree:
   return (
     <Dialogue titre="Créer un compte interne" surFermer={surFermer} onSubmit={() => void executer(() => api('POST', '/interne/admin/utilisateurs', corpsVerifie<'/api/interne/admin/utilisateurs', 'post'>({ ...f, prenom: f.prenom || undefined })), 'Compte créé').then((r) => r && surCree())}
       actions={<><Btn onClick={surFermer}>Annuler</Btn><button className="btn primary" type="submit" disabled={occupe}>Créer</button></>}>
-      <Champ label="Adresse e-mail (annuaire Orvaine)" aide="La connexion Entra ID rapproche le compte par cette adresse."><input required type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Champ>
+      <Champ label="Adresse e-mail (annuaire Bômi)" aide="La connexion Entra ID rapproche le compte par cette adresse."><input required type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Champ>
       <div className="grid2">
         <Champ label="Prénom"><input value={f.prenom} onChange={(e) => setF({ ...f, prenom: e.target.value })} /></Champ>
         <Champ label="Nom"><input required value={f.nom} onChange={(e) => setF({ ...f, nom: e.target.value })} /></Champ>
       </div>
       <Champ label="Groupe"><select value={f.role_defaut} onChange={(e) => setF({ ...f, role_defaut: e.target.value as ChampDe<'/api/interne/admin/utilisateurs', 'post', 'role_defaut'> })}>{['ING', 'PM', 'SAV', 'ADM'].map((r) => <option key={r} value={r}>{r} · {ROLE[r]}</option>)}</select></Champ>
-      <label className="checkline"><input type="checkbox" checked={f.mfa_active} onChange={(e) => setF({ ...f, mfa_active: e.target.checked })} /> Double facteur actif (imposé par l’annuaire Orvaine)</label>
+      <label className="checkline"><input type="checkbox" checked={f.mfa_active} onChange={(e) => setF({ ...f, mfa_active: e.target.checked })} /> Double facteur actif (imposé par l’annuaire Bômi)</label>
     </Dialogue>
   );
 }
@@ -168,7 +168,7 @@ export function AdminReferentiels() {
         <Panel titre="Paramètres">
           <form className="pad" style={{ display: 'grid', gap: 12 }} onSubmit={(e) => { e.preventDefault(); void executer(() => api('PUT', '/interne/admin/parametres/ARCHIVAGE_DELAI_MOIS', corpsVerifie<'/api/interne/admin/parametres/{code}', 'put'>({ valeur: delai })), 'Paramètre enregistré').then((r) => r && parametres.recharger()); }}>
             <Champ label="Délai d’archivage après clôture (mois sans activité)"><input inputMode="numeric" pattern="[0-9]{1,3}" value={delai} onChange={(e) => setDelai(e.target.value)} /></Champ>
-            <p className="tag" style={{ margin: 0 }}>Hypothèse 36 mois, à valider par Orvaine (24 ou 36).</p>
+            <p className="tag" style={{ margin: 0 }}>Hypothèse 36 mois, à valider par Bômi (24 ou 36).</p>
             <button className="btn primary" type="submit" disabled={occupe}>Enregistrer</button>
           </form>
         </Panel>
@@ -185,7 +185,7 @@ function CaracteristiquesParType({ refs, recharger }: { refs: any; recharger: ()
   const { occupe, executer } = useAction();
   const libelle = (code: string) => refs.caracteristique.find((c: any) => c.code === code)?.libelle ?? code;
   return (
-    <Panel titre="Caractéristiques proposées par type de composant" droite={<span className="tag">Liste de départ à valider avec les ingénieurs d’Orvaine</span>}>
+    <Panel titre="Caractéristiques proposées par type de composant" droite={<span className="tag">Liste de départ à valider avec les ingénieurs de Bômi</span>}>
       <Table entetes={['Type de composant', 'Caractéristiques proposées', 'Proposer']} lignes={refs.type_composant.filter((t: any) => t.actif)} cle={(t: any) => t.code}
         rendu={(t: any) => {
           const proposees: string[] = refs.caracteristiques_par_type.filter((x: any) => x.type_composant === t.code).map((x: any) => x.caracteristique);
@@ -220,7 +220,7 @@ function TypesParPackage({ refs, recharger }: { refs: any; recharger: () => void
   const { occupe, executer } = useAction();
   const libelle = (code: string) => refs.type_composant.find((t: any) => t.code === code)?.libelle ?? code;
   return (
-    <Panel titre="Types de composant admis par type de package" droite={<span className="tag">Liste de départ à valider avec les ingénieurs d’Orvaine</span>}>
+    <Panel titre="Types de composant admis par type de package" droite={<span className="tag">Liste de départ à valider avec les ingénieurs de Bômi</span>}>
       <Table entetes={['Type de package', 'Types de composant admis', 'Admettre un type']} lignes={refs.type_package} cle={(t: any) => t.code}
         rendu={(t: any) => {
           const admis: string[] = refs.types_par_package.filter((x: any) => x.type_package === t.code).map((x: any) => x.type_composant);
@@ -296,7 +296,7 @@ function Anonymiser({ compte, surFermer, surFait }: { compte: any; surFermer: ()
       <Notice k="err">Un départ ne s’anonymise pas : le compte est désactivé et son nom reste attaché à ses actions. Nom, prénom et e-mail ne sont effacés qu’à la fin de la durée de conservation (25 ans après la clôture de chacun de ses projets) ou sur décision écrite du DPO. Action irréversible.</Notice>
       <Champ label="Cause">
         <select required value={cause} onChange={(e) => setCause(e.target.value as typeof cause)}>
-          <option value="DECISION_DPO">Décision écrite du DPO d’Orvaine</option>
+          <option value="DECISION_DPO">Décision écrite du DPO de Bômi</option>
           <option value="FIN_CONSERVATION">Fin de la durée de conservation</option>
         </select>
       </Champ>

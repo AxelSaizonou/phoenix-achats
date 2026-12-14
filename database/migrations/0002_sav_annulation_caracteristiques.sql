@@ -135,7 +135,7 @@ CREATE TRIGGER b_regle BEFORE INSERT OR UPDATE OR DELETE ON type_composant_carac
   FOR EACH ROW EXECUTE FUNCTION trg_type_composant_caracteristique();
 CREATE TRIGGER zz_journal AFTER INSERT OR UPDATE OR DELETE ON type_composant_caracteristique
   FOR EACH ROW EXECUTE FUNCTION trg_journaliser('type_composant');
-COMMENT ON TABLE type_composant_caracteristique IS 'Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l''ADM ; [HYPOTHÈSE] liste à valider avec Orvaine';
+COMMENT ON TABLE type_composant_caracteristique IS 'Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l''ADM ; [HYPOTHÈSE] liste à valider avec Bômi';
 REVOKE ALL ON FUNCTION trg_type_composant_caracteristique() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION trg_type_composant_caracteristique() TO phoenix_api, phoenix_traitement;
 GRANT SELECT, INSERT, UPDATE, DELETE ON type_composant_caracteristique TO phoenix_api;

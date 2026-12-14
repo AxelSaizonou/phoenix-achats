@@ -1,5 +1,5 @@
 -- Migration 0025 · passe une base v1.36 en v1.37 (30/11/2026). Circuit de validation d'un document technique (N58,
---  ticket #109, P1-3, remarques T3 et T4 d’Orvaine) : vérification par le responsable technique du projet, approbation
+--  ticket #109, P1-3, remarques T3 et T4 de Bômi) : vérification par le responsable technique du projet, approbation
 --  par le PM ; « demande de modification » comptée comme indicateur qualité.
 -- Exécutée par backend/scripts/migrer-base.mjs, dans une transaction, sous le rôle phoenix_migration.
 
@@ -9,14 +9,14 @@ SET LOCAL statement_timeout = '5min';
 -- Une colonne nouvelle (fausse pour toutes les affectations existantes), deux fonctions remplacées, une vue nouvelle
 -- (même texte que le script complet). Aucune donnée existante ne change ; les validations déjà signées restent valables.
 -- =============================================================================
--- v1.37 · CIRCUIT DE VALIDATION D'UN DOCUMENT TECHNIQUE (N58 ; ticket #109, P1-3 ; remarques T3 et T4 d’Orvaine)
--- Orvaine : « l'ingénieur émet, le chef de l'ingénierie valide le calcul, puis le PM vérifie la cohérence (budget,
--- délais, transport) ; le PM ne valide pas les calculs ». Question 25 posée à Orvaine le 24/11, sans réponse le 29/11 :
+-- v1.37 · CIRCUIT DE VALIDATION D'UN DOCUMENT TECHNIQUE (N58 ; ticket #109, P1-3 ; remarques T3 et T4 de Bômi)
+-- Bômi : « l'ingénieur émet, le chef de l'ingénierie valide le calcul, puis le PM vérifie la cohérence (budget,
+-- délais, transport) ; le PM ne valide pas les calculs ». Question 25 posée à Bômi le 24/11, sans réponse le 29/11 :
 -- proposition par défaut codée (un ingénieur désigné sur chaque projet, plutôt qu'un rôle à part).
 --  - Cartouche « établi / vérifié / approuvé » inchangé : trois personnes distinctes, dans cet ordre (DV-05).
 --  - Vérification : réservée au responsable technique du projet, un ING désigné par le PM (ou l'ADM), un seul à la
 --    fois (affectation.responsable_technique). La marque ne donne aucun droit hors de son projet (moindre privilège)
---    et devient un rôle à part plus tard sans perte de données si Orvaine le demande.
+--    et devient un rôle à part plus tard sans perte de données si Bômi le demande.
 --    Exception : quand le responsable technique est lui-même l'auteur de la révision, un autre ING du projet vérifie
 --    (vérification par une personne autre que l'auteur, comme le niveau de contrôle DSL2 de l'annexe B de
 --    l'Eurocode 0, NBN EN 1990, et la revue des documents d'ISO 9001, 7.5.2).

@@ -1,4 +1,4 @@
-// N59 · remarque T6 d’Orvaine, durées validées par le pôle Cyber le 25/11 (apports Cyber du 06/12, partie 2.1) :
+// N59 · remarque T6 de Bômi, durées validées par le pôle Cyber le 25/11 (apports Cyber du 06/12, partie 2.1) :
 // déconnexion après 15 min d'inactivité pour l'administrateur (usurpation d'un administrateur : risque le plus grave du
 // registre), 30 min pour les internes et les fournisseurs ; avertissement 2 min avant. Un envoi de fichier en cours ne
 // compte jamais comme de l'inactivité : on ne coupe pas un dépôt. v1.35 · E-170 : c'est la base qui ferme la session

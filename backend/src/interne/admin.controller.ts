@@ -85,15 +85,15 @@ export class AdminController {
 
   @Post('admin/utilisateurs')
   @DocCorps(NouveauCompte)
-  @ApiOperation({ summary: 'Créer un compte interne Orvaine (ADM)' })
+  @ApiOperation({ summary: 'Créer un compte interne Bômi (ADM)' })
   creerCompte(@Moi() u: Utilisateur, @Corps(NouveauCompte) c: z.infer<typeof NouveauCompte>) {
     this.adm(u, 'COMPTE_INTERNE_GERER');
     return this.db.tx(u.id, async (tx) => {
-      const orvaine = await tx.one(`SELECT organisation_id FROM organisation WHERE type_organisation = 'ORVAINE' AND actif ORDER BY organisation_id LIMIT 1`);
+      const bomi = await tx.one(`SELECT organisation_id FROM organisation WHERE type_organisation = 'BOMI' AND actif ORDER BY organisation_id LIMIT 1`);
       return tx.one(
         `INSERT INTO utilisateur (organisation_id, email, nom, prenom, role_defaut, mfa_active) VALUES ($1, $2, $3, $4, $5, $6)
          RETURNING utilisateur_id, email, role_defaut`,
-        [orvaine!.organisation_id, c.email, c.nom, c.prenom ?? null, c.role_defaut, c.mfa_active],
+        [bomi!.organisation_id, c.email, c.nom, c.prenom ?? null, c.role_defaut, c.mfa_active],
       );
     });
   }

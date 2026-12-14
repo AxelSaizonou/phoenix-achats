@@ -47,7 +47,7 @@ const CONVENTIONS: { nom: string; format: string; motif: RegExp; lire: (m: RegEx
     ],
   },
   {
-    nom: 'ISA (Orvaine Industrie ou autre client)',
+    nom: 'ISA (Bômi Industrie ou autre client)',
     format: '<fonction>-<numéro de boucle><repère> · ex. M-201A, LT-2101',
     motif: /^([A-Z]{1,4})-(\d{3,4})([A-Z]?)(?:\/([A-Z]))?$/,
     lire: (m) => [

@@ -1,5 +1,5 @@
 -- Migration 0011 · passe une base v1.22 en v1.23 (17/11/2026).
--- Décisions d'Axel du 17/11 après la réunion Orvaine du 16/11 (docs/reunions/Phoenix_Reunion_Orvaine_16-11_v1.0.md) :
+-- Décisions d'Axel du 17/11 après la réunion Bômi du 16/11 (docs/reunions/Phoenix_Reunion_Bômi_16-11_v1.0.md) :
 --  E-145 : prix normalisé saisi par le PM, lu par l'ING (remplace E-41) ;
 --  E-146 : habilitation par personne, fixée par l'ADM ; niveau d'un document qui ne baisse jamais ;
 --  E-147 : journal métier et technique (catégorie par type d'action), lecture par l'ING, annotations de l'ADM ;
@@ -122,7 +122,7 @@ COMMENT ON TABLE prix_normalise     IS 'Prix normalisé par version d''offre, sa
 -- squawk-ignore ban-drop-function
 DROP FUNCTION anonymiser_utilisateur(bigint);
 
--- v1.23 · Décisions du 17/11 après la réunion Orvaine du 16/11 (migration 0011)
+-- v1.23 · Décisions du 17/11 après la réunion Bômi du 16/11 (migration 0011)
 
 -- Rang d'un niveau de classification (Public 1 … Secret 4)
 CREATE FUNCTION rang_niveau(n text) RETURNS smallint LANGUAGE sql STABLE AS $$
@@ -288,7 +288,7 @@ GRANT USAGE ON SEQUENCE annotation_journal_annotation_id_seq TO phoenix_api;
 GRANT SELECT ON habilitation, categorie_journal, annotation_journal TO phoenix_traitement, phoenix_lecture;
 ALTER TABLE parametre DISABLE TRIGGER b_regle;
 INSERT INTO parametre (code, valeur, libelle) VALUES
-  ('CONSERVATION_ANNEES', '25', 'Années de conservation après la clôture d''un projet avant toute anonymisation (E-144 : 25 ans, prolongeable par décision écrite d’Orvaine)');
+  ('CONSERVATION_ANNEES', '25', 'Années de conservation après la clôture d''un projet avant toute anonymisation (E-144 : 25 ans, prolongeable par décision écrite de Bômi)');
 ALTER TABLE parametre ENABLE TRIGGER b_regle;
 
 COMMENT ON SCHEMA phoenix IS 'Phoenix · base v1.23 (17/11/2026), script unique Phoenix_BDD_v1.23.sql';

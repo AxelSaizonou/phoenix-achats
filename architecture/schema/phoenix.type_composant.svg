@@ -63,7 +63,7 @@
 <text text-anchor="start" x="899.43" y="-595.6" font-family="Arial Bold" font-size="18.00">phoenix.type_composant_caracteristique</text>
 <text text-anchor="start" x="1193.83" y="-595.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="1224.95" y="-595.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="659.74" y="-581.2" font-family="Arial" font-size="14.00" fill="#333333">Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l&#39;ADM ; [HYPOTHÈSE] liste à valider avec Orvaine</text>
+<text text-anchor="start" x="659.74" y="-581.2" font-family="Arial" font-size="14.00" fill="#333333">Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l&#39;ADM ; [HYPOTHÈSE] liste à valider avec Bômi</text>
 <polygon fill="none" stroke="black" points="652.74,-541 652.74,-571.8 1565.01,-571.8 1565.01,-541 652.74,-541"/>
 <text text-anchor="start" x="659.74" y="-553.2" font-family="Arial" font-size="14.00">type_composant </text>
 <text text-anchor="start" x="766.36" y="-553.2" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>

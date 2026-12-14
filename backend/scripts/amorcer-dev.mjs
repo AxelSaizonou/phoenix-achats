@@ -1,7 +1,7 @@
 // Amorçage de la base de DÉVELOPPEMENT : comptes de démonstration aux noms d'artistes (adresses fictives en .example).
 // Rejouable : ne crée que ce qui manque, ne supprime rien, ne modifie aucune structure.
 // Passe par le compte de l'API (membre de phoenix_api) et respecte les déclencheurs :
-//  1. installation (aucun compte) : organisation Orvaine puis premier compte ADM, sans utilisateur connecté ;
+//  1. installation (aucun compte) : organisation Bômi puis premier compte ADM, sans utilisateur connecté ;
 //  2. ensuite, chaque écriture est faite au nom de l'ADM (phoenix.utilisateur_id posé dans la transaction).
 // Usage : npm run amorcer -w backend
 import { existsSync } from 'node:fs';
@@ -38,44 +38,44 @@ const un = async (sql, p) => (await client.query(sql, p)).rows[0];
 const nb = Number((await un('SELECT count(*) AS n FROM phoenix.utilisateur')).n);
 if (nb === 0) {
   await enTantQue(null, async () => {
-    let orvaine = await un(`SELECT organisation_id FROM phoenix.organisation WHERE type_organisation = 'ORVAINE'`);
-    orvaine ??= await un(`INSERT INTO phoenix.organisation (nom, type_organisation, pays) VALUES ('Orvaine Industrie', 'ORVAINE', 'BE') RETURNING organisation_id`);
+    let bomi = await un(`SELECT organisation_id FROM phoenix.organisation WHERE type_organisation = 'BOMI'`);
+    bomi ??= await un(`INSERT INTO phoenix.organisation (nom, type_organisation, pays) VALUES ('Bômi Industrie', 'BOMI', 'BE') RETURNING organisation_id`);
     await client.query(
       `INSERT INTO phoenix.utilisateur (organisation_id, email, nom, prenom, role_defaut, mfa_active)
-       VALUES ($1, 'freddie.mercury@orvaine-industrie.example', 'Mercury', 'Freddie', 'ADM', true)`,
-      [orvaine.organisation_id],
+       VALUES ($1, 'freddie.mercury@bomi-industrie.example', 'Mercury', 'Freddie', 'ADM', true)`,
+      [bomi.organisation_id],
     );
   });
-  console.log('Installation : organisation Orvaine Industrie et premier compte ADM créés.');
+  console.log('Installation : organisation Bômi Industrie et premier compte ADM créés.');
 }
 
 const adm = await un(`SELECT utilisateur_id FROM phoenix.utilisateur WHERE role_defaut = 'ADM' AND actif ORDER BY utilisateur_id LIMIT 1`);
 if (!adm) throw new Error('Aucun compte ADM actif : amorçage impossible.');
-const orvaine = await un(`SELECT organisation_id FROM phoenix.organisation WHERE type_organisation = 'ORVAINE' ORDER BY organisation_id LIMIT 1`);
+const bomi = await un(`SELECT organisation_id FROM phoenix.organisation WHERE type_organisation = 'BOMI' ORDER BY organisation_id LIMIT 1`);
 
 // 2. Comptes internes fictifs, créés par l'ADM
 const comptes = [
   // 5 PM : Dua Lipa reste sans projet
-  ['michael.jackson@orvaine-industrie.example', 'Jackson', 'Michael', 'PM'],
-  ['bad.bunny@orvaine-industrie.example', 'Bunny', 'Bad', 'PM'],
-  ['stromae@orvaine-industrie.example', 'Stromae', null, 'PM'],
-  ['aya.nakamura@orvaine-industrie.example', 'Nakamura', 'Aya', 'PM'],
-  ['dua.lipa@orvaine-industrie.example', 'Lipa', 'Dua', 'PM'],
+  ['michael.jackson@bomi-industrie.example', 'Jackson', 'Michael', 'PM'],
+  ['bad.bunny@bomi-industrie.example', 'Bunny', 'Bad', 'PM'],
+  ['stromae@bomi-industrie.example', 'Stromae', null, 'PM'],
+  ['aya.nakamura@bomi-industrie.example', 'Nakamura', 'Aya', 'PM'],
+  ['dua.lipa@bomi-industrie.example', 'Lipa', 'Dua', 'PM'],
   // 5 ingénieurs : Travis Scott reste sans projet
-  ['maitre.gims@orvaine-industrie.example', 'Gims', 'Maître', 'ING'],
-  ['ninho@orvaine-industrie.example', 'Ninho', null, 'ING'],
-  ['leto@orvaine-industrie.example', 'Leto', null, 'ING'],
-  ['dystinct@orvaine-industrie.example', 'Dystinct', null, 'ING'],
-  ['travis.scott@orvaine-industrie.example', 'Scott', 'Travis', 'ING'],
+  ['maitre.gims@bomi-industrie.example', 'Gims', 'Maître', 'ING'],
+  ['ninho@bomi-industrie.example', 'Ninho', null, 'ING'],
+  ['leto@bomi-industrie.example', 'Leto', null, 'ING'],
+  ['dystinct@bomi-industrie.example', 'Dystinct', null, 'ING'],
+  ['travis.scott@bomi-industrie.example', 'Scott', 'Travis', 'ING'],
   // 5 SAV : Amr Diab reste sans projet
-  ['cheb.khaled@orvaine-industrie.example', 'Khaled', 'Cheb', 'SAV'],
-  ['elgrandetoto@orvaine-industrie.example', 'ElGrandeToto', null, 'SAV'],
-  ['soolking@orvaine-industrie.example', 'Soolking', null, 'SAV'],
-  ['nancy.ajram@orvaine-industrie.example', 'Ajram', 'Nancy', 'SAV'],
-  ['amr.diab@orvaine-industrie.example', 'Diab', 'Amr', 'SAV'],
+  ['cheb.khaled@bomi-industrie.example', 'Khaled', 'Cheb', 'SAV'],
+  ['elgrandetoto@bomi-industrie.example', 'ElGrandeToto', null, 'SAV'],
+  ['soolking@bomi-industrie.example', 'Soolking', null, 'SAV'],
+  ['nancy.ajram@bomi-industrie.example', 'Ajram', 'Nancy', 'SAV'],
+  ['amr.diab@bomi-industrie.example', 'Diab', 'Amr', 'SAV'],
 ];
 const organisations = [
-  // Client fictif (14/11) : le dossier MARSA ne sert plus aux démonstrations tant qu’Orvaine n'a pas donné son accord
+  // Client fictif (14/11) : le dossier MARSA ne sert plus aux démonstrations tant que Bômi n'a pas donné son accord
   ['Hydrovia Énergie (fictif)', 'CLIENT', 'BE'],
   ['Calderis Chimie (fictif)', 'CLIENT', 'NL'],
   ['Port de Vellmar (fictif)', 'CLIENT', 'FR'],
@@ -86,7 +86,7 @@ const organisations = [
   ['Atlas Rotors', 'FOURNISSEUR', 'BE'],
   ['Kestrel Pompes', 'FOURNISSEUR', 'FR'],
   // Projet complet du 24/11 (tour de refroidissement d'une raffinerie côtière, inspiré de la structure d'un dossier réel
-  // d’Orvaine, anonymisé) : client et fournisseurs inventés
+  // de Bômi, anonymisé) : client et fournisseurs inventés
   ['Marsa Refining (fictif)', 'CLIENT', 'OM'],
   ['Boreal Aero', 'FOURNISSEUR', 'NL'],
   ['Skyfan Axial', 'FOURNISSEUR', 'IT'],
@@ -100,7 +100,7 @@ await enTantQue(adm.utilisateur_id, async () => {
     const r = await client.query(
       `INSERT INTO phoenix.utilisateur (organisation_id, email, nom, prenom, role_defaut, mfa_active)
        SELECT $1, $2, $3, $4, $5, true WHERE NOT EXISTS (SELECT 1 FROM phoenix.utilisateur WHERE lower(email) = lower($2))`,
-      [orvaine.organisation_id, email, nom, prenom, role],
+      [bomi.organisation_id, email, nom, prenom, role],
     );
     if (r.rowCount) console.log(`Compte ${role} créé : ${prenom} ${nom}`);
   }

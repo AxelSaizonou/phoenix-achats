@@ -2,7 +2,7 @@
 
 ## Description
 
-Liste contrôlée : 4 niveaux Orvaine SEC-CLASS-001 (P-05), avec leur rang
+Liste contrôlée : 4 niveaux Bômi SEC-CLASS-001 (P-05), avec leur rang
 
 ## Columns
 

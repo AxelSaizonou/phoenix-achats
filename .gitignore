@@ -41,6 +41,6 @@ CLAUDE.local.md
 # Courriels bruts des réunions (liens de partage de l enregistrement, adresses personnelles) : jamais versionnés
 docs/reunions/sources/*.eml
 
-# Documents réels d’Orvaine (OneDrive, autorisés comme jeu de données le 22/11) : jamais dans git
+# Documents réels de Bômi (OneDrive, autorisés comme jeu de données le 22/11) : jamais dans git
 docs/sources/Doc Source Phoenix/
 presentation/demo/jeux-ia/resultats-ia.json

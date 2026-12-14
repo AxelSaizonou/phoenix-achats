@@ -77,7 +77,7 @@ export type EtapeCircuit = { titre: string; role?: string; qui?: string; quand?:
 const ETAT_LIBELLE: Record<EtatEtape, string> = { fait: 'Fait', encours: 'En cours', avenir: 'À venir', refuse: 'Refusé' };
 
 /** Circuit dessiné de gauche à droite (empilé sur téléphone), en lecture seule : l'ordre et les droits sont dans la base. */
-// v1.37 · N58 : libelleRefus = « Modification demandée » pour la validation d'un document (remarque T4 d’Orvaine)
+// v1.37 · N58 : libelleRefus = « Modification demandée » pour la validation d'un document (remarque T4 de Bômi)
 export function Circuit({ titre, etapes, libelleRefus }: { titre: string; etapes: EtapeCircuit[]; libelleRefus?: string }) {
   return (
     <figure className="circuit" aria-label={traduire(titre)}>
@@ -124,9 +124,9 @@ const ETAPES: Record<string, Etape[]> = {
     { cible: '.compte', titre: 'Votre compte', texte: 'Déconnexion, et « Revoir la visite guidée ».' },
   ],
   FOU: [
-    { cible: '[data-visite="menu"] nav', titre: 'Votre espace', texte: 'Vos consultations, vos échanges avec Orvaine et vos documents finaux.' },
+    { cible: '[data-visite="menu"] nav', titre: 'Votre espace', texte: 'Vos consultations, vos échanges avec Bômi et vos documents finaux.' },
     { cible: '[data-visite="actions"]', titre: 'Vos actions', texte: 'Ce qui vous attend : consultation à préparer, message non lu, document refusé.' },
-    { cible: 'a[href="/fournisseur/echanges"]', titre: 'Échanges', texte: 'Les questions à Orvaine et leurs réponses, sur chaque consultation.' },
+    { cible: 'a[href="/fournisseur/echanges"]', titre: 'Échanges', texte: 'Les questions à Bômi et leurs réponses, sur chaque consultation.' },
     { cible: '.compte', titre: 'Votre compte', texte: 'Déconnexion, et « Revoir la visite guidée ».' },
   ],
 };

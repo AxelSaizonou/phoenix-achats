@@ -15,7 +15,7 @@ SET LOCAL statement_timeout = '5min';
 --    Word (.docx) ou Excel (.xlsx) déclaré sain par l'antivirus. Un PDF ou un dessin ne se modifie pas en ligne.
 --  - L'éditeur est choisi par la base : INTEGRE (OnlyOffice Docs hébergé par Phoenix) quelle que soit la
 --    classification ; le fichier ne sort jamais de Phoenix et plusieurs personnes le modifient ensemble. SharePoint,
---    prévu jusqu'à CONFIDENTIAL, est abandonné (décision d'Axel du 03/12 : il attendait le consentement d’Orvaine).
+--    prévu jusqu'à CONFIDENTIAL, est abandonné (décision d'Axel du 03/12 : il attendait le consentement de Bômi).
 --  - Ouvrir, figer ou abandonner : ING ou PM affecté au projet, avec le droit de dépôt au niveau du document
 --    (plafond du rôle et habilitation de la personne, E-146, E-181), sur un projet modifiable.
 --  - Une seule session ouverte par document. Tant qu'elle l'est, aucune révision n'est déposée à côté et la

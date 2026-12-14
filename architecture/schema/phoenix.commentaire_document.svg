@@ -277,7 +277,7 @@
 <text text-anchor="start" x="2047.39" y="-436.6" font-family="Arial Bold" font-size="18.00">phoenix.organisation</text>
 <text text-anchor="start" x="2198.86" y="-436.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="2229.98" y="-436.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="2023.13" y="-422.2" font-family="Arial" font-size="14.00" fill="#333333">Orvaine, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
+<text text-anchor="start" x="2023.13" y="-422.2" font-family="Arial" font-size="14.00" fill="#333333">Bômi, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
 <polygon fill="none" stroke="black" points="2016.13,-382 2016.13,-412.8 2354.6,-412.8 2354.6,-382 2016.13,-382"/>
 <text text-anchor="start" x="2023.13" y="-394.2" font-family="Arial" font-size="14.00">organisation_id </text>
 <text text-anchor="start" x="2121.98" y="-394.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

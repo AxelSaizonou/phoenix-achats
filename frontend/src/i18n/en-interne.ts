@@ -1,4 +1,4 @@
-// Dictionnaire anglais des écrans internes (Orvaine) : absent du portail fournisseur publié (C16, tests/espaces.build.test.mjs).
+// Dictionnaire anglais des écrans internes (Bômi) : absent du portail fournisseur publié (C16, tests/espaces.build.test.mjs).
 // Même règle que en.ts : clé = texte français exact du code.
 export const EN_INTERNE: Record<string, string> = {
   'Vue d’ensemble': 'Overview',
@@ -19,7 +19,7 @@ export const EN_INTERNE: Record<string, string> = {
   'Rechercher un composant': 'Search for a component',
   'Rechercher un composant : tag, alias, n° de série, document, commande…': 'Search for a component: tag, alias, serial number, document, order…',
   'Rechercher': 'Search',
-  'Espace Orvaine': 'Orvaine area',
+  'Espace Bômi': 'Bômi area',
   'Préparation du PDF…': 'Preparing the PDF…',
   'Aperçu limité aux {n} premières pages sur {total}.': 'Preview limited to the first {n} pages out of {total}.',
   'Lecture difficile ?': 'Hard to read?',
@@ -81,10 +81,10 @@ export const EN_INTERNE: Record<string, string> = {
   'Interne': 'Internal',
   'Canal général : lu par tous les fournisseurs invités ; en lecture seule après la date limite. Les messages ne se modifient ni ne se suppriment.': 'General channel: read by all invited suppliers; read only after the deadline. Messages can be neither edited nor deleted.',
   'Canal privé : après la présélection, seul le fil du fournisseur présélectionné reste ouvert. Les messages ne se modifient ni ne se suppriment.': 'Private channel: after shortlisting, only the shortlisted supplier’s thread stays open. Messages can be neither edited nor deleted.',
-  'Canal interne Orvaine : jamais transmis au fournisseur. Les messages ne se modifient ni ne se suppriment.': 'Orvaine internal channel: never sent to the supplier. Messages can be neither edited nor deleted.',
+  'Canal interne Bômi : jamais transmis au fournisseur. Les messages ne se modifient ni ne se suppriment.': 'Bômi internal channel: never sent to the supplier. Messages can be neither edited nor deleted.',
   'Visible par : ING et PM du projet. Jamais par le fournisseur.': 'Visible to: project ING and PM. Never to the supplier.',
-  'Visible par : Orvaine et {f} uniquement.': 'Visible to: Orvaine and {f} only.',
-  'Visible par : Orvaine et tous les fournisseurs invités.': 'Visible to: Orvaine and all invited suppliers.',
+  'Visible par : Bômi et {f} uniquement.': 'Visible to: Bômi and {f} only.',
+  'Visible par : Bômi et tous les fournisseurs invités.': 'Visible to: Bômi and all invited suppliers.',
   'Envoyer en interne': 'Send internally',
   'Envoyer à {f}': 'Send to {f}',
   'Envoyer à tous les invités': 'Send to all invitees',
@@ -157,8 +157,8 @@ export const EN_INTERNE: Record<string, string> = {
   'Modifiable à tout moment par l’ING ou le PM': 'Can be changed at any time by the engineer or the PM',
   'La grille reste interne : le fournisseur ne voit jamais les critères ni les poids. Un critère déjà noté ne se retire pas ; on change son poids ou son libellé.': 'The grid stays internal: the supplier never sees the criteria or the weights. A criterion already scored cannot be removed; you change its weight or label.',
   'Les notes sont saisies par l’ingénieur ou le PM du projet.': 'Scores are entered by the project engineer or PM.',
-  'Le score est recalculé sur la dernière version de chaque offre. La conformité aux exigences éclaire la note, elle n’entre pas dans le score. Le critère « prix relatif » se note à la main tant qu’Orvaine n’a pas validé sa formule.': 'The score is recalculated on the latest version of each offer. Compliance with the requirements informs the score but is not part of it. The “relative price” criterion is scored by hand until Orvaine approves its formula.',
-  'Mode « prix relatif » : la formule (5 × prix le plus bas ÷ prix de l’offre) n’est pas encore validée par Orvaine. La note reste saisie par l’ingénieur.': '“Relative price” mode: the formula (5 × lowest price ÷ offer price) is not yet approved by Orvaine. The score is still entered by the engineer.',
+  'Le score est recalculé sur la dernière version de chaque offre. La conformité aux exigences éclaire la note, elle n’entre pas dans le score. Le critère « prix relatif » se note à la main tant que Bômi n’a pas validé sa formule.': 'The score is recalculated on the latest version of each offer. Compliance with the requirements informs the score but is not part of it. The “relative price” criterion is scored by hand until Bômi approves its formula.',
+  'Mode « prix relatif » : la formule (5 × prix le plus bas ÷ prix de l’offre) n’est pas encore validée par Bômi. La note reste saisie par l’ingénieur.': '“Relative price” mode: the formula (5 × lowest price ÷ offer price) is not yet approved by Bômi. The score is still entered by the engineer.',
   'Publier': 'Publish',
   'Publier la RFQ': 'Publish the RFQ',
   'Réviser la RFQ': 'Revise the RFQ',
@@ -282,7 +282,7 @@ export const EN_INTERNE: Record<string, string> = {
   'Commander →': 'Order →',
   'Voir →': 'View →',
   '{n} action(s) vous attendent, sur {p} projet(s).': '{n} action(s) waiting for you, on {p} project(s).',
-  'Un fil par consultation : général, privé par fournisseur, interne Orvaine.': 'One thread per RFQ: general, private per supplier, internal to Orvaine.',
+  'Un fil par consultation : général, privé par fournisseur, interne Bômi.': 'One thread per RFQ: general, private per supplier, internal to Bômi.',
   // Base v1.32 · ticket #109 : tolérance et exigences internes
   'Dans la tolérance': 'Within tolerance',
   'Tolérance (%)': 'Tolerance (%)',

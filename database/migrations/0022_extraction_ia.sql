@@ -46,7 +46,7 @@ CREATE TRIGGER c_ia BEFORE INSERT ON valeur_extraite FOR EACH ROW EXECUTE FUNCTI
 CREATE TABLE analyse_ia (
   version_id  bigint PRIMARY KEY REFERENCES version_offre,
   modele      text NOT NULL CHECK (length(modele) BETWEEN 1 AND 100),
-  -- LOCAL : modèle ouvert sur le poste ou le serveur d’Orvaine ; UE : Azure OpenAI, zone de données UE
+  -- LOCAL : modèle ouvert sur le poste ou le serveur de Bômi ; UE : Azure OpenAI, zone de données UE
   hebergement text NOT NULL CHECK (hebergement IN ('LOCAL','UE')),
   resume      text NOT NULL CHECK (length(resume) BETWEEN 1 AND 1500),
   -- TEXTE : texte des pages ; IMAGES : pages rendues en images, pour une offre scannée (aucun texte, F9)

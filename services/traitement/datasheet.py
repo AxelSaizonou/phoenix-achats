@@ -2,7 +2,7 @@
 
 Principe : rien n'est inventé. Pour chaque exigence du package, on cherche dans le classeur une ligne dont une cellule
 porte le nom de la caractéristique (son libellé ou son code, sans tenir compte des accents, de la casse ni d'une unité
-entre parenthèses) ; la valeur est la première cellule non vide à sa droite. Le format Orvaine n'étant pas fourni, cette
+entre parenthèses) ; la valeur est la première cellule non vide à sa droite. Le format Bômi n'étant pas fourni, cette
 règle couvre les deux mises en page courantes :
   - une feuille par composant (nom de feuille = tag ou référence), lignes « caractéristique | valeur » ;
   - un tableau unique où chaque ligne porte aussi le tag ou la référence du composant.
@@ -155,10 +155,10 @@ def lire_datasheet(contenu: bytes, exigences: list[Exigence]) -> list[Valeur]:
     return apparier(lire_cellules(contenu), exigences)
 
 
-def lire_datasheet_orvaine(contenu: bytes, exigences: list[Exigence]) -> list[Valeur]:
-    """Datasheet d’Orvaine liée à plusieurs composants (une série d'équipements identiques) : si le fichier ne cite
+def lire_datasheet_bomi(contenu: bytes, exigences: list[Exigence]) -> list[Valeur]:
+    """Datasheet de Bômi liée à plusieurs composants (une série d'équipements identiques) : si le fichier ne cite
     aucun tag ni aucune référence de ces composants, ses valeurs valent pour chacun d'eux ; s'il en cite, la règle
-    générale s'applique (feuille ou ligne marquée par composant). Réservé aux exigences d’Orvaine : une datasheet
+    générale s'applique (feuille ou ligne marquée par composant). Réservé aux exigences de Bômi : une datasheet
     remplie par un fournisseur garde la règle stricte, pour ne jamais attribuer une valeur au mauvais équipement."""
     lignes = lire_cellules(contenu)
     cles = {norm(k) for e in exigences for k in e.composant_cles if k}

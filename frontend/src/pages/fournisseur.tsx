@@ -54,12 +54,12 @@ export function FournisseurConsultations() {
                 ['Prochaine échéance', prochaine ? date(prochaine.date_limite) : '—', prochaine ? 'heure de Bruxelles' : 'Aucune'],
               ]} />
               <Panel titre="Consultations">
-                <Table entetes={['Consultation', 'Dossier', 'Échéance', 'Votre offre', '']} lignes={c} cle={(z: any) => z.invitation_id} vide={<>Aucune consultation publiée ne vous est adressée pour l’instant.<br />Une consultation apparaît ici quand Orvaine publie une RFQ sur laquelle votre compte est invité ; vous l’activez alors depuis cette page.</>}
+                <Table entetes={['Consultation', 'Dossier', 'Échéance', 'Votre offre', '']} lignes={c} cle={(z: any) => z.invitation_id} vide={<>Aucune consultation publiée ne vous est adressée pour l’instant.<br />Une consultation apparaît ici quand Bômi publie une RFQ sur laquelle votre compte est invité ; vous l’activez alors depuis cette page.</>}
                   rendu={(z: any) => [<St t={z.package_nom} s={`${z.numero_rfq} · ${z.acheteur}`} />, `${pluriel(z.nb_pieces, 'pièce(s)')}`, <>{echeance(z.date_limite)}<br /><BadgeTable t={{ x: statutRfq(z.statut_rfq, z.date_limite_passee) }} v="x" />{z.statut_rfq === 'PUBLIEE' && !z.date_limite_passee && <small className={tempsRestant(z.date_limite).urgent ? 'ko' : 'tag'} style={{ display: 'block' }}>{tempsRestant(z.date_limite).texte}</small>}</>,
                     <>{libelleOffre(z)}{Number(z.nb_pieces_manquantes) > 0 && <small className="ko" style={{ display: 'block' }}>{pluriel(z.nb_pieces_manquantes, 'pièce(s) obligatoire(s) manquante(s)')}</small>}</>,
                     z.statut_invitation === 'ACTIVEE' ? <span className="flex"><NonLus n={Number(z.non_lus_prive ?? 0) + Number(z.non_lus_general ?? 0)} /><Btn k="primary" onClick={() => navigate(`/fournisseur/consultations/${z.rfq_id}`)}>Ouvrir</Btn></span> : <Btn k="primary" onClick={() => navigate(`/fournisseur/activation/${z.invitation_id}`)}>Activer l’accès</Btn>]} />
               </Panel>
-              <Notice>Vous voyez uniquement vos consultations et vos offres : ni les offres concurrentes, ni la grille, ni les échanges internes d’Orvaine.</Notice>
+              <Notice>Vous voyez uniquement vos consultations et vos offres : ni les offres concurrentes, ni la grille, ni les échanges internes de Bômi.</Notice>
             </>
           );
         }}
@@ -69,7 +69,7 @@ export function FournisseurConsultations() {
 }
 
 // 29 · Dossier et dépôt d'offre
-// N32 (18/11) : le fil privé avec Orvaine s'ouvre dans un panneau latéral (?discussion=PRIVE dans l'adresse)
+// N32 (18/11) : le fil privé avec Bômi s'ouvre dans un panneau latéral (?discussion=PRIVE dans l'adresse)
 function PanneauFournisseur({ rfqId, surFermer }: { rfqId: number; surFermer: () => void }) {
   const d = useDonnees<any>(`/fournisseur/consultations/${rfqId}/messages?canal=PRIVE`);
   const { session } = useSession();
@@ -80,7 +80,7 @@ function PanneauFournisseur({ rfqId, surFermer }: { rfqId: number; surFermer: ()
   return (
     <div className="panneau" role="dialog" aria-modal="false" aria-labelledby="panneau-titre">
       <div className="panneau-tete">
-        <h2 id="panneau-titre" ref={titreRef} tabIndex={-1}>Privé · Orvaine</h2>
+        <h2 id="panneau-titre" ref={titreRef} tabIndex={-1}>Privé · Bômi</h2>
         <div className="flex">
           <Link className="btn small" to={`/fournisseur/echanges?rfq=${rfqId}`}><IconExternalLink size={14} stroke={1.6} aria-hidden />Ouvrir dans les échanges</Link>
           <button type="button" className="btn small icone" aria-label="Fermer le panneau" onClick={surFermer}><IconX size={16} stroke={1.8} aria-hidden /></button>
@@ -123,17 +123,17 @@ export function FournisseurConsultation() {
           const manquantes = x.demandees.filter((p: any) => p.type_piece !== 'OFFRE' && p.obligatoire && (p.phase ?? 'OFFRE') === 'OFFRE' && !derniere?.pieces.some((z: any) => z.type_piece === p.type_piece));
           return (
             <>
-              <Titre titre={`${r.numero_rfq} · ${r.package_nom}`} sous={`Orvaine Industrie · date limite ${echeance(r.date_limite)} (heure de Bruxelles)`} actions={<>{statut && <BadgeTable t={STATUT_OFFRE} v={statut} />}<Badge c={ouvert ? 'green' : 'gray'}>{ouvert ? 'Dépôt ouvert' : 'Dépôt fermé'}</Badge></>} />
+              <Titre titre={`${r.numero_rfq} · ${r.package_nom}`} sous={`Bômi Industrie · date limite ${echeance(r.date_limite)} (heure de Bruxelles)`} actions={<>{statut && <BadgeTable t={STATUT_OFFRE} v={statut} />}<Badge c={ouvert ? 'green' : 'gray'}>{ouvert ? 'Dépôt ouvert' : 'Dépôt fermé'}</Badge></>} />
               {r.statut === 'PUBLIEE' && <CompteARebours limite={r.date_limite} />}
               {derniere && manquantes.length > 0 && ouvert && !['ATTRIBUEE', 'COMMANDEE', 'NON_RETENUE'].includes(statut) && (
                 <Notice k="err">
-                  <b>{pluriel(manquantes.length, 'pièce(s) obligatoire(s) manquante(s)')} dans votre version {derniere.numero}.</b> Votre offre reste recevable, mais elle sera signalée incomplète à Orvaine.
+                  <b>{pluriel(manquantes.length, 'pièce(s) obligatoire(s) manquante(s)')} dans votre version {derniere.numero}.</b> Votre offre reste recevable, mais elle sera signalée incomplète à Bômi.
                   <div className="flex" style={{ marginTop: 8, flexWrap: 'wrap' }}>
                     {manquantes.map((p: any) => <Btn key={p.type_piece} k="small" onClick={() => setDepot({ type: 'piece', piece: p.type_piece })}>Déposer : {p.libelle}</Btn>)}
                   </div>
                 </Notice>
               )}
-              {statut === 'EN_CLARIFICATION' && <Notice>Orvaine demande une clarification : sa question est dans votre fil privé ; vous pouvez y répondre et déposer une révision, même après la date limite. <Btn k="small primary" onClick={() => ouvrirDiscussion(true)}>Répondre</Btn></Notice>}
+              {statut === 'EN_CLARIFICATION' && <Notice>Bômi demande une clarification : sa question est dans votre fil privé ; vous pouvez y répondre et déposer une révision, même après la date limite. <Btn k="small primary" onClick={() => ouvrirDiscussion(true)}>Répondre</Btn></Notice>}
               {statut === 'EN_NEGOCIATION' && <Notice k="ok">Votre offre est présélectionnée et en négociation : déposez votre <b>version finale</b> quand elle est prête.</Notice>}
               {statut === 'NON_RETENUE' && <Notice>Votre offre n’a pas été retenue pour cette consultation. Merci pour votre participation.</Notice>}
               {['ATTRIBUEE', 'COMMANDEE'].includes(statut) && <Notice k="ok">Votre offre est retenue. {statut === 'COMMANDEE' && <Link to="/fournisseur/documents">Voir la commande et déposer les documents finaux</Link>}</Notice>}
@@ -163,7 +163,7 @@ export function FournisseurConsultation() {
                       r={lignes.length ? <>{traduire('{n} ligne(s)', { n: lignes.length })} · {montant(Number(derniere.total_lignes), lignes[0].devise)}</> : possible ? <Btn k="small" onClick={() => setChiffrer(true)}>Chiffrer</Btn> : null} />;
                   })()}
                   <div className="pad">
-                    <p className="tag">Vous pouvez déposer une offre incomplète ; elle sera signalée à Orvaine. Une nouvelle version remplace la précédente pour l’analyse, toutes restent conservées. Après la date limite, une révision n’est possible que sur demande d’Orvaine.</p>
+                    <p className="tag">Vous pouvez déposer une offre incomplète ; elle sera signalée à Bômi. Une nouvelle version remplace la précédente pour l’analyse, toutes restent conservées. Après la date limite, une révision n’est possible que sur demande de Bômi.</p>
                     <div className="flex">
                       {derniere && versionPossible && statut !== 'EN_NEGOCIATION' && <Btn onClick={() => setDepot({ type: 'version' })}>Déposer une nouvelle version</Btn>}
                       {statut === 'EN_NEGOCIATION' && ouvert && <Btn k="primary" onClick={() => setDepot({ type: 'version', finale: true })}>Déposer la version finale</Btn>}
@@ -218,7 +218,7 @@ function AccuseDepot({ a, surFermer }: { a: Accuse; surFermer: () => void }) {
     <Dialogue titre="Accusé de dépôt" surFermer={surFermer}
       actions={<><Btn onClick={() => window.print()}>Imprimer</Btn><Btn k="primary" onClick={surFermer}>Fermer</Btn></>}>
       <div className="accuse-depot">
-        <Notice k="ok">Dépôt enregistré par Phoenix pour Orvaine Industrie. Gardez cet accusé : l’empreinte prouve le contenu exact du fichier reçu.</Notice>
+        <Notice k="ok">Dépôt enregistré par Phoenix pour Bômi Industrie. Gardez cet accusé : l’empreinte prouve le contenu exact du fichier reçu.</Notice>
         <dl>
           <dt>Consultation</dt><dd>{a.numero_rfq}</dd>
           <dt>Dépôt</dt><dd>{a.quoi}</dd>
@@ -241,20 +241,20 @@ function DepotOffre({ rfqId, versionId, depot, types, surFermer, surFait }: { rf
     () => depot.type === 'piece'
       ? api('POST', `/fournisseur/versions/${versionId}/pieces`, formulaire({ type_piece: depot.piece }, fichier))
       : api('POST', `/fournisseur/consultations/${rfqId}/versions`, formulaire({ est_finale: depot.finale ? 'true' : undefined }, fichier)),
-    'Fichier déposé : en analyse antivirus, puis transmis à Orvaine',
+    'Fichier déposé : en analyse antivirus, puis transmis à Bômi',
   ).then((r: any) => {
     setConfirmer(false);
     if (!r) return;
     const quoi = depot.type === 'piece' ? `${libelle} (version ${r.numero} de l’offre)` : `Version ${r.numero}${r.est_finale ? ' (finale)' : ''} de l’offre`;
     surFait(r.accuse ? { quoi, ...r.accuse } : null);
   });
-  if (confirmer) return <Confirmer titre="Déposer la version finale" libelle="Déposer la version finale" occupe={occupe} surFermer={() => setConfirmer(false)} surOk={envoyer} texte="La version finale clôt la négociation : plus aucune nouvelle version ne sera acceptée, sauf si Orvaine demande une reprise." />;
+  if (confirmer) return <Confirmer titre="Déposer la version finale" libelle="Déposer la version finale" occupe={occupe} surFermer={() => setConfirmer(false)} surOk={envoyer} texte="La version finale clôt la négociation : plus aucune nouvelle version ne sera acceptée, sauf si Bômi demande une reprise." />;
   return (
     <Dialogue titre={`Déposer · ${libelle}`} surFermer={surFermer} onSubmit={() => (depot.finale ? setConfirmer(true) : envoyer())}
       actions={<><Btn onClick={surFermer}>Annuler</Btn><button className="btn primary" type="submit" disabled={occupe || !fichier}>{occupe && <span className="spin" />}Déposer</button></>}>
       <Champ label={depot.type === 'version' ? 'Offre (PDF uniquement · 50 Mo au plus)' : 'Fichier (PDF, XLSX, XLS, DOCX, DWG · 50 Mo au plus)'}><input className="fichier-input" type="file" required accept={depot.type === 'version' ? '.pdf' : '.pdf,.xlsx,.xls,.docx,.dwg'} onChange={(e) => setFichier(e.target.files?.[0] ?? null)} /></Champ>
       <ApercuLocal fichier={fichier} />
-      <p className="tag" style={{ margin: 0 }}>Le fichier est d’abord vérifié par l’antivirus ; Orvaine ne l’ouvre qu’ensuite. Une fois déposé, il ne peut plus être modifié.</p>
+      <p className="tag" style={{ margin: 0 }}>Le fichier est d’abord vérifié par l’antivirus ; Bômi ne l’ouvre qu’ensuite. Une fois déposé, il ne peut plus être modifié.</p>
     </Dialogue>
   );
 }
@@ -275,7 +275,7 @@ export function FournisseurEchanges() {
     d.data ? d.data.messages.length : null, liste.recharger);
   return (
     <Coque fil="Échanges">
-      <Titre titre="Échanges" sous="Votre canal privé avec Orvaine, et le canal général de la consultation (lecture seule)." />
+      <Titre titre="Échanges" sous="Votre canal privé avec Bômi, et le canal général de la consultation (lecture seule)." />
       <div className="picker">
         <label className="picker-champ"><span>Consultation</span><select value={rfq} onChange={(e) => setParams({ rfq: e.target.value })}>
           {!actives.length && <option value="">Aucune consultation active</option>}
@@ -285,10 +285,10 @@ export function FournisseurEchanges() {
       {rfq && (
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 280px) 1fr', gap: 20 }}>
           <Panel titre="Fils">
-            <button className={`fil ${canal === 'PRIVE' ? 'choisi' : ''}`} onClick={() => setCanal('PRIVE')}><strong className="flex" style={{ justifyContent: 'space-between' }}>Privé · Orvaine<NonLus n={canal === 'PRIVE' ? 0 : choisie?.non_lus_prive} /></strong><small>Vous et Orvaine uniquement</small></button>
+            <button className={`fil ${canal === 'PRIVE' ? 'choisi' : ''}`} onClick={() => setCanal('PRIVE')}><strong className="flex" style={{ justifyContent: 'space-between' }}>Privé · Bômi<NonLus n={canal === 'PRIVE' ? 0 : choisie?.non_lus_prive} /></strong><small>Vous et Bômi uniquement</small></button>
             <button className={`fil ${canal === 'GENERAL' ? 'choisi' : ''}`} onClick={() => setCanal('GENERAL')}><strong className="flex" style={{ justifyContent: 'space-between' }}>Général<NonLus n={canal === 'GENERAL' ? 0 : choisie?.non_lus_general} /></strong><small>Tous les invités · lecture seule</small></button>
           </Panel>
-          <Panel titre={canal === 'PRIVE' ? 'Privé · Orvaine' : 'Général'}>
+          <Panel titre={canal === 'PRIVE' ? 'Privé · Bômi' : 'Général'}>
             <Charge d={d}>
               {(x: any) => <Fil messages={x.messages} moiId={session?.compte.id} ecriture={x.ecriture} info={x.info} telechargement={(f) => `/fournisseur/pieces-jointes/${f}/fichier`}
                 citables={x.ecriture ? `/fournisseur/consultations/${rfq}/citables` : null} telechargementCitation={(r) => `/fournisseur/dossier/${r}/fichier`}
@@ -320,7 +320,7 @@ export function FournisseurDocuments() {
                 <div className="grid3">{[['Commande', c.numero_commande], ['Date', date(c.date_commande)], ['Montant', montant(c.montant, c.devise)]].map(([l, v]) => <div className="stat" key={l}><label>{l}</label><div className="num" style={{ fontSize: 20 }}>{v}</div></div>)}</div>
                 <div style={{ height: 22 }} />
                 <Panel titre="Documents finaux" droite={<Btn k="primary" onClick={() => setDepot({ commande: c.commande_id })}>+ Déposer un document</Btn>}>
-                  <Table entetes={['Document', 'Famille', 'Votre dépôt', 'Statut chez Orvaine', '']} lignes={c.documents} cle={(x: any) => x.document_id} vide="Aucun document déposé."
+                  <Table entetes={['Document', 'Famille', 'Votre dépôt', 'Statut chez Bômi', '']} lignes={c.documents} cle={(x: any) => x.document_id} vide="Aucun document déposé."
                     rendu={(x: any) => [<St t={x.titre} s={x.reference} />, x.famille_libelle, <>rév. {x.indice_revision} · <BadgeFichier statut={x.statut_antivirus} motif={x.motif_rejet} /></>,
                       x.statut_antivirus === 'EN_ATTENTE' ? <Badge c="amber">En analyse antivirus</Badge> : x.statut_validation === 'A_VERIFIER' ? <Badge c="amber">En vérification</Badge> : <><BadgeTable t={STATUT_DOC} v={x.statut_validation} />{x.motif_refus && <small style={{ display: 'block' }}>{x.motif_refus}</small>}</>,
                       <div className="flex">{x.revision_id && <Telecharger chemin={`/fournisseur/revisions/${x.revision_id}/fichier`} statut={x.statut_antivirus} icone />}<BoutonCommentaires n={x.nb_commentaires} surClic={() => setCommentaires(x)} />{x.statut_validation === 'REFUSE' && <Btn k="small primary" onClick={() => setDepot({ commande: c.commande_id, document: x })}>Nouvelle révision</Btn>}</div>]} />
@@ -344,7 +344,7 @@ function DepotDocumentFinal({ depot, familles, surFermer, surFait }: { depot: { 
   const envoyer = () => void executer(
     () => depot.document ? api('POST', `/fournisseur/documents/${depot.document.document_id}/revisions`, formulaire({ indice_revision: f.indice_revision, commentaire: f.commentaire }, fichier))
       : api('POST', `/fournisseur/commandes/${depot.commande}/documents`, formulaire(f, fichier)),
-    'Document déposé : en analyse antivirus, puis vérifié par l’ingénieur Orvaine',
+    'Document déposé : en analyse antivirus, puis vérifié par l’ingénieur Bômi',
   ).then((r) => r && surFait());
   return (
     <Dialogue titre={depot.document ? `Nouvelle révision · ${nomme(depot.document.titre, depot.document.reference)}` : 'Déposer un document final'} surFermer={surFermer} onSubmit={envoyer}
@@ -352,7 +352,7 @@ function DepotDocumentFinal({ depot, familles, surFermer, surFait }: { depot: { 
       {!depot.document && (
         <>
           <div className="grid2">
-            <Champ label="Votre référence (facultative)" aide="Laisser vide : Orvaine attribue une référence."><input value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} placeholder="DOC-FOU-OM-M201" /></Champ>
+            <Champ label="Votre référence (facultative)" aide="Laisser vide : Bômi attribue une référence."><input value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} placeholder="DOC-FOU-OM-M201" /></Champ>
             <Champ label="Famille"><select value={f.famille} onChange={(e) => setF({ ...f, famille: e.target.value })}>{familles.map((x) => <option key={x.code} value={x.code}>{x.libelle}</option>)}</select></Champ>
           </div>
           <Champ label="Titre"><input required value={f.titre} onChange={(e) => setF({ ...f, titre: e.target.value })} placeholder="Manuel O&M PM-110" /></Champ>
@@ -366,11 +366,11 @@ function DepotDocumentFinal({ depot, familles, surFermer, surFait }: { depot: { 
 }
 
 // Base v1.31 · N49 option A, E-158 : commentaires sur une pièce du dossier ou un document de la commande. Le fournisseur ne
-// lit que ses fils avec Orvaine (jamais les commentaires internes, jamais ceux d'un concurrent) ; il ouvre et répond, Orvaine
+// lit que ses fils avec Bômi (jamais les commentaires internes, jamais ceux d'un concurrent) ; il ouvre et répond, Bômi
 // corrige, valide ou clôt. La base décide de tout, l'écran ne propose que ce qui a un sens.
 function BoutonCommentaires({ n, surClic }: { n?: number | string; surClic: () => void }) {
   const nb = Number(n ?? 0);
-  return <Btn k="small" onClick={surClic} title={traduire('Commentaires avec Orvaine sur ce document')}>{nb ? traduire('Commentaires ({n})', { n: nb }) : traduire('Commenter')}</Btn>;
+  return <Btn k="small" onClick={surClic} title={traduire('Commentaires avec Bômi sur ce document')}>{nb ? traduire('Commentaires ({n})', { n: nb }) : traduire('Commenter')}</Btn>;
 }
 
 const fermeFou = (s: string) => s === 'VALIDE' || s === 'CLOS_SANS_SUITE';
@@ -380,7 +380,7 @@ function CommentairesDocument({ doc, final = false, surFermer }: { doc: any; fin
   const vide = { revision_id: '', page: '', section: '', texte: '' };
   const [nouveau, setNouveau] = useState(vide);
   const [reponses, setReponses] = useState<Record<number, string>>({});
-  // N61 : révision corrigée de son document final, déposée depuis le fil (Orvaine déclare et valide ensuite la correction)
+  // N61 : révision corrigée de son document final, déposée depuis le fil (Bômi déclare et valide ensuite la correction)
   const [corrige, setCorrige] = useState<{ id: number; indice: string; fichier: File | null } | null>(null);
   const { occupe, executer } = useAction();
   const revisions: any[] = l.data?.revisions ?? [];
@@ -388,17 +388,17 @@ function CommentairesDocument({ doc, final = false, surFermer }: { doc: any; fin
   const ouvrir = () => revision && void executer(() => api('POST', `/fournisseur/documents/${doc.document_id}/commentaires`, {
     revision_id: revision, texte: nouveau.texte,
     ...(nouveau.page ? { page: Number(nouveau.page) } : {}), ...(nouveau.section.trim() ? { section: nouveau.section.trim() } : {}),
-  }), traduire('Commentaire envoyé à Orvaine')).then((r) => { if (r) { setNouveau(vide); l.recharger(); } });
-  const repondre = (c: any) => void executer(() => api('POST', `/fournisseur/commentaires/${c.commentaire_id}/reponses`, { texte: reponses[c.commentaire_id] }), traduire('Réponse envoyée à Orvaine'))
+  }), traduire('Commentaire envoyé à Bômi')).then((r) => { if (r) { setNouveau(vide); l.recharger(); } });
+  const repondre = (c: any) => void executer(() => api('POST', `/fournisseur/commentaires/${c.commentaire_id}/reponses`, { texte: reponses[c.commentaire_id] }), traduire('Réponse envoyée à Bômi'))
     .then((r) => { if (r) { setReponses({ ...reponses, [c.commentaire_id]: '' }); l.recharger(); } });
   const deposer = () => corrige && void executer(() => api('POST', `/fournisseur/commentaires/${corrige.id}/revision-corrigee`,
-    formulaire({ indice_revision: corrige.indice }, corrige.fichier)), traduire('Révision déposée : Orvaine vérifie la correction'))
+    formulaire({ indice_revision: corrige.indice }, corrige.fichier)), traduire('Révision déposée : Bômi vérifie la correction'))
     .then((r) => { if (r) { setCorrige(null); l.recharger(); } });
   const ancre = (c: any) => [`${traduire('rév.')} ${c.indice_commente}`, c.page ? `p. ${c.page}` : '', c.section ?? ''].filter(Boolean).join(' · ');
   return (
     <Dialogue titre={traduire('Commentaires · {document}', { document: nomme(doc.titre, doc.reference) })} surFermer={surFermer} onSubmit={ouvrir}
-      actions={<><Btn onClick={surFermer}>Fermer</Btn><button className="btn primary" type="submit" disabled={occupe || !nouveau.texte.trim() || !revision}>{occupe && <span className="spin" />}{traduire('Envoyer à Orvaine')}</button></>}>
-      <p className="tag" style={{ marginTop: 0 }}>{traduire('Vos échanges avec Orvaine Industrie sur ce document. Ils ne sont jamais visibles des autres fournisseurs.')}</p>
+      actions={<><Btn onClick={surFermer}>Fermer</Btn><button className="btn primary" type="submit" disabled={occupe || !nouveau.texte.trim() || !revision}>{occupe && <span className="spin" />}{traduire('Envoyer à Bômi')}</button></>}>
+      <p className="tag" style={{ marginTop: 0 }}>{traduire('Vos échanges avec Bômi Industrie sur ce document. Ils ne sont jamais visibles des autres fournisseurs.')}</p>
       <Charge d={l}>
         {(x: any) => (
           <div className="commentaires-fournisseur">
@@ -416,9 +416,9 @@ function CommentairesDocument({ doc, final = false, surFermer }: { doc: any; fin
                     {c.reponses.map((r: any) => <li key={r.reponse_id}><b>{r.auteur}</b> <span className="tag">· {dateHeure(r.envoye_le)}</span><br />{r.texte}</li>)}
                   </ul>
                 )}
-                {fermeFou(c.statut) ? <div className="tag">{traduire('Fil clos par Orvaine : ouvrez un nouveau commentaire si besoin.')}</div> : (
+                {fermeFou(c.statut) ? <div className="tag">{traduire('Fil clos par Bômi : ouvrez un nouveau commentaire si besoin.')}</div> : (
                   <div className="commentaire-actions"><div className="flex">
-                    <input className="cell wide" style={{ flex: 1 }} aria-label={traduire('Répondre au commentaire')} placeholder={traduire('Votre réponse à Orvaine')} maxLength={4000}
+                    <input className="cell wide" style={{ flex: 1 }} aria-label={traduire('Répondre au commentaire')} placeholder={traduire('Votre réponse à Bômi')} maxLength={4000}
                       value={reponses[c.commentaire_id] ?? ''} onChange={(e) => setReponses({ ...reponses, [c.commentaire_id]: e.target.value })}
                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if ((reponses[c.commentaire_id] ?? '').trim()) repondre(c); } }} />
                     <Btn k="small" occupe={occupe} disabled={!(reponses[c.commentaire_id] ?? '').trim()} onClick={() => repondre(c)}>Répondre</Btn>

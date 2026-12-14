@@ -1,4 +1,4 @@
-// Test de charge de Phoenix (N47, remarque 2 d’Orvaine : « prouver la scalabilité »). DÉVELOPPEMENT uniquement.
+// Test de charge de Phoenix (N47, remarque 2 de Bômi : « prouver la scalabilité »). DÉVELOPPEMENT uniquement.
 //
 // Pourquoi un script Node plutôt que k6 : aucune dépendance à installer ni à auditer (fetch et performance de Node 24),
 // et le même script tourne sur le poste et dans la CI. Lecture seule : aucun dépôt, aucune écriture en base.

@@ -2,7 +2,7 @@ import { matchPath } from 'react-router-dom';
 import type { Role } from './session';
 
 const INT: Role[] = ['ING', 'PM'];
-const ORVAINE: Role[] = ['ING', 'PM', 'SAV'];
+const BOMI: Role[] = ['ING', 'PM', 'SAV'];
 const FOU: Role[] = ['FOU'];
 const ADM: Role[] = ['ADM'];
 
@@ -13,9 +13,9 @@ const ADM: Role[] = ['ADM'];
  */
 export const PAGES: [string, Role[]][] = [
   ['/', [...INT, 'SAV', 'FOU', 'ADM']],
-  ['/projets', ORVAINE], ['/projets/:id', ORVAINE], ['/packages/:id', ORVAINE],
-  ['/composants', INT], ['/composants/:id', ORVAINE], ['/recherche', ORVAINE],
-  ['/documents', ORVAINE], ['/documents/finaux', INT], ['/documents/:id', ORVAINE],
+  ['/projets', BOMI], ['/projets/:id', BOMI], ['/packages/:id', BOMI],
+  ['/composants', INT], ['/composants/:id', BOMI], ['/recherche', BOMI],
+  ['/documents', BOMI], ['/documents/finaux', INT], ['/documents/:id', BOMI],
   ['/rfq', INT], ['/offres', INT], ['/rfq/:id', INT], ['/rfq/:id/criteres', INT], ['/rfq/:id/lettre', INT], ['/rfq/:id/publication', INT],
   ['/rfq/:id/offres', INT], ['/rfq/:id/notation', INT], ['/rfq/:id/comparaison', INT], ['/rfq/:id/decision', INT],
   ['/rfq/:id/commande', INT], ['/offres/:id', INT], ['/offres/:id/conformite', INT],

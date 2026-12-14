@@ -2,7 +2,7 @@
 
 ## Description
 
-Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l'ADM ; [HYPOTHÈSE] liste à valider avec Orvaine
+Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l'ADM ; [HYPOTHÈSE] liste à valider avec Bômi
 
 ## Columns
 

@@ -54,10 +54,10 @@ CREATE VIEW v_sav_composant AS (
 | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------- | ---------- |
 | [phoenix.composant](phoenix.composant.md)       | 13      | Une ligne par tag physique ; nature équipement, composant ou instrument. US-02, US-24, C-01, C-02 | BASE TABLE |
 | [phoenix.package](phoenix.package.md)           | 10      | Package (ex. MOT-01) : budget, panel, RFQ. US-01, US-04                                           | BASE TABLE |
-| [phoenix.projet](phoenix.projet.md)             | 11      | Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01  | BASE TABLE |
+| [phoenix.projet](phoenix.projet.md)             | 11      | Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01  | BASE TABLE |
 | [phoenix.rfq](phoenix.rfq.md)                   | 12      | Demande de prix du package. US-05, US-06                                                          | BASE TABLE |
 | [phoenix.offre](phoenix.offre.md)               | 6       | Une offre par fournisseur et par RFQ ; statut à transitions contrôlées. US-10, US-21              | BASE TABLE |
-| [phoenix.organisation](phoenix.organisation.md) | 8       | Orvaine, fournisseurs, client final, EPC. US-01, US-04                                              | BASE TABLE |
+| [phoenix.organisation](phoenix.organisation.md) | 8       | Bômi, fournisseurs, client final, EPC. US-01, US-04                                              | BASE TABLE |
 | [phoenix.commande](phoenix.commande.md)         | 10      | Commande enregistrée, non modifiable. US-20, US-21                                                | BASE TABLE |
 
 ## Relations

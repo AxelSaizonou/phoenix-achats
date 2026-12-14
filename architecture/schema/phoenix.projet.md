@@ -2,7 +2,7 @@
 
 ## Description
 
-Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01
+Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01
 
 ## Columns
 

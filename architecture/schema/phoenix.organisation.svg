@@ -17,7 +17,7 @@
 <text text-anchor="start" x="1531.56" y="-823.6" font-family="Arial Bold" font-size="18.00">phoenix.organisation</text>
 <text text-anchor="start" x="1683.03" y="-823.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="1714.15" y="-823.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="1507.31" y="-809.2" font-family="Arial" font-size="14.00" fill="#333333">Orvaine, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
+<text text-anchor="start" x="1507.31" y="-809.2" font-family="Arial" font-size="14.00" fill="#333333">Bômi, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
 <polygon fill="none" stroke="black" points="1500.31,-769 1500.31,-799.8 1838.78,-799.8 1838.78,-769 1500.31,-769"/>
 <text text-anchor="start" x="1507.31" y="-781.2" font-family="Arial" font-size="14.00">organisation_id </text>
 <text text-anchor="start" x="1606.16" y="-781.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
@@ -110,7 +110,7 @@
 <text text-anchor="start" x="236.06" y="-1472.4" font-family="Arial Bold" font-size="18.00">phoenix.projet</text>
 <text text-anchor="start" x="340.54" y="-1472.4" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="371.65" y="-1472.4" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="50.2" y="-1458" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. ORV&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
+<text text-anchor="start" x="50.2" y="-1458" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. BMI&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
 <polygon fill="none" stroke="black" points="43.2,-1417.8 43.2,-1448.6 657.89,-1448.6 657.89,-1417.8 43.2,-1417.8"/>
 <text text-anchor="start" x="50.2" y="-1430" font-family="Arial" font-size="14.00">projet_id </text>
 <text text-anchor="start" x="107.79" y="-1430" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

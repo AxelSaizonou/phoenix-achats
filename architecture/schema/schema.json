@@ -64,7 +64,7 @@
     {
       "name": "phoenix.niveau_classification",
       "type": "BASE TABLE",
-      "comment": "Liste contrôlée : 4 niveaux Orvaine SEC-CLASS-001 (P-05), avec leur rang",
+      "comment": "Liste contrôlée : 4 niveaux Bômi SEC-CLASS-001 (P-05), avec leur rang",
       "columns": [
         {
           "name": "code",
@@ -723,7 +723,7 @@
     {
       "name": "phoenix.type_composant_caracteristique",
       "type": "BASE TABLE",
-      "comment": "Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l'ADM ; [HYPOTHÈSE] liste à valider avec Orvaine",
+      "comment": "Caractéristiques proposées à la saisie des exigences, par type de composant (v1.14) ; géré par l'ADM ; [HYPOTHÈSE] liste à valider avec Bômi",
       "columns": [
         {
           "name": "type_composant",
@@ -882,7 +882,7 @@
     {
       "name": "phoenix.organisation",
       "type": "BASE TABLE",
-      "comment": "Orvaine, fournisseurs, client final, EPC. US-01, US-04",
+      "comment": "Bômi, fournisseurs, client final, EPC. US-01, US-04",
       "columns": [
         {
           "name": "organisation_id",
@@ -950,7 +950,7 @@
         {
           "name": "organisation_type_organisation_check",
           "type": "CHECK",
-          "def": "CHECK ((type_organisation = ANY (ARRAY['ORVAINE'::text, 'FOURNISSEUR'::text, 'CLIENT'::text, 'EPC'::text])))",
+          "def": "CHECK ((type_organisation = ANY (ARRAY['BOMI'::text, 'FOURNISSEUR'::text, 'CLIENT'::text, 'EPC'::text])))",
           "table": "phoenix.organisation",
           "referenced_table": "",
           "columns": [
@@ -1213,7 +1213,7 @@
     {
       "name": "phoenix.projet",
       "type": "BASE TABLE",
-      "comment": "Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01",
+      "comment": "Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01",
       "columns": [
         {
           "name": "projet_id",
@@ -3039,7 +3039,7 @@
     {
       "name": "phoenix.alias_composant",
       "type": "BASE TABLE",
-      "comment": "Autres écritures du tag d'un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)",
+      "comment": "Autres écritures du tag d'un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)",
       "columns": [
         {
           "name": "alias_id",
@@ -3172,7 +3172,7 @@
         {
           "name": "alias_composant_type_alias_check",
           "type": "CHECK",
-          "def": "CHECK ((type_alias = ANY (ARRAY['CLIENT'::text, 'EPC'::text, 'ORVAINE'::text, 'FOURNISSEUR'::text, 'HISTORIQUE'::text, 'SERIE'::text])))",
+          "def": "CHECK ((type_alias = ANY (ARRAY['CLIENT'::text, 'EPC'::text, 'BOMI'::text, 'FOURNISSEUR'::text, 'HISTORIQUE'::text, 'SERIE'::text])))",
           "table": "phoenix.alias_composant",
           "referenced_table": "",
           "columns": [
@@ -3696,7 +3696,7 @@
           "type": "boolean",
           "nullable": false,
           "default": "true",
-          "comment": "Faux = champ interne d’Orvaine : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)"
+          "comment": "Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)"
         },
         {
           "name": "ia_hebergement",
@@ -4787,7 +4787,7 @@
     {
       "name": "phoenix.critere",
       "type": "BASE TABLE",
-      "comment": "Grille pondérée (modèle ORV-BID), poids du PM. US-05, US-16",
+      "comment": "Grille pondérée (modèle BMI-BID), poids du PM. US-05, US-16",
       "columns": [
         {
           "name": "critere_id",

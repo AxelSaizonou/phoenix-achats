@@ -15,7 +15,7 @@ const listeIds = z.preprocess(
   (v) => (Array.isArray(v) ? v : typeof v === 'string' && v.trim() ? v.split(',') : []),
   z.array(z.coerce.number().int().positive()),
 );
-// E-97, E-125 (v1.23) : la référence (ORV-2026-001-MOT-01-007-DS, famille en fin) est toujours attribuée par la base.
+// E-97, E-125 (v1.23) : la référence (BMI-2026-001-MOT-01-007-DS, famille en fin) est toujours attribuée par la base.
 // Une référence envoyée est l'ancienne référence du document : gardée en référence externe HISTORIQUE.
 // La référence d'un client ou d'un EPC s'ajoute aussi en « référence externe ».
 const NouveauDocument = z.object({

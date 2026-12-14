@@ -1,6 +1,6 @@
 // Jeu de démonstration : un projet par étape du processus RFQ, sur des données ENTIÈREMENT FICTIVES (14/11).
 //
-// Orvaine n'a pas encore dit si le dossier MARSA du lot moteurs peut être montré : aucun tag, exigence, montant ni
+// Bômi n'a pas encore dit si le dossier MARSA du lot moteurs peut être montré : aucun tag, exigence, montant ni
 // nom de fichier n'en vient. Clients, fournisseurs et tags sont inventés ; comptes aux noms d'artistes (.example).
 //
 // Projets créés, du plus avancé au moins avancé (avancement du processus d'achat, demande d'Axel du 17/11) :
@@ -18,7 +18,7 @@
 //                 + FAN-01 « package en préparation » (sur E200 depuis le 18/11 : sur H300 il ramenait le projet à 55 %)
 // Le classement de chaque consultation analysée est C 4,55 · A 4,15 · B 2,05 (même grille, mêmes notes).
 //   CW500 · 63 % · projet complet (24/11, demo-cw500.mjs) : tour de refroidissement d'une raffinerie côtière, inspiré de la
-//                 structure d'un dossier réel d’Orvaine et anonymisé ; dossier d'ingénierie (spécifications A à D, notes de
+//                 structure d'un dossier réel de Bômi et anonymisé ; dossier d'ingénierie (spécifications A à D, notes de
 //                 calcul, listes, P&ID, plan d'ensemble, HAZOP, un document SECRET) et six packages : FAN-01 commandé
 //                 (100 %), MOT-01 attribué (90), GBX-01 en négociation (70), PMP-01 en analyse (60), INST-01 publié (40),
 //                 VLV-01 en brouillon (20). Sur la datasheet de PMP-01 : deux fils de commentaires avec Kestrel Pompes,
@@ -142,7 +142,7 @@ function lotMoteurs({ code, n, aliasClient, budget }) {
     ],
     ds: { titre: 'Datasheet moteurs MOT-01', nom: `DEMO-${code}-DS-MOT-001_Datasheet_moteurs.xlsx`, texte: `Datasheet moteurs ${code} (fictive)` },
     lettre: { titre: 'Lettre RFQ moteurs MOT-01', nom: 'Lettre_RFQ_MOT-01.pdf', pages: [
-      ['REQUEST FOR QUOTATION - LOT MOT-01', `Orvaine Industrie, project ${code} (demonstration)`, `Scope: 3 x pump motor 45 kW (PM-${n}10 A/B/C), 3 x agitator motor 22 kW (AG-${n}20 A/B/C)`],
+      ['REQUEST FOR QUOTATION - LOT MOT-01', `Bômi Industrie, project ${code} (demonstration)`, `Scope: 3 x pump motor 45 kW (PM-${n}10 A/B/C), 3 x agitator motor 22 kW (AG-${n}20 A/B/C)`],
       [`Requirements: see datasheet DEMO-${code}-DS-MOT-001 rev. 1`, 'Delivery: DDP Antwerpen', 'Offers through the Phoenix supplier portal only'],
     ] },
     annonce: 'Merci de joindre la datasheet remplie avec votre offre. Livraison DDP Antwerpen.',
@@ -408,7 +408,7 @@ await appel('POST', `/interne/documents/${dsH.document_id}/commentaires`, t.sav,
 const c3 = await appel('POST', `/interne/documents/${dsH.document_id}/commentaires`, h.jpm, {
   revision_id: dsH.revision_id, page: 1, section: 'Cartouche', texte: 'Faut-il ajouter le logo du client sur le cartouche ?',
 });
-await appel('POST', `/interne/commentaires/${c3.commentaire_id}/cloture`, h.jpm, { motif: 'Cartouche Orvaine conservé : le client n’exige pas son logo sur les datasheets.' });
+await appel('POST', `/interne/commentaires/${c3.commentaire_id}/cloture`, h.jpm, { motif: 'Cartouche Bômi conservé : le client n’exige pas son logo sur les datasheets.' });
 const rev2 = await appel('POST', `/interne/documents/${dsH.document_id}/revisions`, h.ing, formulaire(
   { indice_revision: '2', statut_doc: 'IFC', commentaire: `IP55 ajouté pour PM-110B (commentaire n° ${c1.commentaire_id})` },
   { nom: 'DEMO-H300-DS-MOT-001_Datasheet_moteurs_rev2.xlsx', contenu: xlsx('Datasheet moteurs H300 (fictive), révision 2') },
@@ -476,7 +476,7 @@ for (const [i, c] of AUTRES.entries()) {
     for (const nomF of ['Nordwind Moteurs', 'Voltara Drives']) await appel('POST', `/interne/packages/${fan.package_id}/panel`, jmj, { fournisseur_id: org(nomF) });
     const fa = await appel('POST', `/interne/packages/${fan.package_id}/composants`, e.ing, { tag: 'F-130A', designation: 'Ventilateur d’aération, cellule A', type_composant: 'VENTILATEUR' });
     const fb = await appel('POST', `/interne/packages/${fan.package_id}/composants`, e.ing, { designation: 'Ventilateur d’aération, cellule B (tag client à venir)', type_composant: 'VENTILATEUR' });
-    // v1.41 · E-172, usage 2 : datasheet d’Orvaine en PDF, liée aux deux ventilateurs, pas encore lue. En démonstration :
+    // v1.41 · E-172, usage 2 : datasheet de Bômi en PDF, liée aux deux ventilateurs, pas encore lue. En démonstration :
     // Exigences > « Importer de la datasheet » > « Lire les exigences » ; l'IA propose, l'ingénieur vérifie une à une.
     // Texte fixe : la réponse enregistrée de l'IA (IA_MODE=rejeu) est retrouvée par l'empreinte de la demande.
     await appel('POST', `/interne/projets/${e.projet.projet_id}/documents`, e.ing, formulaire(

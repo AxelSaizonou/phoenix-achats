@@ -7,8 +7,8 @@ import { Onglets } from '../ui';
 // Notice d'information RGPD (art. 13 du RGPD, loi belge du 30 juillet 2018), proposition du 05/11/2026.
 // Lisible sans connexion : un fournisseur doit pouvoir la lire avant d'activer son compte.
 // Texte source pour validation : docs/besoin.md (partie « Notice de confidentialité (RGPD) ») (même contenu).
-// [À VALIDER] par le DPO d’Orvaine avant la mise en service (question client 22).
-const VERSION = 'Version 0.1 du 05/11/2026 · projet à valider par le délégué à la protection des données (DPO) d’Orvaine Industrie';
+// [À VALIDER] par le DPO de Bômi avant la mise en service (question client 22).
+const VERSION = 'Version 0.1 du 05/11/2026 · projet à valider par le délégué à la protection des données (DPO) d’Bômi Industrie';
 const A_COMPLETER = (t: string) => <mark style={{ background: '#fff2dc', padding: '0 4px', borderRadius: 3 }}>[à compléter : {t}]</mark>;
 
 function Bloc({ titre, children }: { titre: string; children: ReactNode }) {
@@ -19,10 +19,10 @@ function Commun() {
   return (
     <>
       <Bloc titre="Qui est responsable de vos données ?">
-        <p>Orvaine Industrie, {A_COMPLETER('adresse du siège')}, numéro d’entreprise (BCE) {A_COMPLETER('numéro BCE')}. Contact du délégué à la protection des données : {A_COMPLETER('adresse e-mail du DPO')}.</p>
+        <p>Bômi Industrie, {A_COMPLETER('adresse du siège')}, numéro d’entreprise (BCE) {A_COMPLETER('numéro BCE')}. Contact du délégué à la protection des données : {A_COMPLETER('adresse e-mail du DPO')}.</p>
       </Bloc>
       <Bloc titre="Où sont vos données ?">
-        <p>Phoenix est hébergé par Microsoft Azure dans l’Union européenne (région Belgium Central, avec une région de repli dans l’Union européenne). Les comptes sont gérés par Microsoft Entra ID. Microsoft agit comme sous-traitant d’Orvaine Industrie. Aucun transfert hors de l’Union européenne n’est prévu {A_COMPLETER('à confirmer pour le support technique de Microsoft')}.</p>
+        <p>Phoenix est hébergé par Microsoft Azure dans l’Union européenne (région Belgium Central, avec une région de repli dans l’Union européenne). Les comptes sont gérés par Microsoft Entra ID. Microsoft agit comme sous-traitant d’Bômi Industrie. Aucun transfert hors de l’Union européenne n’est prévu {A_COMPLETER('à confirmer pour le support technique de Microsoft')}.</p>
       </Bloc>
       <Bloc titre="Comment sont-elles protégées ?">
         <p>Connexion avec double facteur, chiffrement des échanges et du stockage, analyse antivirus de chaque fichier déposé, droits limités au strict nécessaire, journal non modifiable de chaque action. Le journal ne contient que votre identifiant interne, jamais votre nom ni votre adresse e-mail.</p>
@@ -47,15 +47,15 @@ function Fournisseurs() {
       <Bloc titre="Pourquoi, et sur quelle base ?">
         <ul>
           <li>Gérer les consultations auxquelles vous êtes invité : dossier, offres, échanges, résultat et commande. Base : mesures précontractuelles et exécution du contrat (art. 6.1.b du RGPD).</li>
-          <li>Garder la trace de chaque action, pour la sécurité et en cas de litige. Base : intérêt légitime d’Orvaine Industrie (art. 6.1.f) et obligations de sécurité (NIS2).</li>
+          <li>Garder la trace de chaque action, pour la sécurité et en cas de litige. Base : intérêt légitime d’Bômi Industrie (art. 6.1.f) et obligations de sécurité (NIS2).</li>
           <li>Conserver les pièces de la commande. Base : obligations légales, notamment comptables et fiscales (art. 6.1.c).</li>
         </ul>
       </Bloc>
       <Bloc titre="Qui les voit ?">
-        <p>Uniquement les collaborateurs d’Orvaine Industrie affectés au projet (ingénieurs et chef de projet). L’administrateur technique gère les comptes sans voir le contenu des offres. Les autres fournisseurs ne voient jamais votre offre ni vos messages privés.</p>
+        <p>Uniquement les collaborateurs d’Bômi Industrie affectés au projet (ingénieurs et chef de projet). L’administrateur technique gère les comptes sans voir le contenu des offres. Les autres fournisseurs ne voient jamais votre offre ni vos messages privés.</p>
       </Bloc>
       <Bloc titre="Combien de temps ?">
-        <p>Votre compte reste actif pendant la relation commerciale, puis il est désactivé. Votre nom reste attaché à vos actions, offres et documents aussi longtemps que le dossier du projet est conservé : 25 ans à compter de la clôture du projet, prolongeable par décision écrite d’Orvaine Industrie. Il est ensuite anonymisé, ou plus tôt sur décision écrite du DPO.</p>
+        <p>Votre compte reste actif pendant la relation commerciale, puis il est désactivé. Votre nom reste attaché à vos actions, offres et documents aussi longtemps que le dossier du projet est conservé : 25 ans à compter de la clôture du projet, prolongeable par décision écrite d’Bômi Industrie. Il est ensuite anonymisé, ou plus tôt sur décision écrite du DPO.</p>
       </Bloc>
     </>
   );
@@ -69,7 +69,7 @@ function Collaborateurs() {
       </Bloc>
       <Bloc titre="Pourquoi, et sur quelle base ?">
         <ul>
-          <li>Vous donner accès aux projets qui vous concernent, avec les bons droits. Base : exécution du contrat de travail et intérêt légitime d’Orvaine Industrie (art. 6.1.b et 6.1.f du RGPD).</li>
+          <li>Vous donner accès aux projets qui vous concernent, avec les bons droits. Base : exécution du contrat de travail et intérêt légitime d’Bômi Industrie (art. 6.1.b et 6.1.f du RGPD).</li>
           <li>Garder la trace de chaque action, pour la sécurité, le contrôle et l’audit (NIS2). Base : intérêt légitime (art. 6.1.f). Le journal sert à la sécurité et à la traçabilité des dossiers, pas à évaluer votre travail {A_COMPLETER('à confirmer avec les représentants du personnel')}.</li>
         </ul>
       </Bloc>
@@ -94,7 +94,7 @@ export function Confidentialite() {
           <div className="marque-claire" style={{ marginBottom: 14 }}><Marque /></div>
           <h1>Protection de vos données personnelles</h1>
           <p className="sub">{VERSION}</p>
-          {!espace && <Onglets items={[['fournisseurs', 'Fournisseurs'], ['collaborateurs', 'Collaborateurs Orvaine']]} actif={volet} surChoix={setVolet} />}
+          {!espace && <Onglets items={[['fournisseurs', 'Fournisseurs'], ['collaborateurs', 'Collaborateurs Bômi']]} actif={volet} surChoix={setVolet} />}
           <div style={{ height: 16 }} />
           {volet === 'fournisseurs' ? <Fournisseurs /> : <Collaborateurs />}
           <Commun />

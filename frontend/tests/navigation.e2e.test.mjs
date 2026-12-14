@@ -16,7 +16,7 @@ const RACINE = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const NORMES_ACCESSIBILITE = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 // Un seul portail (développement, les deux espaces) ou deux portails séparés (C16, G12) :
-// PHOENIX_PORTAIL_INTERNE (comptes Orvaine) et PHOENIX_PORTAIL_FOURNISSEUR (comptes fournisseurs).
+// PHOENIX_PORTAIL_INTERNE (comptes Bômi) et PHOENIX_PORTAIL_FOURNISSEUR (comptes fournisseurs).
 const PORTAIL = process.env.PHOENIX_PORTAIL ?? 'http://127.0.0.1:5173';
 const PORTAIL_INTERNE = process.env.PHOENIX_PORTAIL_INTERNE ?? PORTAIL;
 const PORTAIL_FOURNISSEUR = process.env.PHOENIX_PORTAIL_FOURNISSEUR ?? PORTAIL;
@@ -325,7 +325,7 @@ test('PM : un projet créé se prépare jusqu’à la RFQ sans recharger la page
     // Le bug : sans session relue, ce formulaire était remplacé par « Pas encore de consultation »
     await page.getByRole('tab', { name: 'Consultation' }).click();
     await page.getByText('Numéro attribué par Phoenix').waitFor();
-    assert.match(await page.locator('.apercu').first().innerText(), /^RFQ-ORV-\d{4}-\d{3}-MOT-01$/, 'numéro attribué par Phoenix, affiché avant la préparation');
+    assert.match(await page.locator('.apercu').first().innerText(), /^RFQ-BMI-\d{4}-\d{3}-MOT-01$/, 'numéro attribué par Phoenix, affiché avant la préparation');
 
     await page.getByRole('tab', { name: 'Composants' }).click();
     await page.getByRole('button', { name: '+ Ajouter un composant' }).click();

@@ -1,4 +1,4 @@
--- Migration 0020 · passe une base v1.32 en v1.32 (25/11/2026). Remarques d’Orvaine relevées par le pôle Cyber
+-- Migration 0020 · passe une base v1.32 en v1.32 (25/11/2026). Remarques de Bômi relevées par le pôle Cyber
 --  (ticket #109), retenues par Axel le 24/11 :
 --  P1-2 · tolérance en % sur une exigence chiffrée : 1 500 ± 5 % accepte 1 453 « dans la tolérance », que
 --         l'ingénieur confirme (jamais compté conforme) ; écart au seuil calculé par la base ;
@@ -118,7 +118,7 @@ GRANT SELECT ON v_comparaison TO phoenix_traitement, phoenix_lecture;
 COMMENT ON VIEW  v_comparaison      IS 'Conformité exigence ↔ valeur offerte, dernière version de chaque offre ; exigences internes exclues, état TOLERANCE à confirmer par l''ingénieur (v1.32)';
 
 -- =============================================================================
--- v1.32 · TOLÉRANCE ET EXIGENCES INTERNES (remarques d’Orvaine, ticket #109, P1-2 et P1-6)
+-- v1.32 · TOLÉRANCE ET EXIGENCES INTERNES (remarques de Bômi, ticket #109, P1-2 et P1-6)
 -- Tolérance : colonne exigence.tolerance_pct (plus haut) ; v_comparaison donne l'écart au seuil et l'état
 -- TOLERANCE. Exigence interne : colonne exigence.visible_fournisseur. Elle ne part jamais chez le fournisseur :
 -- la lettre RFQ ne la reprend pas (API), l'extraction de la datasheet ne la cherche pas (traitement),
@@ -137,7 +137,7 @@ CREATE TRIGGER c_exigence_interne BEFORE INSERT OR UPDATE OF exigence_id ON ecar
   FOR EACH ROW EXECUTE FUNCTION trg_ecart_exigence_interne();
 
 COMMENT ON COLUMN exigence.tolerance_pct IS 'Écart accepté autour du seuil, en % (0 exclu, 50 au plus) ; jamais sur une exigence non négociable ni texte (v1.32, ticket #109)';
-COMMENT ON COLUMN exigence.visible_fournisseur IS 'Faux = champ interne d’Orvaine : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)';
+COMMENT ON COLUMN exigence.visible_fournisseur IS 'Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)';
 
 REVOKE ALL ON FUNCTION trg_ecart_exigence_interne() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION trg_ecart_exigence_interne() TO phoenix_api, phoenix_traitement;

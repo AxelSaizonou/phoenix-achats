@@ -49,7 +49,7 @@ export const CHAMP_EXTRAIT: Record<string, string> = traduireTable({
   FOURNISSEUR: 'Fournisseur', REFERENCE: 'Référence', DATE_OFFRE: 'Date de l’offre', PRIX_TOTAL: 'Prix total', DEVISE: 'Devise', INCOTERM: 'Incoterm', DELAI: 'Délai',
 });
 export const TYPE_ALIAS: Record<string, string> = traduireTable({
-  'REFERENCE PHOENIX': 'Référence Phoenix (générée)', TAG: 'Tag (convention maîtresse)', CLIENT: 'Client', EPC: 'EPC', ORVAINE: 'Orvaine', FOURNISSEUR: 'Référence fournisseur', HISTORIQUE: 'Ancien tag (historique)', SERIE: 'Numéro de série',
+  'REFERENCE PHOENIX': 'Référence Phoenix (générée)', TAG: 'Tag (convention maîtresse)', CLIENT: 'Client', EPC: 'EPC', BOMI: 'Bômi', FOURNISSEUR: 'Référence fournisseur', HISTORIQUE: 'Ancien tag (historique)', SERIE: 'Numéro de série',
 });
 // E-100 : quand le fournisseur doit fournir une pièce demandée
 export const PHASE_PIECE: Record<string, string> = traduireTable({ OFFRE: 'Avec l’offre', ATTRIBUTION: 'À l’attribution', COMMANDE: 'Après la commande' });

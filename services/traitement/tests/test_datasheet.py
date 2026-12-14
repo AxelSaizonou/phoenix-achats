@@ -81,16 +81,16 @@ class PlusieursComposants(unittest.TestCase):
         x = classeur({"Tableau": [["Puissance nominale", 75]]})
         self.assertFalse(any(r.trouve for r in lire_datasheet(x, [PUISSANCE, PUISSANCE_2])))
 
-    def test_datasheet_orvaine_sans_tag_vaut_pour_toute_la_serie(self):
-        from datasheet import lire_datasheet_orvaine
+    def test_datasheet_bomi_sans_tag_vaut_pour_toute_la_serie(self):
+        from datasheet import lire_datasheet_bomi
         x = classeur({"Datasheet": [["Puissance nominale (kW)", "30 kW"]]})
-        v = {r.exigence_id: r.valeur_num for r in lire_datasheet_orvaine(x, [PUISSANCE, PUISSANCE_2])}
+        v = {r.exigence_id: r.valeur_num for r in lire_datasheet_bomi(x, [PUISSANCE, PUISSANCE_2])}
         self.assertEqual(v, {1: Decimal("30"), 4: Decimal("30")})
 
-    def test_datasheet_orvaine_marquee_garde_la_regle_stricte(self):
-        from datasheet import lire_datasheet_orvaine
+    def test_datasheet_bomi_marquee_garde_la_regle_stricte(self):
+        from datasheet import lire_datasheet_bomi
         x = classeur({"M-101": [["Puissance nominale", 75]], "Autre": [["Puissance nominale", 90]]})
-        v = {r.exigence_id: (r.trouve, r.valeur_num) for r in lire_datasheet_orvaine(x, [PUISSANCE, PUISSANCE_2])}
+        v = {r.exigence_id: (r.trouve, r.valeur_num) for r in lire_datasheet_bomi(x, [PUISSANCE, PUISSANCE_2])}
         self.assertEqual(v, {1: (True, Decimal("75")), 4: (False, None)})
 
 

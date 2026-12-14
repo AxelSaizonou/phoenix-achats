@@ -1,4 +1,4 @@
-// N42 (retours Orvaine du 22/11, point 18) : nombre de documents par projet, package et composant.
+// N42 (retours Bômi du 22/11, point 18) : nombre de documents par projet, package et composant.
 // Règle unique, reprise par les trois écrans :
 //   - ne compte que les documents que la personne peut lire : la sécurité au niveau des lignes de la base (v1.24, E-146)
 //     retire ceux au-dessus de son habilitation, d'où la jointure sur `document` même quand on part de `document_component` ;

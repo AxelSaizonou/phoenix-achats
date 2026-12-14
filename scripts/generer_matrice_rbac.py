@@ -149,11 +149,11 @@ def main():
         ("Remplace", "Matrice v1.1 du 03/11/2026 (archive/docs/cyber/Phoenix_Matrice_RBAC_v1.1.xlsx) ; à l’origine, la matrice v1.0 du 20/10/2026 (archive/docs/Phoenix_Matrice_RBAC_V1.xlsx, conservée telle quelle)."),
         ("Ce qui a changé", "v1.2 du 05/11 : le PM reçoit AFFECTATION_GERER sur son projet (E-109, réunion du 04/11), 69 droits au total ; à valider par le pôle Cyber (Questions v3.19). v1.1 du 03/11 : 7 corrections du pôle Cyber validées le 03/11 : 5 droits retirés, 6 ajoutés, 68 droits (onglet « Changements »). Conditions réécrites pour les décisions E-97 à E-100 (identifiants générés, tag facultatif, grille figée à la première note, pièces par phase)."),
         ("RBAC", "Role-Based Access Control : contrôle d'accès par rôle. Les droits sont donnés à un rôle, jamais à une personne."),
-        ("Niveau 1 — Groupe", "Rôle par défaut du compte = son groupe dans l'annuaire (Entra ID pour Orvaine, Entra External ID pour les fournisseurs). Onglet « N1 Groupes »."),
+        ("Niveau 1 — Groupe", "Rôle par défaut du compte = son groupe dans l'annuaire (Entra ID pour Bômi, Entra External ID pour les fournisseurs). Onglet « N1 Groupes »."),
         ("Niveau 2 — Affectation", "Rôle effectif sur un projet (ING, PM ou SAV), posé par l'ADM, ou par le PM du projet pour ses ingénieurs et son SAV (E-109, v1.2). Un ingénieur peut être PM sur un autre projet sans second compte. Onglet « N2 Affectations »."),
         ("Niveau 3 — Droit", "(rôle, action, niveau de classification maximal), lu par l'API dans la table PERMISSION ; la base revérifie les règles métier. Onglet « N3 Droits »."),
         ("Légende", "A = autorisé · C = autorisé sous condition (colonne Condition) · — = refusé. Ligne saumon = action ajoutée en v1.1."),
-        ("Classification", "PUBLIC < RESTRICTED < CONFIDENTIAL < SECRET (procédure Orvaine SEC-CLASS-001, P-05). Le fournisseur ne dépasse jamais CONFIDENTIAL. Une case vide = pas de plafond (action sans contenu classifié, ou contrôlée par la base)."),
+        ("Classification", "PUBLIC < RESTRICTED < CONFIDENTIAL < SECRET (procédure Bômi SEC-CLASS-001, P-05). Le fournisseur ne dépasse jamais CONFIDENTIAL. Une case vide = pas de plafond (action sans contenu classifié, ou contrôlée par la base)."),
         ("Points ouverts", "Cyber 17 : plafond de DEROGATION_ACCORDER. Cyber 18 et 18 bis : PM plafonné à CONFIDENTIAL, donc bloqué sur un projet SECRET ; refus de SECRET sur un projet à valider par le client. Cyber 20 : droit AFFECTATION_GERER du PM (v1.2) à valider. Cyber 19 et V-12 : dépôt d'une offre pour le compte d'un fournisseur (non autorisé aujourd'hui)."),
         ("Totaux", f"{len(droits)} droits · {len(ordre)} actions · 5 rôles."),
     ]
@@ -168,7 +168,7 @@ def main():
         src = origine[nom]
         lignes = [[("" if v is None else str(v)) for v in r] for r in src.iter_rows(values_only=True) if any(r)]
         lignes = [[v.replace("Base v1.2", "Base v1.7").replace("Entra External ID ou Amazon Cognito, selon le cloud retenu", "Entra External ID (Azure retenu)")
-                   .replace("ORV-2026-CW200", "ORV-2026-001") for v in l] for l in lignes]
+                   .replace("BMI-2026-CW200", "BMI-2026-001") for v in l] for l in lignes]
         ws = wb.create_sheet(nom)
         table(ws, lignes, [22, 24, 26, 30, 30, 30, 26][: len(lignes[0])])
 
@@ -208,7 +208,7 @@ def main():
         if l[0].startswith("Retenir une offre incomplète"):
             l[2] = "PM, ou un ING distinct, titulaire de DEROGATION_ACCORDER"
         l[:] = [v.replace("Base v1.2", "Base v1.7") for v in l]
-    lignes.append(["Validation d'une datasheet", "Auteur", "Vérificateur, puis approbateur", "Trois personnes distinctes (DV-05, à confirmer par Orvaine)", "Base v1.7 et API (testé)"])
+    lignes.append(["Validation d'une datasheet", "Auteur", "Vérificateur, puis approbateur", "Trois personnes distinctes (DV-05, à confirmer par Bômi)", "Base v1.7 et API (testé)"])
     lignes.append(["Dépôt d'une offre", "Fournisseur seulement", "—", "Personne ne dépose pour le compte d'un fournisseur (droits v1.1, Cyber 19)", "Droits v1.1"])
     ws = wb.create_sheet("Séparation des tâches")
     table(ws, lignes, [30, 30, 30, 60, 22])

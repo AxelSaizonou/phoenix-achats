@@ -70,7 +70,7 @@ export async function mesTaches(tx: Tx, uid: number, limite: number) {
        -- Commentaires (E-155) : une correction déclarée par un autre attend sa validation (quatre yeux) ; un commentaire
        -- ouvert par un autre attend une réponse. La vue suit la lecture du document (security_invoker).
        -- Base v1.31 · E-158 : une action du fournisseur n'envoie pas d'alerte (habilitations des employés, E-127) ; elle
-       -- arrive ici. Son commentaire est « ouvert » par un autre ; sa réponse dans un fil d’Orvaine, « répondu », attend une
+       -- arrive ici. Son commentaire est « ouvert » par un autre ; sa réponse dans un fil de Bômi, « répondu », attend une
        -- lecture tant que la dernière réponse est la sienne. Fil tenu par l'ING et le PM, comme le veut la base.
        SELECT CASE WHEN c.statut = 'CORRIGE' THEN 'CORRECTION' ELSE 'COMMENTAIRE' END,
               CASE WHEN c.statut = 'CORRIGE' THEN 'Valider une correction'

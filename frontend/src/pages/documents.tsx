@@ -117,7 +117,7 @@ function DeposerDocument({ projetId, packageId, surFermer, surCree }: { projetId
           </select>
         </Champ>
         <Champ label="Classification"><select value={f.classification} onChange={(e) => setF({ ...f, classification: e.target.value })}>{Object.entries(CLASSIFICATION).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Champ>
-        <Champ label="Origine"><select value={f.origine} onChange={(e) => setF({ ...f, origine: e.target.value })}><option value="INTERNE">Orvaine</option><option value="CLIENT">Client</option><option value="EPC">EPC</option></select></Champ>
+        <Champ label="Origine"><select value={f.origine} onChange={(e) => setF({ ...f, origine: e.target.value })}><option value="INTERNE">Bômi</option><option value="CLIENT">Client</option><option value="EPC">EPC</option></select></Champ>
       </div>
       <div className="grid2">
         <Champ label="Indice de révision"><input required value={f.indice_revision} onChange={(e) => setF({ ...f, indice_revision: e.target.value })} /></Champ>
@@ -171,7 +171,7 @@ export function FicheDocument() {
           const refusee = faites.some((v: any) => v.decision === 'REFUSE');
           const prochaine = (['AUTEUR', 'VERIFICATION', 'APPROBATION'] as const).find((e) => !faites.some((v: any) => v.etape === e));
           const dejaSigne = faites.some((v: any) => v.utilisateur_id === session?.compte.id);
-          // v1.37 · N58 (remarques T3 et T4 d’Orvaine) : l'auteur est un ING ou le PM ; la vérification revient au responsable
+          // v1.37 · N58 (remarques T3 et T4 de Bômi) : l'auteur est un ING ou le PM ; la vérification revient au responsable
           // technique du projet (un autre ING s'il est lui-même l'auteur) ; l'approbation revient au PM. La base décide, l'écran suit.
           const rtId = doc.responsable_technique_id == null ? null : Number(doc.responsable_technique_id);
           const rtAuteur = rtId != null && faites.some((v: any) => v.etape === 'AUTEUR' && Number(v.utilisateur_id) === rtId);
@@ -233,7 +233,7 @@ export function FicheDocument() {
                       <div className="pad">{doc.statut_validation === 'A_VERIFIER' ? <p>À vérifier par l’ingénieur : <Link to="/documents/finaux">documents finaux</Link>.</p> : <p>{doc.statut_validation === 'VALIDE' ? 'Validé' : `Refusé : ${doc.motif_refus}`} par {doc.valide_par_nom} le {date(doc.valide_le)}.</p>}</div>
                     </Panel>
                   ) : rv && (
-                    <Panel titre="Validation (cartouche Orvaine)" droite={<Badge c={rv.approuvee ? 'green' : refusee ? 'red' : 'amber'}>{faites.filter((v: any) => v.decision === 'APPROUVE').length} / 3</Badge>}>
+                    <Panel titre="Validation (cartouche Bômi)" droite={<Badge c={rv.approuvee ? 'green' : refusee ? 'red' : 'amber'}>{faites.filter((v: any) => v.decision === 'APPROUVE').length} / 3</Badge>}>
                       {/* 22/11 (captures d'Axel) : circuit dessiné ; l'ordre et la règle des trois personnes sont dans la base */}
                       <Circuit titre="Trois personnes distinctes, dans cet ordre" libelleRefus="Modification demandée" etapes={(['AUTEUR', 'VERIFICATION', 'APPROBATION'] as const).map((e) => {
                         const v = faites.find((z: any) => z.etape === e);
@@ -291,11 +291,11 @@ export function FicheDocument() {
 // Base v1.28 · R-08 étape 2 · E-155 : commentaires sur le document, liés aux révisions. La base décide des droits et des
 // transitions ; l'écran ne montre que les actions qui ont un sens pour le compte, la base refuse le reste avec son motif.
 const ferme = (s: string) => s === 'VALIDE' || s === 'CLOS_SANS_SUITE';
-// Base v1.31 · N49 option A, E-158 : un commentaire est interne (Orvaine seulement) ou ouvert à un fournisseur, qui le lit
+// Base v1.31 · N49 option A, E-158 : un commentaire est interne (Bômi seulement) ou ouvert à un fournisseur, qui le lit
 // avec ses réponses dans son portail ; jamais ses concurrents. La visibilité est fixée à l'ouverture, par la base.
 const Visibilite = ({ c }: { c: any }) => c.visibilite === 'FOURNISSEUR'
   ? <Badge c="blue">Avec {c.fournisseur_nom ?? 'le fournisseur'}</Badge>
-  : <Badge>Orvaine seulement</Badge>;
+  : <Badge>Bômi seulement</Badge>;
 // N61 : une révision dont la note dit « Corrige le(s) commentaire(s) n° … » est proposée pour déclarer la correction
 const cite = (r: any, id: number) => {
   const m = /Corrige (?:le commentaire|les commentaires) n° ([\d, ]+)/.exec(r.commentaire ?? '');
@@ -335,7 +335,7 @@ function Commentaires({ doc, revisions, role, liste, rechargerDocument }: { doc:
         {avecFournisseur && (
           <select className="cell" style={{ width: 'auto' }} aria-label="Visibilité des commentaires montrés" value={qui} onChange={(e) => setQui(e.target.value as typeof qui)}>
             <option value="tous">Tous les commentaires</option>
-            <option value="INTERNE">Orvaine seulement</option>
+            <option value="INTERNE">Bômi seulement</option>
             <option value="FOURNISSEUR">Avec un fournisseur</option>
           </select>
         )}
@@ -357,8 +357,8 @@ function Commentaires({ doc, revisions, role, liste, rechargerDocument }: { doc:
           {pilote && (fournisseurs.data?.length ?? 0) > 0 && (
             <Champ label="Visible par" aide="Choisi à l’ouverture, il ne change plus. Un fournisseur ne lit jamais les commentaires internes, ni ceux d’un concurrent.">
               <select value={nouveau.fournisseur_id} onChange={(e) => setNouveau({ ...nouveau, fournisseur_id: e.target.value })}>
-                <option value="">Orvaine seulement</option>
-                {fournisseurs.data!.map((f: any) => <option key={f.fournisseur_id} value={f.fournisseur_id}>Orvaine et {f.nom}</option>)}
+                <option value="">Bômi seulement</option>
+                {fournisseurs.data!.map((f: any) => <option key={f.fournisseur_id} value={f.fournisseur_id}>Bômi et {f.nom}</option>)}
               </select>
             </Champ>
           )}

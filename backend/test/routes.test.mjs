@@ -174,7 +174,7 @@ describe('API interne : refus des jetons qui ne doivent pas passer, sur chaque r
   });
 });
 
-describe('API fournisseur : refus des jetons de l’annuaire Orvaine, sur chaque route', () => {
+describe('API fournisseur : refus des jetons de l’annuaire Bômi, sur chaque route', () => {
   test('un jeton interne valide (avec MFA) est refusé sur chaque route fournisseur (401)', async () => {
     const j = await jeton('interne', { acrs: ['c1'] });
     for (const r of routes.fournisseur.filter((x) => x.chemin.startsWith('/api/fournisseur'))) {

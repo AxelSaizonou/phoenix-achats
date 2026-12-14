@@ -4,7 +4,7 @@
 -- Un seul script installe tout (E-120) : tables, rôles et droits SQL, matrice des 69 droits.
 -- À exécuter une fois, par l'administrateur du serveur, sur une base vide.
 -- Sources : récapitulatif consolidé (docs/Phoenix_Recap_v4.25.md),
---           user stories MVP V1, grille Orvaine ORV-BID-MOT-01.
+--           user stories MVP V1, grille Bômi BMI-BID-MOT-01.
 --
 -- Version 1.1 : corrige les 5 fragilités relevées le 19/10 :
 --  1. l'auteur de chaque action est l'utilisateur connecté, imposé par la base ;
@@ -59,9 +59,9 @@
 --  - Comptes de la base (E-69) : script séparé Phoenix_Comptes_v1.0.sql.
 -- Version 1.6 (27/10/2026) : recherche universelle d'un composant (E-85, US-24, US-28).
 --  - Le SAV, l'ingénieur ou le PM tape n'importe quelle écriture liée à un composant :
---    tag de la convention maîtresse du projet, tag MARSA (client), tag Orvaine, tag EPC,
+--    tag de la convention maîtresse du projet, tag MARSA (client), tag Bômi, tag EPC,
 --    référence fournisseur, ancien tag, numéro de série, référence d'un document qui le
---    décrit (Orvaine ou externe), numéro de commande, ou un mot de sa désignation.
+--    décrit (Bômi ou externe), numéro de commande, ou un mot de sa désignation.
 --  - normaliser_code() : la comparaison ignore casse, espaces, tirets, points et accents
 --    (« 42pmp fan 001 » = « 42PMP-FAN-001 ») ; d'abord les correspondances exactes, puis
 --    les partielles (au moins 3 caractères).
@@ -90,12 +90,12 @@
 -- Version 1.7 (03/11/2026) : décisions d'Axel du 03/11 (Phoenix_Analyse_Ecarts_v1.0, partie 5) et
 -- compte rendu client du 26/10 :
 --  E-96  Nature (équipement, composant, instrument) déduite du type du composant ;
---        l'écran ne la demande plus. La distinction d’Orvaine (D-16) reste en base.
+--        l'écran ne la demande plus. La distinction de Bômi (D-16) reste en base.
 --  E-97  Identifiants générés par Phoenix, sans saisie (D-19, P-03, DV-02, CR du 26/10) :
---          projet     ORV-2026-001              (préfixe, année, numéro remis à 1 chaque année)
+--          projet     BMI-2026-001              (préfixe, année, numéro remis à 1 chaque année)
 --          package    MOT-01                    (type du package, rang dans le projet)
---          composant  ORV-2026-001-MOT-01-003   (nouvelle colonne composant.reference)
---          document   ORV-2026-001-MOT-01-007-DS (famille EN FIN, demande du client)
+--          composant  BMI-2026-001-MOT-01-003   (nouvelle colonne composant.reference)
+--          document   BMI-2026-001-MOT-01-007-DS (famille EN FIN, demande du client)
 --        Préfixe et nombre de chiffres : paramètres gérés par l'ADM (table parametre).
 --        Un identifiant n'est jamais réutilisé ni modifié. Une valeur fournie explicitement
 --        reste acceptée pour le projet, le package et le document (reprise de l'existant,
@@ -127,7 +127,7 @@
 --  E-111 Types de composant par type de package (A5) : table type_package_composant, gérée
 --        par l'ADM. Un composant n'entre que dans un package dont le type l'admet. Quatre
 --        types de composant ajoutés (arbre, accouplement, actionneur, capteur de vibrations).
---        [HYPOTHÈSE] liste de départ à valider avec les ingénieurs d’Orvaine.
+--        [HYPOTHÈSE] liste de départ à valider avec les ingénieurs de Bômi.
 --  E-106 Exigence supprimable tant que la RFQ n'est pas publiée (A6), avec un motif tracé
 --        au journal (action SUPPRESSION) ; après la publication, on la désactive seulement.
 --  Convention pour l'API : une action qui exige un motif le pose dans la même transaction,
@@ -287,7 +287,7 @@ CREATE TABLE niveau_classification (
 );
 INSERT INTO niveau_classification VALUES
   ('PUBLIC','Public',1,true), ('RESTRICTED','Restreint',2,true),
-  ('CONFIDENTIAL','Confidentiel (données clients)',3,true), ('SECRET','Secret (savoir-faire Orvaine)',4,true);
+  ('CONFIDENTIAL','Confidentiel (données clients)',3,true), ('SECRET','Secret (savoir-faire Bômi)',4,true);
 
 CREATE TABLE type_package (code text PRIMARY KEY, libelle text NOT NULL, actif boolean NOT NULL DEFAULT true);
 INSERT INTO type_package VALUES ('FAN','Ventilateur',true), ('MOT','Moteur',true), ('GBX','Réducteur',true),
@@ -304,14 +304,14 @@ INSERT INTO type_composant VALUES
   ('POMPE','Pompe','EQUIPEMENT',true), ('FILTRE','Filtre','EQUIPEMENT',true),
   ('VANNE','Vanne','COMPOSANT',true), ('INSTRUMENT','Instrument','INSTRUMENT',true),
   ('AUTRE','Autre','COMPOSANT',true),
-  -- v1.8 · E-111 : sous-ensembles courants d'un package [HYPOTHÈSE, à valider par Orvaine]
+  -- v1.8 · E-111 : sous-ensembles courants d'un package [HYPOTHÈSE, à valider par Bômi]
   ('ARBRE','Arbre de transmission','COMPOSANT',true), ('ACCOUPLEMENT','Accouplement','COMPOSANT',true),
   ('ACTIONNEUR','Actionneur de vanne','COMPOSANT',true), ('CAPTEUR_VIBRATION','Capteur de vibrations','INSTRUMENT',true);
 
 -- v1.8 · E-111 (A5, réunion du 04/11) : types de composant admis par type de package. Le
 -- package regroupe des composants ; un package « Moteur » ne propose plus un « Ventilateur ».
 -- Géré par l'ADM : ajout et retrait (un retrait ne touche pas les composants déjà créés).
--- [HYPOTHÈSE] liste de départ à valider avec les ingénieurs d’Orvaine ; TOUR n'est admis
+-- [HYPOTHÈSE] liste de départ à valider avec les ingénieurs de Bômi ; TOUR n'est admis
 -- dans aucun package (une tour est un ensemble de packages, pas un composant d'achat).
 CREATE TABLE type_package_composant (
   type_package   text NOT NULL REFERENCES type_package,
@@ -416,7 +416,7 @@ CREATE TABLE permission (
 CREATE TABLE organisation (
   organisation_id   bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   nom               text NOT NULL,
-  type_organisation text NOT NULL CHECK (type_organisation IN ('ORVAINE','FOURNISSEUR','CLIENT','EPC')),
+  type_organisation text NOT NULL CHECK (type_organisation IN ('BOMI','FOURNISSEUR','CLIENT','EPC')),
   pays              char(2),
   numero_tva        text,
   actif             boolean NOT NULL DEFAULT true,
@@ -544,9 +544,9 @@ DECLARE t text; moi text := role_defaut_de(utilisateur_courant());
 BEGIN
   SELECT type_organisation INTO t FROM organisation WHERE organisation_id = NEW.organisation_id;
   IF (NEW.role_defaut = 'FOU') <> (t = 'FOURNISSEUR') THEN
-    PERFORM refuser('un compte FOU appartient à un fournisseur, un compte interne à Orvaine');
+    PERFORM refuser('un compte FOU appartient à un fournisseur, un compte interne à Bômi');
   END IF;
-  IF NEW.role_defaut <> 'FOU' AND t <> 'ORVAINE' THEN PERFORM refuser('compte interne hors Orvaine'); END IF;
+  IF NEW.role_defaut <> 'FOU' AND t <> 'BOMI' THEN PERFORM refuser('compte interne hors Bômi'); END IF;
   -- v1.11 · E-121 : le rôle ne sert pas à contourner E-07
   IF TG_OP = 'UPDATE' AND NEW.role_defaut IS DISTINCT FROM OLD.role_defaut AND utilisateur_courant() IS NOT NULL THEN
     IF NEW.utilisateur_id = utilisateur_courant() THEN
@@ -853,7 +853,7 @@ CREATE TABLE alias_composant (
   projet_id          bigint NOT NULL,
   valeur             text NOT NULL CHECK (length(trim(valeur)) > 0),
   valeur_norm        text GENERATED ALWAYS AS (phoenix.normaliser_code(valeur)) STORED,  -- v1.6 · recherche
-  type_alias         text NOT NULL CHECK (type_alias IN ('CLIENT','EPC','ORVAINE','FOURNISSEUR','HISTORIQUE','SERIE')),
+  type_alias         text NOT NULL CHECK (type_alias IN ('CLIENT','EPC','BOMI','FOURNISSEUR','HISTORIQUE','SERIE')),
   statut             text NOT NULL DEFAULT 'A_CONTROLER' CHECK (statut IN ('A_CONTROLER','VALIDE')),
   actif              boolean NOT NULL DEFAULT true,
   source_document_id bigint,
@@ -943,7 +943,7 @@ END $$;
 CREATE TRIGGER a_auteur BEFORE INSERT ON reference_externe FOR EACH ROW EXECUTE FUNCTION trg_auteur('cree_par');
 CREATE TRIGGER b_regle  BEFORE INSERT ON reference_externe FOR EACH ROW EXECUTE FUNCTION trg_reference_externe();
 
--- Validation d'une révision en 3 étapes, comme le cartouche Orvaine : auteur, vérification,
+-- Validation d'une révision en 3 étapes, comme le cartouche Bômi : auteur, vérification,
 -- approbation (DV-05). Trois personnes distinctes ; un refus arrête la révision.
 CREATE TABLE validation (
   validation_id  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -1165,7 +1165,7 @@ END $$;
 CREATE TRIGGER a_auteur BEFORE INSERT ON rfq FOR EACH ROW EXECUTE FUNCTION trg_auteur('cree_par');
 CREATE TRIGGER b_regle  BEFORE INSERT OR UPDATE ON rfq FOR EACH ROW EXECUTE FUNCTION trg_rfq();
 
--- Types de pièces d'un dossier RFQ (envoyées par Orvaine) et d'un dossier d'offre (demandées)
+-- Types de pièces d'un dossier RFQ (envoyées par Bômi) et d'un dossier d'offre (demandées)
 CREATE TABLE type_piece (
   type_piece text PRIMARY KEY,
   libelle    text NOT NULL,
@@ -1245,7 +1245,7 @@ BEGIN
   IF p_doc <> projet_de_rfq(r.rfq_id) THEN PERFORM refuser('document d''un autre projet'); END IF;
   IF orig = 'FOURNISSEUR' THEN PERFORM refuser('document fournisseur exclu du dossier RFQ'); END IF;
   IF (SELECT sens FROM type_piece WHERE type_piece = r.type_piece) <> 'ENVOYEE' THEN
-    PERFORM refuser('le dossier RFQ ne contient que des pièces envoyées par Orvaine');
+    PERFORM refuser('le dossier RFQ ne contient que des pièces envoyées par Bômi');
   END IF;
   RETURN NEW;
 END $$;
@@ -1269,7 +1269,7 @@ BEGIN
   END IF;
   IF TG_OP <> 'DELETE' AND NEW.phase <> 'OFFRE'
      AND (SELECT sens FROM type_piece WHERE type_piece = NEW.type_piece) = 'ENVOYEE' THEN
-    PERFORM refuser('pièce envoyée par Orvaine : elle fait partie du dossier RFQ (phase OFFRE)');
+    PERFORM refuser('pièce envoyée par Bômi : elle fait partie du dossier RFQ (phase OFFRE)');
   END IF;
   RETURN COALESCE(NEW, OLD);
 END $$;
@@ -2222,13 +2222,13 @@ CREATE TABLE parametre (
 );
 INSERT INTO parametre VALUES
   ('ARCHIVAGE_DELAI_MOIS', '36',
-   'Mois sans activité après l''installation et la clôture avant archivage automatique (E-78 : 2 à 3 ans) [HYPOTHÈSE 36, à valider par Orvaine]');
+   'Mois sans activité après l''installation et la clôture avant archivage automatique (E-78 : 2 à 3 ans) [HYPOTHÈSE 36, à valider par Bômi]');
 INSERT INTO parametre (code, valeur, libelle) VALUES
-  ('REF_PREFIXE_PROJET', 'ORV', 'Préfixe des codes projet générés (E-97) : ORV-2026-001'),
+  ('REF_PREFIXE_PROJET', 'BMI', 'Préfixe des codes projet générés (E-97) : BMI-2026-001'),
   ('REF_CHIFFRES_PROJET', '3', 'Chiffres du numéro de projet dans l''année (E-97) : 001'),
   ('REF_CHIFFRES_PACKAGE', '2', 'Chiffres du rang d''un package de même type (E-97) : MOT-01'),
-  ('REF_CHIFFRES_COMPOSANT', '3', 'Chiffres du numéro de composant dans son package (E-97) : ORV-2026-001-MOT-01-003'),
-  ('REF_CHIFFRES_DOCUMENT', '3', 'Chiffres du numéro de document dans son package (E-97) : ORV-2026-001-MOT-01-007-DS');
+  ('REF_CHIFFRES_COMPOSANT', '3', 'Chiffres du numéro de composant dans son package (E-97) : BMI-2026-001-MOT-01-003'),
+  ('REF_CHIFFRES_DOCUMENT', '3', 'Chiffres du numéro de document dans son package (E-97) : BMI-2026-001-MOT-01-007-DS');
 CREATE TRIGGER b_regle BEFORE INSERT OR UPDATE ON parametre FOR EACH ROW EXECUTE FUNCTION trg_referentiel();
 
 -- =============================================================================
@@ -2270,7 +2270,7 @@ DECLARE prefixe text; annee text := to_char(current_date, 'YYYY'); ch integer;
 BEGIN
   IF TG_OP = 'INSERT' THEN
     IF NEW.code_projet IS NULL OR trim(NEW.code_projet) = '' THEN
-      prefixe := parametre_texte('REF_PREFIXE_PROJET', 'ORV');
+      prefixe := parametre_texte('REF_PREFIXE_PROJET', 'BMI');
       ch := chiffres_reference('REF_CHIFFRES_PROJET', 3);
       LOOP
         NEW.code_projet := prefixe || '-' || annee || '-'
@@ -2307,7 +2307,7 @@ BEGIN
 END $$;
 CREATE TRIGGER b_identifiant BEFORE INSERT OR UPDATE ON package FOR EACH ROW EXECUTE FUNCTION trg_identifiant_package();
 
--- Composant : référence générée (ORV-2026-001-MOT-01-003), nature déduite du type (E-96).
+-- Composant : référence générée (BMI-2026-001-MOT-01-003), nature déduite du type (E-96).
 CREATE FUNCTION trg_identifiant_composant() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE cp text; ck text; ch integer;
 BEGIN
@@ -2330,7 +2330,7 @@ BEGIN
 END $$;
 CREATE TRIGGER b_identifiant BEFORE INSERT OR UPDATE ON composant FOR EACH ROW EXECUTE FUNCTION trg_identifiant_composant();
 
--- Document : référence générée, famille en fin (ORV-2026-001-MOT-01-007-DS, DV-03 modifiée).
+-- Document : référence générée, famille en fin (BMI-2026-001-MOT-01-007-DS, DV-03 modifiée).
 CREATE FUNCTION trg_identifiant_document() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE cp text; ck text; portee text; ch integer;
 BEGIN
@@ -2885,9 +2885,9 @@ SELECT pk.package_id, pk.code_package, pk.budget_min_eur, pk.budget_max_eur, pn.
 -- 10 bis. RECHERCHE UNIVERSELLE D'UN COMPOSANT · v1.6 · E-85 · US-24, US-28, P-03
 -- =============================================================================
 -- Un même composant porte plusieurs écritures selon qui l'a nommé : convention maîtresse
--- du projet (composant.tag), tag MARSA (alias CLIENT), tag Orvaine (ORVAINE), tag de l'EPC,
+-- du projet (composant.tag), tag MARSA (alias CLIENT), tag Bômi (BOMI), tag de l'EPC,
 -- référence du fournisseur, ancien tag (HISTORIQUE), numéro de série (SERIE). Il est aussi
--- relié aux documents qui le décrivent (référence Orvaine et références externes) et à la
+-- relié aux documents qui le décrivent (référence Bômi et références externes) et à la
 -- commande de son package. Quelle que soit l'écriture tapée, la recherche ramène le
 -- composant ; la fiche affiche ensuite tout ce qui lui est lié (v_sav_composant,
 -- v_sav_documents, v_composant_identifiants).
@@ -2987,10 +2987,10 @@ SELECT pr.projet_id, pr.code_projet, pr.statut,
 -- =============================================================================
 COMMENT ON TABLE role               IS 'Rôles comme données (D-09) : ING, PM, SAV, ADM, FOU';
 COMMENT ON TABLE permission         IS 'Droits par rôle, chargés depuis la matrice RBAC du pôle Cyber';
-COMMENT ON TABLE organisation       IS 'Orvaine, fournisseurs, client final, EPC. US-01, US-04';
+COMMENT ON TABLE organisation       IS 'Bômi, fournisseurs, client final, EPC. US-01, US-04';
 COMMENT ON TABLE utilisateur        IS 'Compte nominatif ; role_defaut = groupe RBAC. US-07, US-25';
 COMMENT ON TABLE affectation        IS 'Rôle effectif (ING, PM, SAV) d''une personne sur un projet. D-12, C-07';
-COMMENT ON TABLE projet             IS 'Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01';
+COMMENT ON TABLE projet             IS 'Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01';
 COMMENT ON TABLE package            IS 'Package (ex. MOT-01) : budget, panel, RFQ. US-01, US-04';
 COMMENT ON TABLE composant          IS 'Une ligne par tag physique ; nature équipement, composant ou instrument. US-02, US-24, C-01, C-02';
 COMMENT ON TABLE panel              IS 'Fournisseurs pressentis pour un package. US-04';
@@ -3004,7 +3004,7 @@ COMMENT ON TABLE rfq_revision       IS 'Indices publiés d''une RFQ révisée : 
 COMMENT ON VIEW  v_dossier_rfq_publie IS 'Dossier RFQ tel que publié aux fournisseurs (sans la révision en préparation, E-104)';
 COMMENT ON VIEW  v_piece_exigee_publiee IS 'Pièces demandées publiées (sans la révision en préparation, E-104)';
 COMMENT ON TABLE rfq_document       IS 'Dossier RFQ : révisions en vigueur visibles des fournisseurs. US-05, US-08';
-COMMENT ON TABLE critere            IS 'Grille pondérée (modèle ORV-BID), poids du PM. US-05, US-16';
+COMMENT ON TABLE critere            IS 'Grille pondérée (modèle BMI-BID), poids du PM. US-05, US-16';
 COMMENT ON TABLE invitation         IS 'Fournisseur consulté, compte activé. US-06, US-07';
 COMMENT ON TABLE offre              IS 'Une offre par fournisseur et par RFQ ; statut à transitions contrôlées. US-10, US-21';
 COMMENT ON TABLE transition_offre   IS 'Transitions de statut d''offre autorisées (E-15)';
@@ -3020,7 +3020,7 @@ COMMENT ON TABLE type_piece         IS 'Types de pièces du dossier RFQ (envoyé
 COMMENT ON TABLE piece_exigee       IS 'Liste des pièces d''une RFQ, dans les deux sens ; contrôle de complétude';
 COMMENT ON TABLE piece_offre        IS 'Pièces typées d''une version d''offre (datasheet remplie, ITP annoté, GA…)';
 COMMENT ON TABLE prix_normalise     IS 'Prix normalisé par version d''offre, saisi par l''ING avec justification (D1)';
-COMMENT ON TABLE niveau_classification IS 'Liste contrôlée : 4 niveaux Orvaine SEC-CLASS-001 (P-05), avec leur rang';
+COMMENT ON TABLE niveau_classification IS 'Liste contrôlée : 4 niveaux Bômi SEC-CLASS-001 (P-05), avec leur rang';
 COMMENT ON TABLE type_package       IS 'Liste contrôlée : FAN, MOT, GBX, VLV, PMP, INST (D-20, DV-02)';
 COMMENT ON TABLE type_composant     IS 'Liste contrôlée : types de composant et leur nature';
 COMMENT ON TABLE type_package_composant IS 'Types de composant admis par type de package (E-111, v1.8) ; géré par l''ADM';
@@ -3029,7 +3029,7 @@ COMMENT ON TABLE statut_documentaire IS 'Liste contrôlée : DFT, IFE, IFA, IFC,
 COMMENT ON TABLE devise             IS 'Liste contrôlée : devises ISO 4217';
 COMMENT ON TABLE unite              IS 'Liste contrôlée : unités et grandeurs';
 COMMENT ON TABLE caracteristique    IS 'Liste contrôlée : lignes de datasheet (type de valeur, unité)';
-COMMENT ON TABLE alias_composant    IS 'Autres écritures du tag d''un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)';
+COMMENT ON TABLE alias_composant    IS 'Autres écritures du tag d''un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85)';
 COMMENT ON TABLE reference_externe  IS 'Références client, EPC, fournisseur ou historiques d''un document (D-25)';
 COMMENT ON TABLE validation         IS 'Auteur, vérification, approbation d''une révision, trois personnes (DV-05, C-09)';
 COMMENT ON TABLE exigence           IS 'Valeur exigée par caractéristique et composant ; figée à la publication (P-04) ; supprimable avant, avec motif (E-106)';
@@ -3076,7 +3076,7 @@ COMMENT ON SCHEMA phoenix IS 'Phoenix · base v1.12 (07/11/2026), script unique 
 --   phoenix_traitement : services automatiques (extraction Python, antivirus, tâches
 --                        planifiées). Lit tout ; écrit seulement les valeurs extraites, le
 --                        résultat antivirus, l'état des travaux et l'archivage.
---   phoenix_lecture    : diagnostic par l'IT d’Orvaine (DBeaver), lecture seule, comptes
+--   phoenix_lecture    : diagnostic par l'IT de Bômi (DBeaver), lecture seule, comptes
 --                        nominatifs. Les données confidentielles restent visibles : accès
 --                        à accorder au cas par cas et à tracer (question Cyber 14).
 -- =============================================================================

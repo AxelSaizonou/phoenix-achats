@@ -285,7 +285,7 @@
 <text text-anchor="start" x="2141.08" y="-1441.6" font-family="Arial Bold" font-size="18.00">phoenix.critere</text>
 <text text-anchor="start" x="2249.53" y="-1441.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="2280.64" y="-1441.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="2063.03" y="-1427.2" font-family="Arial" font-size="14.00" fill="#333333">Grille pondérée (modèle ORV&#45;BID), poids du PM. US&#45;05, US&#45;16</text>
+<text text-anchor="start" x="2063.03" y="-1427.2" font-family="Arial" font-size="14.00" fill="#333333">Grille pondérée (modèle BMI&#45;BID), poids du PM. US&#45;05, US&#45;16</text>
 <polygon fill="none" stroke="black" points="2056.03,-1387 2056.03,-1417.8 2459.06,-1417.8 2459.06,-1387 2056.03,-1387"/>
 <text text-anchor="start" x="2063.03" y="-1399.2" font-family="Arial" font-size="14.00">critere_id </text>
 <text text-anchor="start" x="2124.5" y="-1399.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

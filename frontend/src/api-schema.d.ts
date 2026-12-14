@@ -119,7 +119,7 @@ export interface paths {
         /** Projets auxquels le compte est affecté, avec son rôle et l’avancement calculé (v_projet_avancement) */
         get: operations["ProjetsController_liste"];
         put?: never;
-        /** Créer un projet (PM) ; code généré par la base (ORV-2026-001, E-97) ; le créateur en devient le PM */
+        /** Créer un projet (PM) ; code généré par la base (BMI-2026-001, E-97) ; le créateur en devient le PM */
         post: operations["ProjetsController_creer"];
         delete?: never;
         options?: never;
@@ -636,7 +636,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Lire les exigences d’une datasheet d’Orvaine : Excel par Python, PDF par l’IA (exigences proposées, à vérifier) ; une exigence déjà saisie n’est jamais écrasée */
+        /** Lire les exigences d’une datasheet de Bômi : Excel par Python, PDF par l’IA (exigences proposées, à vérifier) ; une exigence déjà saisie n’est jamais écrasée */
         post: operations["ComposantsController_importerExigences"];
         delete?: never;
         options?: never;
@@ -1927,7 +1927,7 @@ export interface paths {
         /** Comptes internes ou fournisseurs (ADM) */
         get: operations["AdminController_comptes"];
         put?: never;
-        /** Créer un compte interne Orvaine (ADM) */
+        /** Créer un compte interne Bômi (ADM) */
         post: operations["AdminController_creerCompte"];
         delete?: never;
         options?: never;
@@ -2490,7 +2490,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Déposer un document final (manuel O&M, certificats, plans…) : « à vérifier » par l’ingénieur Orvaine */
+        /** Déposer un document final (manuel O&M, certificats, plans…) : « à vérifier » par l’ingénieur Bômi */
         post: operations["FournisseurController_documentFinal"];
         delete?: never;
         options?: never;
@@ -2522,10 +2522,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Commentaires du fournisseur sur un document de son portail, avec leurs réponses ; ni les commentaires internes d’Orvaine, ni ceux d’un autre fournisseur */
+        /** Commentaires du fournisseur sur un document de son portail, avec leurs réponses ; ni les commentaires internes de Bômi, ni ceux d’un autre fournisseur */
         get: operations["FournisseurController_commentaires"];
         put?: never;
-        /** Ouvrir un commentaire sur une révision qu’il voit (pièce du dossier de sa consultation, document de sa commande) ; lu par Orvaine et lui seul */
+        /** Ouvrir un commentaire sur une révision qu’il voit (pièce du dossier de sa consultation, document de sa commande) ; lu par Bômi et lui seul */
         post: operations["FournisseurController_commenter"];
         delete?: never;
         options?: never;
@@ -2542,7 +2542,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Répondre dans un de ses fils de commentaires ; la correction, la validation et la clôture restent à Orvaine */
+        /** Répondre dans un de ses fils de commentaires ; la correction, la validation et la clôture restent à Bômi */
         post: operations["FournisseurController_repondreCommentaire"];
         delete?: never;
         options?: never;
@@ -2559,7 +2559,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Déposer, depuis un fil de commentaire, la révision corrigée de son document final : la note de la révision cite le commentaire, une réponse le signale à Orvaine, qui déclare et valide la correction */
+        /** Déposer, depuis un fil de commentaire, la révision corrigée de son document final : la note de la révision cite le commentaire, une réponse le signale à Bômi, qui déclare et valide la correction */
         post: operations["FournisseurController_revisionCorrigee"];
         delete?: never;
         options?: never;
@@ -3359,7 +3359,7 @@ export interface operations {
                 "application/json": {
                     valeur: string;
                     /** @enum {string} */
-                    type_alias: "CLIENT" | "EPC" | "ORVAINE" | "FOURNISSEUR" | "HISTORIQUE" | "SERIE";
+                    type_alias: "CLIENT" | "EPC" | "BOMI" | "FOURNISSEUR" | "HISTORIQUE" | "SERIE";
                     source_document_id?: number;
                 };
             };

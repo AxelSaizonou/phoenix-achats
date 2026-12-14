@@ -28,16 +28,16 @@ test('incohérence relevée dans l’AS-IS : PMP (pompe) avec FAN (ventilateur)'
   assert.match(l.avertissements[0], /incohérente/);
 });
 
-test('convention ISA d’Orvaine : M-201A et LT-2101', () => {
+test('convention ISA de Bômi : M-201A et LT-2101', () => {
   const m = lireTag('M-201A');
-  assert.equal(m.convention, 'ISA (Orvaine Industrie ou autre client)');
+  assert.equal(m.convention, 'ISA (Bômi Industrie ou autre client)');
   assert.deepEqual(m.parties.map((p) => p.segment), ['M', '201', 'A']);
   assert.match(m.parties[0].sens, /moteur/);
   assert.match(lireTag('LT-2101').parties[1].sens, /boucle 101/);
 });
 
 test('saisie en minuscules et avec espaces : même lecture', () => {
-  assert.equal(lireTag(' m-201a ').convention, 'ISA (Orvaine Industrie ou autre client)');
+  assert.equal(lireTag(' m-201a ').convention, 'ISA (Bômi Industrie ou autre client)');
 });
 
 test('écriture inconnue : acceptée, avec le format attendu', () => {

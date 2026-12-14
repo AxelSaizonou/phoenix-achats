@@ -38,7 +38,7 @@ CREATE VIEW v_projet_avancement AS (
 
 | Name                                                  | Columns | Comment                                                                                                    | Type       |
 | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- | ---------- |
-| [phoenix.projet](phoenix.projet.md)                   | 11      | Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01           | BASE TABLE |
+| [phoenix.projet](phoenix.projet.md)                   | 11      | Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01           | BASE TABLE |
 | [phoenix.v_package_etape](phoenix.v_package_etape.md) | 5       | Étape d'achat d'un package et son avancement (10 préparation … 100 commandé), lue dans les données (E-153) | VIEW       |
 
 ## Relations

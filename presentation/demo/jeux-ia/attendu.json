@@ -1,5 +1,5 @@
 {
-  "avertissement": "Jeux ENTIÈREMENT FICTIFS (client, fournisseurs, références, prix) construits sur le modèle des documents d’Orvaine ; voir generer.mjs.",
+  "avertissement": "Jeux ENTIÈREMENT FICTIFS (client, fournisseurs, références, prix) construits sur le modèle des documents de Bômi ; voir generer.mjs.",
   "jeux": [
     {
       "code": "JEU-01",

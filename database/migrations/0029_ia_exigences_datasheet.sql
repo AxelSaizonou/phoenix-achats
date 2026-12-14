@@ -1,5 +1,5 @@
 -- Migration 0029 · passe une base v1.40 en v1.41 (05/12/2026). L'IA dans le MVP1, usage 2 (E-172, décision d'Axel
---  du 29/11) : exigences proposées par l'IA depuis une datasheet PDF d’Orvaine, avec la phrase lue et sa page,
+--  du 29/11) : exigences proposées par l'IA depuis une datasheet PDF de Bômi, avec la phrase lue et sa page,
 --  à vérifier par l'ING ou le PM ; RFQ non publiable tant qu'une exigence de l'IA n'est pas vérifiée.
 -- Exécutée par backend/scripts/migrer-base.mjs, dans une transaction, sous le rôle phoenix_migration.
 
@@ -9,8 +9,8 @@ SET LOCAL statement_timeout = '5min';
 -- Colonnes nouvelles et vides, deux fonctions remplacées, une règle de publication ajoutée : aucune donnée
 -- existante ne change (le script complet définit les mêmes objets à leur place, E-112).
 -- =============================================================================
--- v1.41 · IA, USAGE 2 : EXIGENCES PROPOSÉES PAR L'IA DEPUIS UNE DATASHEET PDF DE ORVAINE (E-172, E-184)
--- Une datasheet d’Orvaine en PDF (et non en Excel) est lue par l'IA, qui propose les exigences de chaque composant lié,
+-- v1.41 · IA, USAGE 2 : EXIGENCES PROPOSÉES PAR L'IA DEPUIS UNE DATASHEET PDF DE BOMI (E-172, E-184)
+-- Une datasheet de Bômi en PDF (et non en Excel) est lue par l'IA, qui propose les exigences de chaque composant lié,
 -- chacune avec la phrase recopiée et sa page (vérifiées par Python avant l'écriture). L'humain garde la main :
 --  - une exigence de l'IA (methode IMPORT_IA) est écrite par le traitement seul, jamais créée par une personne ;
 --  - elle reste « à vérifier » tant que l'ING ou le PM ne l'a pas vérifiée (auteur et date posés par la base) ;

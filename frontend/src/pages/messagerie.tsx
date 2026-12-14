@@ -49,8 +49,8 @@ export function regardFil(f: { canal: string; titre?: string; ouvert?: boolean; 
     : f.canal === 'PRIVE' && f.sous_titre === 'Fermé après la présélection' ? traduire('Fil fermé après la présélection d’un autre fournisseur. Lecture seule.')
     : traduire('Fil fermé : la consultation est terminée. Lecture seule.');
   if (f.canal === 'INTERNE') return { visibilite: traduire('Visible par : ING et PM du projet. Jamais par le fournisseur.'), envoi: traduire('Envoyer en interne'), interne: true, ferme };
-  if (f.canal === 'PRIVE') return { visibilite: traduire('Visible par : Orvaine et {f} uniquement.', { f: fou }), envoi: traduire('Envoyer à {f}', { f: fou }), interne: false, ferme };
-  return { visibilite: traduire('Visible par : Orvaine et tous les fournisseurs invités.'), envoi: traduire('Envoyer à tous les invités'), interne: false, ferme };
+  if (f.canal === 'PRIVE') return { visibilite: traduire('Visible par : Bômi et {f} uniquement.', { f: fou }), envoi: traduire('Envoyer à {f}', { f: fou }), interne: false, ferme };
+  return { visibilite: traduire('Visible par : Bômi et tous les fournisseurs invités.'), envoi: traduire('Envoyer à tous les invités'), interne: false, ferme };
 }
 
 /** « 1 message », « 3 messages », « Aucun message ». */
@@ -83,7 +83,7 @@ export function Fil({ messages, moiId, ecriture, envoyer, telechargement, info, 
       {!messages.length && <div className="etat vide">Aucun message dans ce fil.</div>}
       {messages.map((m) => (
         <div key={m.message_id} className={`message ${m.auteur_id === moiId ? 'me' : ''}`}>
-          <strong className="personne"><Avatar nom={m.auteur ?? '?'} petit />{m.auteur} · {m.role_auteur === 'FOU' ? m.organisation : 'Orvaine'}</strong>
+          <strong className="personne"><Avatar nom={m.auteur ?? '?'} petit />{m.auteur} · {m.role_auteur === 'FOU' ? m.organisation : 'Bômi'}</strong>
           <p style={{ whiteSpace: 'pre-wrap' }}>{m.contenu}</p>
           {m.pieces.length > 0 && <div className="chips">{m.pieces.map((p: any) => <span className="chip flex" key={p.fichier_id}><IconPaperclip size={13} stroke={1.6} aria-hidden />{p.nom} <BadgeFichier statut={p.statut_antivirus} /><Telecharger chemin={telechargement(p.fichier_id)} statut={p.statut_antivirus} icone libelle={`Télécharger ${p.nom}`} nom={p.nom} /></span>)}</div>}
           {m.citations?.length > 0 && (
@@ -195,7 +195,7 @@ export const titreFil = (f?: { canal: string; titre?: string }) =>
 export const REGLE_CANAL: Record<string, string> = {
   GENERAL: 'Canal général : lu par tous les fournisseurs invités ; en lecture seule après la date limite. Les messages ne se modifient ni ne se suppriment.',
   PRIVE: 'Canal privé : après la présélection, seul le fil du fournisseur présélectionné reste ouvert. Les messages ne se modifient ni ne se suppriment.',
-  INTERNE: 'Canal interne Orvaine : jamais transmis au fournisseur. Les messages ne se modifient ni ne se suppriment.',
+  INTERNE: 'Canal interne Bômi : jamais transmis au fournisseur. Les messages ne se modifient ni ne se suppriment.',
 };
 
 // 25 · Messagerie (3 canaux)
@@ -226,7 +226,7 @@ export function Messagerie() {
   const regard = regardFil(actuel, fils.data?.rfq);
   return (
     <Coque fil={`Messagerie${fils.data ? ' / ' + nomme(fils.data.rfq.package_nom, fils.data.rfq.numero_rfq, 40) : ''}`}>
-      <Titre titre={`${traduire('Messagerie')}${fils.data ? ' · ' + nomme(fils.data.rfq.package_nom, fils.data.rfq.numero_rfq) : ''}`} sous="Un fil par consultation : général, privé par fournisseur, interne Orvaine." />
+      <Titre titre={`${traduire('Messagerie')}${fils.data ? ' · ' + nomme(fils.data.rfq.package_nom, fils.data.rfq.numero_rfq) : ''}`} sous="Un fil par consultation : général, privé par fournisseur, interne Bômi." />
       <div className="picker">
         <label className="picker-champ"><span>Consultation</span><select value={rfq} onChange={(e) => setParams({ rfq: e.target.value })}>
           {!rfqs.data?.some((r) => r.statut !== 'BROUILLON') && <option value="">Aucune consultation publiée</option>}

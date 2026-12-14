@@ -17,7 +17,7 @@
 <text text-anchor="start" x="1232.28" y="-1131.6" font-family="Arial Bold" font-size="18.00">phoenix.alias_composant</text>
 <text text-anchor="start" x="1414.74" y="-1131.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="1445.86" y="-1131.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="880.38" y="-1117.2" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
+<text text-anchor="start" x="880.38" y="-1117.2" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
 <polygon fill="none" stroke="black" points="873.38,-1077 873.38,-1107.8 1898.13,-1107.8 1898.13,-1077 873.38,-1077"/>
 <text text-anchor="start" x="880.38" y="-1089.2" font-family="Arial" font-size="14.00">alias_id </text>
 <text text-anchor="start" x="931.75" y="-1089.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

@@ -345,7 +345,7 @@
 <polygon fill="none" stroke="black" points="643.21,-1310 643.21,-1340.8 1641.21,-1340.8 1641.21,-1310 643.21,-1310"/>
 <text text-anchor="start" x="650.21" y="-1322.2" font-family="Arial" font-size="14.00">visible_fournisseur </text>
 <text text-anchor="start" x="770.04" y="-1322.2" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<text text-anchor="start" x="827.65" y="-1322.2" font-family="Arial" font-size="14.00"> Faux = champ interne d’Orvaine : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
+<text text-anchor="start" x="827.65" y="-1322.2" font-family="Arial" font-size="14.00"> Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
 <polygon fill="none" stroke="black" points="643.21,-1279.2 643.21,-1310 1641.21,-1310 1641.21,-1279.2 643.21,-1279.2"/>
 <text text-anchor="start" x="650.21" y="-1291.4" font-family="Arial" font-size="14.00">ia_hebergement </text>
 <text text-anchor="start" x="755.28" y="-1291.4" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>

@@ -17,7 +17,7 @@
 <text text-anchor="start" x="2258.85" y="-916" font-family="Arial Bold" font-size="18.00">phoenix.projet</text>
 <text text-anchor="start" x="2363.32" y="-916" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="2394.44" y="-916" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="2072.99" y="-901.6" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. ORV&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
+<text text-anchor="start" x="2072.99" y="-901.6" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. BMI&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
 <polygon fill="none" stroke="black" points="2065.99,-861.4 2065.99,-892.2 2680.67,-892.2 2680.67,-861.4 2065.99,-861.4"/>
 <text text-anchor="start" x="2072.99" y="-873.6" font-family="Arial" font-size="14.00">projet_id </text>
 <text text-anchor="start" x="2130.58" y="-873.6" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
@@ -61,7 +61,7 @@
 <text text-anchor="start" x="1922.35" y="-359.6" font-family="Arial Bold" font-size="18.00">phoenix.organisation</text>
 <text text-anchor="start" x="2073.82" y="-359.6" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="2104.94" y="-359.6" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="1898.1" y="-345.2" font-family="Arial" font-size="14.00" fill="#333333">Orvaine, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
+<text text-anchor="start" x="1898.1" y="-345.2" font-family="Arial" font-size="14.00" fill="#333333">Bômi, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
 <polygon fill="none" stroke="black" points="1891.1,-305 1891.1,-335.8 2229.56,-335.8 2229.56,-305 1891.1,-305"/>
 <text text-anchor="start" x="1898.1" y="-317.2" font-family="Arial" font-size="14.00">organisation_id </text>
 <text text-anchor="start" x="1996.94" y="-317.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

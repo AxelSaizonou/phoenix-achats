@@ -8,7 +8,7 @@ Phoenix est une application d'achats sur mesure : elle réunit dans un seul outi
 
 ## Le contexte
 
-Une entreprise d'ingénierie industrielle (ici, l'entreprise fictive **Orvaine Industrie**) conçoit des installations pour ses clients, par exemple des tours de refroidissement pour une raffinerie. Pour chaque projet, ses ingénieurs consultent des fournisseurs, comparent les offres et commandent des moteurs, des ventilateurs ou des pompes. Le service après-vente doit ensuite retrouver, parfois des années plus tard, qui a fourni quoi et avec quels documents.
+Une entreprise d'ingénierie industrielle (ici, l'entreprise fictive **Bômi Industrie**) conçoit des installations pour ses clients, par exemple des tours de refroidissement pour une raffinerie. Pour chaque projet, ses ingénieurs consultent des fournisseurs, comparent les offres et commandent des moteurs, des ventilateurs ou des pompes. Le service après-vente doit ensuite retrouver, parfois des années plus tard, qui a fourni quoi et avec quels documents.
 
 Ce travail se fait par courriel, Excel et dossiers partagés. Il fonctionne à environ 500 consultations par an. L'entreprise vise dix fois plus, avec une centaine de fournisseurs dans le monde et des obligations de sécurité plus fortes (NIS 2). Les tâches manuelles (retrouver la bonne version, recopier les offres pour les comparer, relancer) représentaient environ 3 270 heures par an selon les durées données par le client.
 

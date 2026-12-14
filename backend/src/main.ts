@@ -19,7 +19,7 @@ async function bootstrap() {
   const doc = new DocumentBuilder()
     .setTitle('Phoenix API')
     .setDescription(
-      `API de Phoenix (achats de composants Orvaine Industrie), espace(s) servi(s) : ${espacesActifs.join(', ')}. Séparation physique (R-DEV-05, E-93) : /api/interne (annuaire Orvaine, réseau privé) et /api/fournisseur (annuaire fournisseurs, Internet) sont deux déploiements du même code. ` +
+      `API de Phoenix (achats de composants Bômi Industrie), espace(s) servi(s) : ${espacesActifs.join(', ')}. Séparation physique (R-DEV-05, E-93) : /api/interne (annuaire Bômi, réseau privé) et /api/fournisseur (annuaire fournisseurs, Internet) sont deux déploiements du même code. ` +
         'Chaque requête pose le compte du jeton dans la transaction (phoenix.utilisateur_id) ; les règles métier sont appliquées par la base PostgreSQL v1.6. ' +
         'Erreurs : { statut, message, code } ; code REGLE_METIER = refus de la base, traduit en français.',
     )

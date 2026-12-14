@@ -43,7 +43,7 @@ CREATE VIEW v_projet_archivable AS (
 
 | Name                                      | Columns | Comment                                                                                            | Type       |
 | ----------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- | ---------- |
-| [phoenix.projet](phoenix.projet.md)       | 11      | Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01   | BASE TABLE |
+| [phoenix.projet](phoenix.projet.md)       | 11      | Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01   | BASE TABLE |
 | [phoenix.parametre](phoenix.parametre.md) | 3       | Paramètres gérés par l'ADM (délai d'archivage)                                                     | BASE TABLE |
 | [LATERAL](LATERAL.md)                     | 0       |                                                                                                    |            |
 | [phoenix.journal](phoenix.journal.md)     | 8       | Trace complète et non modifiable de toute écriture, découpée par année, pseudonymisée (E-70). D-26 | BASE TABLE |

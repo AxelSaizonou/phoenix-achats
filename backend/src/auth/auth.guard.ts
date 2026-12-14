@@ -8,7 +8,7 @@ import { JetonsService } from './jetons.service';
 /**
  * Garde unique (R-DEV-01, R-DEV-05, R-DEV-12) :
  *  - jeton lu dans l'en-tête Authorization uniquement (jamais un cookie) ;
- *  - /api/interne/... : jetons de l'annuaire Orvaine et comptes internes seulement ;
+ *  - /api/interne/... : jetons de l'annuaire Bômi et comptes internes seulement ;
  *  - /api/fournisseur/... : jetons de l'annuaire fournisseurs et comptes FOU seulement ;
  *  - le compte doit exister et être actif dans Phoenix ; son rôle est lu en base, pas dans le jeton ;
  *  - v1.35 · E-170 : la session ne doit pas être fermée pour inactivité ; la base en décide (toucher_session).
@@ -42,11 +42,11 @@ export class AuthGuard implements CanActivate {
 
     const estFournisseur = compte.role_defaut === 'FOU';
     if (estFournisseur !== (identite.espace === 'fournisseur')) {
-      throw new ForbiddenException('Ce compte n’appartient pas à cet annuaire (interne Orvaine ou fournisseurs).');
+      throw new ForbiddenException('Ce compte n’appartient pas à cet annuaire (interne Bômi ou fournisseurs).');
     }
     const chemin: string = req.path ?? req.url;
     if (chemin.startsWith('/api/interne') && estFournisseur) {
-      throw new ForbiddenException('Espace interne Orvaine : accès refusé aux comptes fournisseurs.');
+      throw new ForbiddenException('Espace interne Bômi : accès refusé aux comptes fournisseurs.');
     }
     if (chemin.startsWith('/api/fournisseur') && !estFournisseur) {
       throw new ForbiddenException('Portail fournisseur : réservé aux comptes fournisseurs invités.');

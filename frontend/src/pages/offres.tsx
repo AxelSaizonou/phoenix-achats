@@ -59,7 +59,7 @@ function PrixParComposant({ rfqId }: { rfqId: string }) {
     <Panel titre="Prix détaillé par composant" droite={<span className="tag">Dernière version de chaque offre · le prix normalisé du PM reste la décision</span>}>
       <div style={{ overflow: 'auto' }}>
         <table className="lignes-prix">
-          <thead><tr><th>{traduire('Repère Orvaine')}</th><th>{traduire('Désignation')}</th>{cols.map((o: any) => <th key={o.offre_id} className="n">{o.fournisseur}<small style={{ display: 'block' }}>{o.numero != null ? `V${o.numero}${o.est_finale ? ' · finale' : ''}` : ''}</small></th>)}</tr></thead>
+          <thead><tr><th>{traduire('Repère Bômi')}</th><th>{traduire('Désignation')}</th>{cols.map((o: any) => <th key={o.offre_id} className="n">{o.fournisseur}<small style={{ display: 'block' }}>{o.numero != null ? `V${o.numero}${o.est_finale ? ' · finale' : ''}` : ''}</small></th>)}</tr></thead>
           <tbody>
             {rangees.map((r) => {
               const min = meilleur(r.composant);
@@ -414,7 +414,7 @@ export function Notation() {
                         return <>{ing && !fige ? <button className={`btn small${n ? '' : ' primary'}`} title={n?.justification ?? 'Saisir la note de 0 à 5'} aria-label={`${n ? 'Modifier la note' : 'Noter'} : ${c.libelle}, ${o.fournisseur}`} onClick={() => setCellule({ o, c, absente })}>{n ? `${nb(n.note)} / 5` : 'Noter'}</button> : <span title={n?.justification}>{n ? nb(n.note) : '–'}</span>}<NoteProposee s={s} absente={absente} /></>;
                       })]} />
               </Panel>
-              <Notice>Le score est recalculé sur la dernière version de chaque offre. La conformité aux exigences éclaire la note, elle n’entre pas dans le score. Le critère « prix relatif » se note à la main tant qu’Orvaine n’a pas validé sa formule.</Notice>
+              <Notice>Le score est recalculé sur la dernière version de chaque offre. La conformité aux exigences éclaire la note, elle n’entre pas dans le score. Le critère « prix relatif » se note à la main tant que Bômi n’a pas validé sa formule.</Notice>
               {cellule && <SaisieNote o={cellule.o} c={cellule.c} absente={cellule.absente} surFermer={() => setCellule(null)} surFait={() => { setCellule(null); d.recharger(); }} />}
             </>
           );

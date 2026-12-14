@@ -69,7 +69,7 @@
 <text text-anchor="start" x="15524.56" y="-313.4" font-family="Arial Bold" font-size="18.00">phoenix.organisation</text>
 <text text-anchor="start" x="15676.03" y="-313.4" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="15707.15" y="-313.4" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="15500.31" y="-299" font-family="Arial" font-size="14.00" fill="#333333">Orvaine, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
+<text text-anchor="start" x="15500.31" y="-299" font-family="Arial" font-size="14.00" fill="#333333">Bômi, fournisseurs, client final, EPC. US&#45;01, US&#45;04</text>
 <polygon fill="none" stroke="black" points="15493.31,-258.8 15493.31,-289.6 15831.78,-289.6 15831.78,-258.8 15493.31,-258.8"/>
 <text text-anchor="start" x="15500.31" y="-271" font-family="Arial" font-size="14.00">organisation_id </text>
 <text text-anchor="start" x="15599.16" y="-271" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
@@ -143,7 +143,7 @@
 <text text-anchor="start" x="236.06" y="-1503.2" font-family="Arial Bold" font-size="18.00">phoenix.projet</text>
 <text text-anchor="start" x="340.54" y="-1503.2" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="371.65" y="-1503.2" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="50.2" y="-1488.8" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. ORV&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
+<text text-anchor="start" x="50.2" y="-1488.8" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. BMI&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
 <polygon fill="none" stroke="black" points="43.2,-1448.6 43.2,-1479.4 657.89,-1479.4 657.89,-1448.6 43.2,-1448.6"/>
 <text text-anchor="start" x="50.2" y="-1460.8" font-family="Arial" font-size="14.00">projet_id </text>
 <text text-anchor="start" x="107.79" y="-1460.8" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
@@ -575,7 +575,7 @@
 <text text-anchor="start" x="6285.07" y="-1534" font-family="Arial Bold" font-size="18.00">phoenix.alias_composant</text>
 <text text-anchor="start" x="6467.53" y="-1534" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="6498.65" y="-1534" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="5933.17" y="-1519.6" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Orvaine, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
+<text text-anchor="start" x="5933.17" y="-1519.6" font-family="Arial" font-size="14.00" fill="#333333">Autres écritures du tag d&#39;un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P&#45;03, C&#45;04, E&#45;85)</text>
 <polygon fill="none" stroke="black" points="5926.17,-1479.4 5926.17,-1510.2 6950.92,-1510.2 6950.92,-1479.4 5926.17,-1479.4"/>
 <text text-anchor="start" x="5933.17" y="-1491.6" font-family="Arial" font-size="14.00">alias_id </text>
 <text text-anchor="start" x="5984.53" y="-1491.6" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
@@ -773,7 +773,7 @@
 <polygon fill="none" stroke="black" points="8225.54,-1125.2 8225.54,-1156 9223.54,-1156 9223.54,-1125.2 8225.54,-1125.2"/>
 <text text-anchor="start" x="8232.54" y="-1137.4" font-family="Arial" font-size="14.00">visible_fournisseur </text>
 <text text-anchor="start" x="8352.38" y="-1137.4" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<text text-anchor="start" x="8409.98" y="-1137.4" font-family="Arial" font-size="14.00"> Faux = champ interne d’Orvaine : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
+<text text-anchor="start" x="8409.98" y="-1137.4" font-family="Arial" font-size="14.00"> Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
 <polygon fill="none" stroke="black" points="8225.54,-1094.4 8225.54,-1125.2 9223.54,-1125.2 9223.54,-1094.4 8225.54,-1094.4"/>
 <text text-anchor="start" x="8232.54" y="-1106.6" font-family="Arial" font-size="14.00">ia_hebergement </text>
 <text text-anchor="start" x="8337.62" y="-1106.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
@@ -988,7 +988,7 @@
 <text text-anchor="start" x="12631.08" y="-1472.4" font-family="Arial Bold" font-size="18.00">phoenix.critere</text>
 <text text-anchor="start" x="12739.52" y="-1472.4" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="12770.64" y="-1472.4" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="12553.03" y="-1458" font-family="Arial" font-size="14.00" fill="#333333">Grille pondérée (modèle ORV&#45;BID), poids du PM. US&#45;05, US&#45;16</text>
+<text text-anchor="start" x="12553.03" y="-1458" font-family="Arial" font-size="14.00" fill="#333333">Grille pondérée (modèle BMI&#45;BID), poids du PM. US&#45;05, US&#45;16</text>
 <polygon fill="none" stroke="black" points="12546.03,-1417.8 12546.03,-1448.6 12949.06,-1448.6 12949.06,-1417.8 12546.03,-1417.8"/>
 <text text-anchor="start" x="12553.03" y="-1430" font-family="Arial" font-size="14.00">critere_id </text>
 <text text-anchor="start" x="12614.5" y="-1430" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

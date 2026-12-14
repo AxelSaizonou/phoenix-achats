@@ -23,7 +23,7 @@ function appeler(exception, utilisateur) {
 
 describe('Refus d’accès écrits au journal technique (alerte S3)', () => {
   test('403 : une ligne REFUS avec la route sans paramètres, le compte et le motif', () => {
-    const { lignes, reponse } = appeler(new ForbiddenException('Le bon de commande porte le montant : non consultable par le SAV.'), { id: 42, email: 'sav@orvaine.test' });
+    const { lignes, reponse } = appeler(new ForbiddenException('Le bon de commande porte le montant : non consultable par le SAV.'), { id: 42, email: 'sav@bomi.test' });
     assert.equal(reponse.statut, 403);
     assert.equal(lignes.warn.length, 1);
     const ligne = lignes.warn[0];

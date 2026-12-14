@@ -20,7 +20,7 @@ export function ExportConfirme({ libelle, exporter, contenu }: { libelle: string
           actions={<><Btn onClick={() => setConfirmer(false)}>Annuler</Btn><button type="submit" className="btn primary" disabled={occupe}>{entra ? 'Me reconnecter' : 'Confirmer et exporter'}</button></>}>
           <Notice>{contenu} Une session déjà ouverte ne suffit pas, il faut prouver à nouveau votre identité.</Notice>
           {entra
-            ? <p>Vous allez être redirigé vers la connexion Orvaine (mot de passe et double facteur). Au retour, cliquez de nouveau sur « {libelle} ».</p>
+            ? <p>Vous allez être redirigé vers la connexion Bômi (mot de passe et double facteur). Au retour, cliquez de nouveau sur « {libelle} ».</p>
             : <p className="tag">Mode développement : la connexion est simulée, cette confirmation la renouvelle sans mot de passe. En production, Entra ID redemande le mot de passe et le double facteur.</p>}
         </Dialogue>
       )}

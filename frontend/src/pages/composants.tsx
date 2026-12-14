@@ -236,7 +236,7 @@ function NouvelleEcriture({ composantId, surFermer, surCree }: { composantId: nu
       actions={<><Btn onClick={surFermer}>Annuler</Btn><button className="btn primary" type="submit" disabled={occupe}>Ajouter</button></>}>
       <Champ label="Type d’écriture">
         <select value={f.type_alias} onChange={(e) => setF({ ...f, type_alias: e.target.value as ChampDe<'/api/interne/composants/{id}/alias', 'post', 'type_alias'> })}>
-          {['CLIENT', 'EPC', 'ORVAINE', 'FOURNISSEUR', 'HISTORIQUE', 'SERIE'].map((t) => <option key={t} value={t}>{TYPE_ALIAS[t]}</option>)}
+          {['CLIENT', 'EPC', 'BOMI', 'FOURNISSEUR', 'HISTORIQUE', 'SERIE'].map((t) => <option key={t} value={t}>{TYPE_ALIAS[t]}</option>)}
         </select>
       </Champ>
       <Champ label="Écriture" aide="Une écriture ne peut désigner qu’un seul composant du projet (majuscules, espaces et tirets ignorés)."><input required autoFocus value={f.valeur} onChange={(e) => setF({ ...f, valeur: e.target.value })} placeholder="HYD-PMP-0110A" /></Champ>
@@ -289,10 +289,10 @@ export function Recherche() {
   );
   return (
     <Coque fil="Recherche">
-      <Titre titre="Retrouver un composant" sous="Tapez n’importe quelle écriture : tag du client ou d’Orvaine, ancien tag, référence fournisseur, numéro de série, référence de document, numéro de commande, désignation." />
+      <Titre titre="Retrouver un composant" sous="Tapez n’importe quelle écriture : tag du client ou de Bômi, ancien tag, référence fournisseur, numéro de série, référence de document, numéro de commande, désignation." />
       <form className="panel pad" onSubmit={chercher} role="search">
         <div className="search" style={{ width: '100%', fontSize: 16, padding: 16 }}>⌕ <input aria-label="Écriture à rechercher" autoFocus value={saisie} onChange={(e) => setSaisie(e.target.value)} style={{ fontSize: 16 }} placeholder="42pmp mtr 001" /></div>
-        <div className="flex" style={{ marginTop: 12 }}><span className="tag">Exemples de formes acceptées :</span>{['ORV-2026-001-MOT-01-001', 'HYD-PMP-0110A', 'M201A', 'wendar w22 1001', 'ORV-DS-200-M-001', 'PO-MOT-01-001', 'pompe 160'].map((x) => <button type="button" className="chip" key={x} onClick={() => setParams({ q: x })}>{x}</button>)}</div>
+        <div className="flex" style={{ marginTop: 12 }}><span className="tag">Exemples de formes acceptées :</span>{['BMI-2026-001-MOT-01-001', 'HYD-PMP-0110A', 'M201A', 'wendar w22 1001', 'BMI-DS-200-M-001', 'PO-MOT-01-001', 'pompe 160'].map((x) => <button type="button" className="chip" key={x} onClick={() => setParams({ q: x })}>{x}</button>)}</div>
       </form>
       {q.trim().length > 0 && q.trim().length < 2 && <Notice>Saisissez au moins 2 caractères.</Notice>}
       {d.chargement && <div className="etat"><span className="spin" />Recherche…</div>}

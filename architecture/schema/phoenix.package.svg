@@ -58,7 +58,7 @@
 <text text-anchor="start" x="720.27" y="-405.8" font-family="Arial Bold" font-size="18.00">phoenix.projet</text>
 <text text-anchor="start" x="824.75" y="-405.8" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="855.87" y="-405.8" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
-<text text-anchor="start" x="534.41" y="-391.4" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. ORV&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
+<text text-anchor="start" x="534.41" y="-391.4" font-family="Arial" font-size="14.00" fill="#333333">Contrat (ex. BMI&#45;2026&#45;CW200) ; le créateur en devient le PM ; clôture et archivage (E&#45;78). US&#45;01</text>
 <polygon fill="none" stroke="black" points="527.41,-351.2 527.41,-382 1142.1,-382 1142.1,-351.2 527.41,-351.2"/>
 <text text-anchor="start" x="534.41" y="-363.4" font-family="Arial" font-size="14.00">projet_id </text>
 <text text-anchor="start" x="592.01" y="-363.4" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>

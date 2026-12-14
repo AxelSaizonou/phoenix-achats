@@ -1,6 +1,6 @@
 # Phoenix (vitrine publique) : instructions pour Claude Code
 
-Version 1.0 du 09/12/2026. Ce dépôt est la vitrine publique de Phoenix (décision E-189 du dépôt privé `AxelSaizonou/phoenix-v2`, qui reste la source). Il ne contient que du fictif : le client s'appelle Orvaine Industrie, le client final Marsa, les fournisseurs sont inventés.
+Version 1.0 du 09/12/2026. Ce dépôt est la vitrine publique de Phoenix (décision E-189 du dépôt privé `AxelSaizonou/phoenix-v2`, qui reste la source). Il ne contient que du fictif : le client s'appelle Bômi Industrie, le client final Marsa, les fournisseurs sont inventés.
 
 ## Règles propres à la vitrine
 

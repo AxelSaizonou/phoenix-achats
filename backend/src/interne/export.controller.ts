@@ -138,7 +138,7 @@ export class ExportController {
           `inventaire.csv : chaque révision de document de votre niveau de classification, offre et commande du package, avec la raison de toute absence.`,
           'composants.csv, offres.csv, commandes.csv : données du package (séparateur « ; », UTF-8).',
           '',
-          `Classification du projet : ${pk.classification}. Ce dossier reste soumis aux règles de confidentialité d’Orvaine Industrie.`,
+          `Classification du projet : ${pk.classification}. Ce dossier reste soumis aux règles de confidentialité d’Bômi Industrie.`,
         ].join('\r\n'), 'utf8'),
       });
       await tx.query(`SELECT journaliser_lecture('EXPORT', 'package', $1, $2)`, [String(packageId), pk.projet_id]);

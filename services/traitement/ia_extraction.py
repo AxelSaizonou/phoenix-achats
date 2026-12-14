@@ -12,7 +12,7 @@ Principe (« l'IA lit, Python contrôle, l'ingénieur décide ») :
 Modes (IA_MODE) :
   off       (défaut) Python seul, comme avant.
   local     modèle ouvert sur un serveur LOCAL compatible OpenAI (IA_URL, défaut Ollama http://127.0.0.1:11434/v1,
-            IA_MODELE). L'adresse doit être locale ou privée : aucun document ne sort du poste ou du réseau d’Orvaine.
+            IA_MODELE). L'adresse doit être locale ou privée : aucun document ne sort du poste ou du réseau de Bômi.
   rejeu     DÉVELOPPEMENT SEULEMENT (PHOENIX_ENV=DEV) : rejoue une réponse enregistrée lors d'une vraie mesure
             (comparer_ia.py --ia --enregistrer), retrouvée par l'empreinte SHA-256 du PDF ; plan B de la démonstration,
             sans attendre le modèle. Le modèle affiché porte la mention « (rejeu) » : on le dit au jury.
@@ -330,7 +330,7 @@ def nombre(v) -> float | None:
         return None
 
 
-# Mois écrits en toutes lettres, anglais et français (les offres d’Orvaine sont dans les deux langues)
+# Mois écrits en toutes lettres, anglais et français (les offres de Bômi sont dans les deux langues)
 MOIS = {"jan": 1, "janv": 1, "january": 1, "janvier": 1, "feb": 2, "févr": 2, "fevr": 2, "february": 2, "février": 2,
         "fevrier": 2, "mar": 3, "march": 3, "mars": 3, "apr": 4, "avr": 4, "april": 4, "avril": 4, "may": 5, "mai": 5,
         "jun": 6, "june": 6, "juin": 6, "jul": 7, "juil": 7, "july": 7, "juillet": 7, "aug": 8, "august": 8, "août": 8,

@@ -159,7 +159,7 @@ END $$;
 CREATE TRIGGER d_alerte AFTER INSERT ON reponse_commentaire FOR EACH ROW EXECUTE FUNCTION trg_alerter_reponse();
 
 -- Réponse du fournisseur pendant une clarification : ING et PM du projet prévenus au premier message du fournisseur
--- qui suit un message d’Orvaine (pas une alerte par message d'une même réponse). L'API fournisseur ne lit pas la
+-- qui suit un message de Bômi (pas une alerte par message d'une même réponse). L'API fournisseur ne lit pas la
 -- table notification : le doublon s'évite par le fil, pas par les alertes déjà envoyées.
 CREATE FUNCTION trg_alerter_clarification() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE avant boolean := est_auto(); p bigint; libelle text;

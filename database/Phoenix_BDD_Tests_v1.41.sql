@@ -1,16 +1,16 @@
 -- =============================================================================
 -- PROJET PHOENIX · Tests des règles de la base MVP V1 · version 1.25 · PostgreSQL 16
--- Fichier : Phoenix_BDD_Tests_v1.41.sql · 05/12/2026 (v1.41 : exigences proposées par l'IA depuis une datasheet PDF, partie 4 : jamais créées par une personne, toujours avec la phrase lue et sa page, projet CONFIDENTIAL accepté en UE (E-184), phrase figée, RFQ non publiable avant vérification, vérification posée par la base une seule fois, E-172 · v1.40 : modifier Word et Excel dans Phoenix, R-07, E-182, dernière partie : périmètre, éditeur choisi selon la classification, une session par document, dépôt et classification bloqués pendant la session, figer, abandonner avec motif, lecture sous le rôle de l'API · v1.39 : E-184, les trois refus d'un projet CONFIDENTIAL vers l'IA hébergée (analyse, note proposée, explication) deviennent des acceptations, jouées puis annulées ; SECRET toujours refusé (partie 8 sexies) · v1.38 : habilitation Secret du PM, E-181 : le PM sans habilitation plus basse lit et dépose du Secret ; les essais suivants le rendent habilité Confidentiel, c'est son habilitation et non son rôle qui lui ferme le Secret · v1.37 : circuit de validation d'un document technique, partie 3 : vérification par le responsable technique du projet désigné par le PM, approbation par le PM seul, demandes de modification comptées · v1.36 : l'IA aide à noter et explique le classement, partie 10 ter : demandes par l'ING ou le PM seulement, note proposée rangée à part sans toucher au score, explication refusée si le classement a changé et dite périmée après une note modifiée, ni modification ni suppression, projet CONFIDENTIAL refusé pour l'IA hébergée (E-173, aussi en partie 8 sexies), aucun droit d'écrire une note pour le traitement, rien pour l'API fournisseur, E-172 · v1.35 : fin de session après inactivité décidée par la base, partie 29 : délais de 30 et 15 min, jeton émis avant la fermeture refusé, nouvelle connexion, interrogation automatique sans prolongation, délai borné, joué sous les rôles des deux API, E-170 · v1.34 : extraction par l'IA contrôlée par Python, partie 8 sexies : contrôle obligatoire, « non trouvé » réservé à Python, analyse jamais modifiée, hébergement local ou UE, projet SECRET jamais envoyé, droits, indicateurs ; v1.33 : prix détaillé par ligne, ticket #109 : partie 8 quinquies, montant et total calculés, dépôt en une fois, une devise, ni modification ni suppression, concurrent et autre package refusés, repli de l'ING, cloisonnement joué sous les rôles des deux API ; partie 12, prix de la version finale ; v1.32 : tolérance et exigences internes, ticket #109 : partie 3, refus à la saisie (non négociable, texte, plus de 50 %, interne non négociable) ; partie 8 ter, comparaison à quatre états sur l'exemple d’Orvaine (borne incluse, seuil maximal, règle stricte sans tolérance), exigence interne hors comparaison et jamais objet d'un écart, aucun droit de l'API fournisseur ; v1.31 : commentaires ouverts au fournisseur, partie 28 : visibilité imposée, pièces du dossier publié et documents de la commande seulement, cloisonnement entre WENDAR, BRANNEC et Halvorn joué sous le rôle de l'API fournisseur, E-158 ; v1.30 : messages non lus et alertes, partie 7 : non lus du fournisseur et de l'ING, repère propre à chaque compte, qui n'avance qu'en avant, alerte « réponse à la clarification » jouée sous le rôle de l'API fournisseur ; partie 27 : alertes de commentaire ouvert, de réponse et de correction à valider, jamais adressées à qui ne lit pas le document ; v1.29 : une demande de clarification porte sa question, partie 7 : refus sans question ou avec une question vide, question déposée dans le fil privé, E-156 ; v1.28 : commentaires sur les documents liés aux révisions, partie 26 : statuts, quatre yeux, révision de correction, clôture motivée, correction refusée, héritage, journal, confidentialité jouée sous le rôle de l'API, E-155 ; v1.27 : documents cités dans la messagerie, partie 26 : chaque canal, autorisé et refusé, joué aussi sous les rôles des deux API, E-154 ; v1.26 : avancement par étape d'achat, chaque palier vérifié au moment où le scénario l'atteint, de 10 à 100 %, plus la moyenne de deux packages et l'exclusion d'une RFQ annulée, E-153 ; v1.25 : le PM fait tout ce que fait l'ING (les refus « réservé à l'ING » deviennent des acceptations, jouées puis annulées par pg_temp.accepte) ; critères et poids écrits par l'ING ou le PM à tout moment, jamais figés ; imports Excel d’Orvaine, partie 25 ; v1.24 : confidentialité décidée par la base, jouée sous le rôle de l'API ; v1.23 : habilitation par personne, niveau de document qui ne baisse pas, prix normalisé saisi par le PM, journal métier et technique et annotations de l'ADM, anonymisation encadrée, référence de document toujours attribuée (les anciennes références sont gardées en référence externe historique) ; v1.22 : demande de réactivation ; v1.21 : rôle propre à l'API fournisseur ; v1.20 : annulation d'une RFQ en brouillon ; v1.19 : réactivation d'un compte ; v1.18 : clés d'idempotence ; v1.17 : alerte « offre déposée » ; en-tête remis à jour, il annonçait encore la v1.13)
+-- Fichier : Phoenix_BDD_Tests_v1.41.sql · 05/12/2026 (v1.41 : exigences proposées par l'IA depuis une datasheet PDF, partie 4 : jamais créées par une personne, toujours avec la phrase lue et sa page, projet CONFIDENTIAL accepté en UE (E-184), phrase figée, RFQ non publiable avant vérification, vérification posée par la base une seule fois, E-172 · v1.40 : modifier Word et Excel dans Phoenix, R-07, E-182, dernière partie : périmètre, éditeur choisi selon la classification, une session par document, dépôt et classification bloqués pendant la session, figer, abandonner avec motif, lecture sous le rôle de l'API · v1.39 : E-184, les trois refus d'un projet CONFIDENTIAL vers l'IA hébergée (analyse, note proposée, explication) deviennent des acceptations, jouées puis annulées ; SECRET toujours refusé (partie 8 sexies) · v1.38 : habilitation Secret du PM, E-181 : le PM sans habilitation plus basse lit et dépose du Secret ; les essais suivants le rendent habilité Confidentiel, c'est son habilitation et non son rôle qui lui ferme le Secret · v1.37 : circuit de validation d'un document technique, partie 3 : vérification par le responsable technique du projet désigné par le PM, approbation par le PM seul, demandes de modification comptées · v1.36 : l'IA aide à noter et explique le classement, partie 10 ter : demandes par l'ING ou le PM seulement, note proposée rangée à part sans toucher au score, explication refusée si le classement a changé et dite périmée après une note modifiée, ni modification ni suppression, projet CONFIDENTIAL refusé pour l'IA hébergée (E-173, aussi en partie 8 sexies), aucun droit d'écrire une note pour le traitement, rien pour l'API fournisseur, E-172 · v1.35 : fin de session après inactivité décidée par la base, partie 29 : délais de 30 et 15 min, jeton émis avant la fermeture refusé, nouvelle connexion, interrogation automatique sans prolongation, délai borné, joué sous les rôles des deux API, E-170 · v1.34 : extraction par l'IA contrôlée par Python, partie 8 sexies : contrôle obligatoire, « non trouvé » réservé à Python, analyse jamais modifiée, hébergement local ou UE, projet SECRET jamais envoyé, droits, indicateurs ; v1.33 : prix détaillé par ligne, ticket #109 : partie 8 quinquies, montant et total calculés, dépôt en une fois, une devise, ni modification ni suppression, concurrent et autre package refusés, repli de l'ING, cloisonnement joué sous les rôles des deux API ; partie 12, prix de la version finale ; v1.32 : tolérance et exigences internes, ticket #109 : partie 3, refus à la saisie (non négociable, texte, plus de 50 %, interne non négociable) ; partie 8 ter, comparaison à quatre états sur l'exemple de Bômi (borne incluse, seuil maximal, règle stricte sans tolérance), exigence interne hors comparaison et jamais objet d'un écart, aucun droit de l'API fournisseur ; v1.31 : commentaires ouverts au fournisseur, partie 28 : visibilité imposée, pièces du dossier publié et documents de la commande seulement, cloisonnement entre WENDAR, BRANNEC et Halvorn joué sous le rôle de l'API fournisseur, E-158 ; v1.30 : messages non lus et alertes, partie 7 : non lus du fournisseur et de l'ING, repère propre à chaque compte, qui n'avance qu'en avant, alerte « réponse à la clarification » jouée sous le rôle de l'API fournisseur ; partie 27 : alertes de commentaire ouvert, de réponse et de correction à valider, jamais adressées à qui ne lit pas le document ; v1.29 : une demande de clarification porte sa question, partie 7 : refus sans question ou avec une question vide, question déposée dans le fil privé, E-156 ; v1.28 : commentaires sur les documents liés aux révisions, partie 26 : statuts, quatre yeux, révision de correction, clôture motivée, correction refusée, héritage, journal, confidentialité jouée sous le rôle de l'API, E-155 ; v1.27 : documents cités dans la messagerie, partie 26 : chaque canal, autorisé et refusé, joué aussi sous les rôles des deux API, E-154 ; v1.26 : avancement par étape d'achat, chaque palier vérifié au moment où le scénario l'atteint, de 10 à 100 %, plus la moyenne de deux packages et l'exclusion d'une RFQ annulée, E-153 ; v1.25 : le PM fait tout ce que fait l'ING (les refus « réservé à l'ING » deviennent des acceptations, jouées puis annulées par pg_temp.accepte) ; critères et poids écrits par l'ING ou le PM à tout moment, jamais figés ; imports Excel de Bômi, partie 25 ; v1.24 : confidentialité décidée par la base, jouée sous le rôle de l'API ; v1.23 : habilitation par personne, niveau de document qui ne baisse pas, prix normalisé saisi par le PM, journal métier et technique et annotations de l'ADM, anonymisation encadrée, référence de document toujours attribuée (les anciennes références sont gardées en référence externe historique) ; v1.22 : demande de réactivation ; v1.21 : rôle propre à l'API fournisseur ; v1.20 : annulation d'une RFQ en brouillon ; v1.19 : réactivation d'un compte ; v1.18 : clés d'idempotence ; v1.17 : alerte « offre déposée » ; en-tête remis à jour, il annonçait encore la v1.13)
 -- À exécuter sur une base VIDE, après Phoenix_BDD_v1.25.sql :
 --   psql -v ON_ERROR_STOP=1 -f Phoenix_BDD_Tests_v1.25.sql
 -- Tout se déroule dans une transaction annulée à la fin : la base reste vide.
 --
--- Données : structure du package MOT-01 (ORV-BID-MOT-01 : projet ORV-2026-CW200,
--- RFQ-ORV-MOT-01, tags M-201 A/B/C et M-202 A/B/C, budget 51 801,75 à 84 042 EUR,
+-- Données : structure du package MOT-01 (BMI-BID-MOT-01 : projet BMI-2026-CW200,
+-- RFQ-BMI-MOT-01, tags M-201 A/B/C et M-202 A/B/C, budget 51 801,75 à 84 042 EUR,
 -- 7 critères pondérés) ; notes, prix, références, Incoterm et délais des offres
--- d'exercice créées par Orvaine dans ORV-SIM-MOT-01 (prix fictifs, document Orvaine),
--- pour vérifier que Phoenix retrouve les scores d’Orvaine. Exigences et valeurs offertes
--- des moteurs M-201 (55 kW, IP66, C5 320 µm) et écarts Halvorn : ORV-SIM-MOT-01.
+-- d'exercice créées par Bômi dans BMI-SIM-MOT-01 (prix fictifs, document Bômi),
+-- pour vérifier que Phoenix retrouve les scores de Bômi. Exigences et valeurs offertes
+-- des moteurs M-201 (55 kW, IP66, C5 320 µm) et écarts Halvorn : BMI-SIM-MOT-01.
 -- Personnes, e-mails, numéros de commande et fichiers : jeu de test sans valeur.
 -- Chaque action est faite sous l'identité d'un compte (pg_temp.qui), comme l'API.
 -- v1.4 : chaque fichier de test est rangé à l'adresse calculée par la base (fonctions
@@ -170,20 +170,20 @@ LANGUAGE sql AS $$
 $$;
 
 -- 1. Installation et comptes ----------------------------------------------------
-INSERT INTO organisation (nom, type_organisation, pays) VALUES ('Orvaine Industrie','ORVAINE','BE');
+INSERT INTO organisation (nom, type_organisation, pays) VALUES ('Bômi Industrie','BOMI','BE');
 INSERT INTO utilisateur (organisation_id, email, nom, role_defaut, mfa_active)
-  VALUES (pg_temp.org('Orvaine Industrie'), 'adm@test', 'Admin', 'ADM', true);
+  VALUES (pg_temp.org('Bômi Industrie'), 'adm@test', 'Admin', 'ADM', true);
 SELECT pg_temp.refus($$INSERT INTO organisation (nom, type_organisation) VALUES ('Intrus','CLIENT')$$,
   'F1 · Écriture sans utilisateur connecté refusée après l''installation');
 
 SELECT pg_temp.qui('adm@test');
 INSERT INTO organisation (nom, type_organisation, pays) VALUES ('MARSA','CLIENT','AZ');
 INSERT INTO utilisateur (organisation_id, email, nom, role_defaut, mfa_active) VALUES
-  (pg_temp.org('Orvaine Industrie'), 'pm@test',   'PM',          'PM',  true),
-  (pg_temp.org('Orvaine Industrie'), 'ing@test',  'Ingénieur',   'ING', true),
-  (pg_temp.org('Orvaine Industrie'), 'ing2@test', 'Ingénieur 2', 'ING', true),
-  (pg_temp.org('Orvaine Industrie'), 'sav@test',  'SAV',         'SAV', true),
-  (pg_temp.org('Orvaine Industrie'), 'ing3@test', 'Ingénieur 3', 'ING', true);
+  (pg_temp.org('Bômi Industrie'), 'pm@test',   'PM',          'PM',  true),
+  (pg_temp.org('Bômi Industrie'), 'ing@test',  'Ingénieur',   'ING', true),
+  (pg_temp.org('Bômi Industrie'), 'ing2@test', 'Ingénieur 2', 'ING', true),
+  (pg_temp.org('Bômi Industrie'), 'sav@test',  'SAV',         'SAV', true),
+  (pg_temp.org('Bômi Industrie'), 'ing3@test', 'Ingénieur 3', 'ING', true);
 INSERT INTO unite (code, libelle, grandeur) VALUES ('Nm', 'newton-mètre', 'couple');
 SELECT pg_temp.verifier((SELECT count(*) = 1 FROM unite WHERE code = 'Nm'), 'Référentiel : l''ADM ajoute une valeur (unité Nm)');
 SELECT pg_temp.verifier((SELECT bool_and(cree_par = pg_temp.u('adm@test')) FROM utilisateur WHERE email <> 'adm@test'),
@@ -194,14 +194,14 @@ SELECT pg_temp.refus($$INSERT INTO unite (code, libelle, grandeur) VALUES ('t', 
   'Référentiel géré par l''ADM uniquement');
 SELECT pg_temp.refus($$DELETE FROM devise WHERE code = 'GBP'$$, 'Valeur de référentiel non supprimable (désactivation)');
 SELECT pg_temp.refus($$INSERT INTO utilisateur (organisation_id, email, nom, role_defaut, mfa_active)
-  VALUES (pg_temp.org('Orvaine Industrie'), 'x@test', 'X', 'ING', true)$$, 'Compte interne créé par l''ADM uniquement');
+  VALUES (pg_temp.org('Bômi Industrie'), 'x@test', 'X', 'ING', true)$$, 'Compte interne créé par l''ADM uniquement');
 INSERT INTO organisation (nom, type_organisation) VALUES ('WENDAR','FOURNISSEUR'), ('BRANNEC','FOURNISSEUR'),
   ('Halvorn','FOURNISSEUR'), ('Corvel','FOURNISSEUR');
 
 -- 2. Projet, affectations, structure -------------------------------------------
 -- L'API tente de se faire passer pour l'ADM : la base impose l'utilisateur connecté
 INSERT INTO projet (code_projet, nom, client_id, cree_par)
-  VALUES ('ORV-2026-CW200', 'Cooling water system', pg_temp.org('MARSA'), pg_temp.u('adm@test'));
+  VALUES ('BMI-2026-CW200', 'Cooling water system', pg_temp.org('MARSA'), pg_temp.u('adm@test'));
 SELECT pg_temp.verifier((SELECT cree_par = pg_temp.u('pm@test') FROM projet),
   'F1 · Auteur usurpé (cree_par = ADM) remplacé par l''utilisateur connecté (PM)');
 SELECT pg_temp.verifier((SELECT role_code = 'PM' FROM affectation WHERE utilisateur_id = pg_temp.u('pm@test')),
@@ -245,7 +245,7 @@ INSERT INTO composant (package_id, projet_id, tag, designation, type_composant, 
                           ('M-202B','Moteur pompe 160 kW'), ('M-202C','Moteur pompe 160 kW')) v(t, d);
 SELECT pg_temp.refus($$INSERT INTO composant (package_id, projet_id, tag, designation, cree_par)
   SELECT package_id, projet_id, 'M-201A', 'Doublon', 0 FROM package$$, 'Une ligne par tag : tag unique dans le projet');
--- Alias : l'écriture « M-201 A » (avec espace) vient de ORV-SIM-MOT-01
+-- Alias : l'écriture « M-201 A » (avec espace) vient de BMI-SIM-MOT-01
 INSERT INTO alias_composant (composant_id, projet_id, valeur, type_alias, cree_par)
   SELECT composant_id, projet_id, 'M-201 A', 'HISTORIQUE', 0 FROM composant WHERE tag = 'M-201A';
 SELECT pg_temp.refus($$INSERT INTO alias_composant (composant_id, projet_id, valeur, type_alias, cree_par)
@@ -262,12 +262,12 @@ SELECT pg_temp.refus($$UPDATE alias_composant SET valeur = 'X'$$, 'Valeur d''un 
 
 -- 3. Documents ------------------------------------------------------------------
 INSERT INTO document (projet_id, package_id, reference, titre, famille, cree_par)
-  SELECT projet_id, package_id, 'ORV-DS-200-M-001', 'Motor datasheet', 'DS', 0 FROM package;
-SELECT pg_temp.ancienne_ref('ORV-DS-200-M-001', 'Motor datasheet');
+  SELECT projet_id, package_id, 'BMI-DS-200-M-001', 'Motor datasheet', 'DS', 0 FROM package;
+SELECT pg_temp.ancienne_ref('BMI-DS-200-M-001', 'Motor datasheet');
 INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
-  SELECT document_id, '0', pg_temp.frev('ORV-DS-200-M-001', '0', 'DS_r0.xlsx', pg_temp.xlsx()), 0 FROM document;
+  SELECT document_id, '0', pg_temp.frev('BMI-DS-200-M-001', '0', 'DS_r0.xlsx', pg_temp.xlsx()), 0 FROM document;
 INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
-  SELECT document_id, '1', pg_temp.frev('ORV-DS-200-M-001', '1', 'DS_r1.xlsx', pg_temp.xlsx()), 0 FROM document;
+  SELECT document_id, '1', pg_temp.frev('BMI-DS-200-M-001', '1', 'DS_r1.xlsx', pg_temp.xlsx()), 0 FROM document;
 SELECT pg_temp.verifier((SELECT count(*) = 2 AND bool_and(en_vigueur = (indice_revision = '1')) FROM revision_document),
   'Nouvelle révision en vigueur, la précédente conservée');
 SELECT pg_temp.refus($$UPDATE revision_document SET indice_revision = 'Z' WHERE indice_revision = '0'$$,
@@ -280,63 +280,63 @@ SELECT pg_temp.refus($$UPDATE document SET reference = 'AUTRE'$$, 'Référence d
 SELECT pg_temp.refus($$INSERT INTO document (projet_id, reference, titre, famille, cree_par)
   SELECT projet_id, 'X-1', 'X', 'XYZ', 0 FROM projet$$, 'Famille de document hors liste contrôlée refusée');
 INSERT INTO reference_externe (document_id, projet_id, valeur, type_reference, cree_par)
-  SELECT document_id, projet_id, 'ORV-DS-200-M-001_Motor_Datasheet_OrvaineIndustrie.xlsx', 'HISTORIQUE', 0 FROM document;
+  SELECT document_id, projet_id, 'BMI-DS-200-M-001_Motor_Datasheet_BomiIndustrie.xlsx', 'HISTORIQUE', 0 FROM document;
 SELECT pg_temp.refus($$UPDATE reference_externe SET valeur = 'autre'$$, 'Référence externe non modifiable');
 INSERT INTO document (projet_id, package_id, reference, titre, famille, cree_par)
-  SELECT projet_id, package_id, 'RFQ-ORV-MOT-01-LTR', 'Lettre RFQ (10 sections)', 'RFQ', 0 FROM package;
-SELECT pg_temp.ancienne_ref('RFQ-ORV-MOT-01-LTR', 'Lettre RFQ (10 sections)');
+  SELECT projet_id, package_id, 'RFQ-BMI-MOT-01-LTR', 'Lettre RFQ (10 sections)', 'RFQ', 0 FROM package;
+SELECT pg_temp.ancienne_ref('RFQ-BMI-MOT-01-LTR', 'Lettre RFQ (10 sections)');
 INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
-  SELECT document_id, '0', pg_temp.frev('RFQ-ORV-MOT-01-LTR', '0', 'RFQ_letter_r0.docx',
+  SELECT document_id, '0', pg_temp.frev('RFQ-BMI-MOT-01-LTR', '0', 'RFQ_letter_r0.docx',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document'), 0
-    FROM document WHERE document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR');
+    FROM document WHERE document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR');
 SELECT pg_temp.refus($$INSERT INTO reference_externe (document_id, projet_id, valeur, type_reference, cree_par)
-  SELECT document_id, projet_id, 'orv-ds-200-m-001_motor_datasheet_orvaineindustrie.xlsx', 'HISTORIQUE', 0
-    FROM document WHERE document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR')$$, 'Une référence externe désigne un seul document');
+  SELECT document_id, projet_id, 'bmi-ds-200-m-001_motor_datasheet_bomiindustrie.xlsx', 'HISTORIQUE', 0
+    FROM document WHERE document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR')$$, 'Une référence externe désigne un seul document');
 
 -- 3 bis. Convention de chemin dans le stockage objet (v1.4, E-79) ---------------
-SELECT pg_temp.verifier((SELECT chemin_stockage ~ '^orv-2026-cw200/mot-01/doc/orv-2026-cw200-mot-01-001-ds/rev-1/[0-9a-f]{64}\.xlsx$'
-  FROM v_revision_fichier WHERE document_id = pg_temp.doc('ORV-DS-200-M-001') AND indice_revision = '1'),
+SELECT pg_temp.verifier((SELECT chemin_stockage ~ '^bmi-2026-cw200/mot-01/doc/bmi-2026-cw200-mot-01-001-ds/rev-1/[0-9a-f]{64}\.xlsx$'
+  FROM v_revision_fichier WHERE document_id = pg_temp.doc('BMI-DS-200-M-001') AND indice_revision = '1'),
   'Chemin · révision 1 de la datasheet rangée sous projet/package/doc/référence/rev-1/<empreinte>.xlsx');
 SELECT pg_temp.verifier((SELECT chemin_stockage LIKE '%/' || empreinte_sha256 || '.xlsx'
-  FROM v_revision_fichier WHERE document_id = pg_temp.doc('ORV-DS-200-M-001') AND indice_revision = '0'),
+  FROM v_revision_fichier WHERE document_id = pg_temp.doc('BMI-DS-200-M-001') AND indice_revision = '0'),
   'Chemin · nom physique = empreinte SHA-256 du fichier (rév. 0 retrouvée par référence + indice)');
-SELECT pg_temp.verifier(segment_chemin(' ORV DS/200 Réf. ') = 'orv-ds-200-r-f',
+SELECT pg_temp.verifier(segment_chemin(' BMI DS/200 Réf. ') = 'bmi-ds-200-r-f',
   'Chemin · segment normalisé : minuscules, espace, barre oblique et accent remplacés par « - »');
 SELECT pg_temp.refus($$SELECT segment_chemin('../..')$$, 'Chemin · segment « ../.. » (remonter de dossier) refusé');
 SELECT pg_temp.refus($$INSERT INTO fichier (nom_origine, type_mime, taille_octets, empreinte_sha256, chemin_stockage, depose_par)
-  VALUES ('a.pdf', 'application/pdf', 10, repeat('a', 64), 'orv-2026-cw200/mot-01/doc/x/rev-0/autre-nom.pdf', 0)$$,
+  VALUES ('a.pdf', 'application/pdf', 10, repeat('a', 64), 'bmi-2026-cw200/mot-01/doc/x/rev-0/autre-nom.pdf', 0)$$,
   'Chemin · nom physique différent de l''empreinte refusé');
 SELECT pg_temp.refus($$INSERT INTO fichier (nom_origine, type_mime, taille_octets, empreinte_sha256, chemin_stockage, depose_par)
-  VALUES ('a.pdf', 'application/pdf', 10, repeat('A', 64), 'orv-2026-cw200/mot-01/doc/x/rev-0/' || repeat('A', 64) || '.pdf', 0)$$,
+  VALUES ('a.pdf', 'application/pdf', 10, repeat('A', 64), 'bmi-2026-cw200/mot-01/doc/x/rev-0/' || repeat('A', 64) || '.pdf', 0)$$,
   'Chemin · empreinte en majuscules refusée (hexadécimal minuscule)');
 SELECT pg_temp.refus($$INSERT INTO fichier (nom_origine, type_mime, taille_octets, empreinte_sha256, chemin_stockage, depose_par)
-  VALUES ('a.pdf', 'application/pdf', 10, repeat('b', 64), 'orv-2026-cw200/../autre/doc/x/rev-0/' || repeat('b', 64) || '.pdf', 0)$$,
+  VALUES ('a.pdf', 'application/pdf', 10, repeat('b', 64), 'bmi-2026-cw200/../autre/doc/x/rev-0/' || repeat('b', 64) || '.pdf', 0)$$,
   'Chemin · segment « .. » refusé');
 SELECT pg_temp.refus($$INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
-  SELECT document_id, '2', pg_temp.frev('ORV-DS-200-M-001', '9', 'DS_r2.xlsx', pg_temp.xlsx()), 0
-    FROM document WHERE document_id = pg_temp.doc('ORV-DS-200-M-001')$$,
+  SELECT document_id, '2', pg_temp.frev('BMI-DS-200-M-001', '9', 'DS_r2.xlsx', pg_temp.xlsx()), 0
+    FROM document WHERE document_id = pg_temp.doc('BMI-DS-200-M-001')$$,
   'Chemin · fichier rangé sous rev-9 rattaché comme révision 2 : refusé');
 SELECT pg_temp.refus($$INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
   SELECT document_id, '2', pg_temp.fic_chemin('DS_r2.xlsx', pg_temp.xlsx(), x.s,
-    replace(chemin_revision(document_id, '2', x.s, 'DS_r2.xlsx'), 'orv-2026-cw200/', 'orv-2026-xx999/')), 0
-    FROM document, (SELECT pg_temp.sha() AS s) x WHERE document_id = pg_temp.doc('ORV-DS-200-M-001')$$,
+    replace(chemin_revision(document_id, '2', x.s, 'DS_r2.xlsx'), 'bmi-2026-cw200/', 'bmi-2026-xx999/')), 0
+    FROM document, (SELECT pg_temp.sha() AS s) x WHERE document_id = pg_temp.doc('BMI-DS-200-M-001')$$,
   'Chemin · fichier rangé dans un autre projet : rattachement refusé');
 SELECT pg_temp.verifier((SELECT count(*) = 2 FROM revision_document rv JOIN document d USING (document_id)
-  WHERE d.document_id = pg_temp.doc('ORV-DS-200-M-001')), 'Chemin · aucune révision créée par les rattachements refusés');
+  WHERE d.document_id = pg_temp.doc('BMI-DS-200-M-001')), 'Chemin · aucune révision créée par les rattachements refusés');
 -- Dépôt interrompu : le fichier est enregistré mais jamais rattaché
-SELECT pg_temp.frev('ORV-DS-200-M-001', '2', 'DS_r2_interrompu.xlsx', pg_temp.xlsx());
+SELECT pg_temp.frev('BMI-DS-200-M-001', '2', 'DS_r2_interrompu.xlsx', pg_temp.xlsx());
 SELECT pg_temp.verifier((SELECT count(*) = 1 FROM v_fichier_orphelin WHERE chemin_stockage LIKE '%/rev-2/%'),
   'Chemin · fichier jamais rattaché signalé dans v_fichier_orphelin');
-SELECT pg_temp.verifier((SELECT NOT telechargeable FROM v_revision_fichier WHERE document_id = pg_temp.doc('ORV-DS-200-M-001') AND indice_revision = '0'),
+SELECT pg_temp.verifier((SELECT NOT telechargeable FROM v_revision_fichier WHERE document_id = pg_temp.doc('BMI-DS-200-M-001') AND indice_revision = '0'),
   'R-DEV-17 · fichier « en attente » d''antivirus non téléchargeable');
 SELECT pg_temp.refus($$UPDATE fichier SET statut_antivirus = 'SAIN', moteur_antivirus = 'ClamAV', analyse_le = now()
-  WHERE fichier_id = (SELECT fichier_id FROM v_revision_fichier WHERE document_id = pg_temp.doc('ORV-DS-200-M-001') AND indice_revision = '0')$$,
+  WHERE fichier_id = (SELECT fichier_id FROM v_revision_fichier WHERE document_id = pg_temp.doc('BMI-DS-200-M-001') AND indice_revision = '0')$$,
   'Quarantaine · un utilisateur (ING) ne pose pas le résultat antivirus');
 SELECT set_config('phoenix.utilisateur_id', '', true);   -- service antivirus, sans utilisateur
-SELECT resultat_antivirus((SELECT fichier_id FROM v_revision_fichier WHERE document_id = pg_temp.doc('ORV-DS-200-M-001') AND indice_revision = '0'),
+SELECT resultat_antivirus((SELECT fichier_id FROM v_revision_fichier WHERE document_id = pg_temp.doc('BMI-DS-200-M-001') AND indice_revision = '0'),
                           true, 'ClamAV');
 SELECT pg_temp.qui('ing@test');
-SELECT pg_temp.verifier((SELECT telechargeable FROM v_revision_fichier WHERE document_id = pg_temp.doc('ORV-DS-200-M-001') AND indice_revision = '0'),
+SELECT pg_temp.verifier((SELECT telechargeable FROM v_revision_fichier WHERE document_id = pg_temp.doc('BMI-DS-200-M-001') AND indice_revision = '0'),
   'R-DEV-17 · fichier « sain » téléchargeable');
 
 -- 4. Panel, RFQ, grille ---------------------------------------------------------
@@ -347,7 +347,7 @@ SELECT pg_temp.refus($$INSERT INTO panel (package_id, fournisseur_id, ajoute_par
   SELECT package_id, pg_temp.org('MARSA'), 0 FROM package$$, 'Le panel ne contient que des fournisseurs');
 SELECT pg_temp.verifier(pg_temp.etape() = 'PREPARATION 10' AND (SELECT avancement_pct = 10 FROM v_projet_avancement),
   'v1.26 · E-153 · Package sans RFQ : « en préparation », projet à 10 %');
-INSERT INTO rfq (package_id, numero_rfq, cree_par) SELECT package_id, 'RFQ-ORV-MOT-01', 0 FROM package;
+INSERT INTO rfq (package_id, numero_rfq, cree_par) SELECT package_id, 'RFQ-BMI-MOT-01', 0 FROM package;
 SELECT pg_temp.verifier(pg_temp.etape() = 'BROUILLON 20', 'v1.26 · E-153 · RFQ en brouillon : 20 %');
 SELECT pg_temp.qui('ing@test');
 -- Liste des pièces, dans les deux sens (dossier RFQ envoyé / dossier d'offre demandé)
@@ -357,19 +357,19 @@ INSERT INTO piece_exigee (rfq_id, type_piece, obligatoire, formats_admis, fixe_p
     ('OFFRE', NULL), ('DATASHEET_REMPLIE', ARRAY[pg_temp.xlsx()]), ('ITP_ANNOTE', NULL)) v(t, f);
 SELECT pg_temp.refus($$INSERT INTO rfq_document (rfq_id, revision_id, type_piece, ajoute_par)
   SELECT rfq_id, rv.revision_id, 'DATASHEET', 0 FROM rfq, revision_document rv
-   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('ORV-DS-200-M-001') AND rv.indice_revision = '0'$$,
+   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('BMI-DS-200-M-001') AND rv.indice_revision = '0'$$,
   'Révision périmée exclue du dossier RFQ');
 SELECT pg_temp.refus($$INSERT INTO rfq_document (rfq_id, revision_id, type_piece, ajoute_par)
   SELECT rfq_id, rv.revision_id, 'OFFRE', 0 FROM rfq, revision_document rv WHERE rv.en_vigueur LIMIT 1$$,
   'Pièce demandée au fournisseur exclue du dossier RFQ envoyé');
 INSERT INTO rfq_document (rfq_id, revision_id, type_piece, ajoute_par)
   SELECT rfq_id, rv.revision_id, 'DATASHEET', 0 FROM rfq, revision_document rv
-   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('ORV-DS-200-M-001') AND rv.en_vigueur;
+   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('BMI-DS-200-M-001') AND rv.en_vigueur;
 -- Exigences (moteurs de ventilateur M-201 : 55 kW, IP66, C5 320 µm ; pompes M-202 : 160 kW)
 INSERT INTO exigence (composant_id, projet_id, caracteristique, operateur, valeur_texte, valeur_min, critique, source_revision_id)
   SELECT k.composant_id, k.projet_id, x.c, x.op, x.t, x.n, x.crit,
          (SELECT revision_id FROM revision_document rv JOIN document d USING (document_id)
-           WHERE d.document_id = pg_temp.doc('ORV-DS-200-M-001') AND rv.en_vigueur)
+           WHERE d.document_id = pg_temp.doc('BMI-DS-200-M-001') AND rv.en_vigueur)
     FROM composant k
     JOIN (VALUES ('M-201','PUISSANCE_NOMINALE','EGAL',NULL,55,false), ('M-201','INDICE_PROTECTION','EGAL','IP66',NULL,true),
                  ('M-201','SYSTEME_PEINTURE','EGAL','C5',NULL,true), ('M-201','EPAISSEUR_PEINTURE','MIN',NULL,320,true),
@@ -417,24 +417,24 @@ SELECT pg_temp.refus($$UPDATE rfq SET statut = 'PUBLIEE', date_limite = now() + 
 SELECT pg_temp.qui('ing@test');
 INSERT INTO rfq_document (rfq_id, revision_id, type_piece, ajoute_par)
   SELECT rfq_id, rv.revision_id, 'LETTRE_RFQ', 0 FROM rfq, revision_document rv
-   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR');
+   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR');
 SELECT pg_temp.qui('pm@test');
 SELECT pg_temp.refus($$UPDATE rfq SET statut = 'PUBLIEE', date_limite = now() + interval '21 days'$$,
   'Publication refusée : lettre RFQ au mauvais format (Word au lieu de PDF)');
 SELECT pg_temp.qui('ing@test');
 DELETE FROM rfq_document WHERE type_piece = 'LETTRE_RFQ';
 INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
-  SELECT document_id, '1', pg_temp.frev('RFQ-ORV-MOT-01-LTR', '1', 'RFQ_letter_r1.pdf'), 0
-    FROM document WHERE document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR');
+  SELECT document_id, '1', pg_temp.frev('RFQ-BMI-MOT-01-LTR', '1', 'RFQ_letter_r1.pdf'), 0
+    FROM document WHERE document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR');
 INSERT INTO rfq_document (rfq_id, revision_id, type_piece, ajoute_par)
   SELECT rfq_id, rv.revision_id, 'LETTRE_RFQ', 0 FROM rfq, revision_document rv
-   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur;
+   JOIN document d USING (document_id) WHERE d.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur;
 SELECT pg_temp.qui('pm@test');
 SELECT pg_temp.refus($$UPDATE rfq SET statut = 'PUBLIEE', date_limite = now() + interval '21 days'$$,
   'Publication refusée : datasheet non validée pour les 6 composants (D-18, P-02)');
 -- Validation de la datasheet en 3 étapes, trois personnes distinctes
 CREATE TEMP TABLE ds AS SELECT rv.revision_id FROM revision_document rv JOIN document d USING (document_id)
-  WHERE d.document_id = pg_temp.doc('ORV-DS-200-M-001') AND rv.en_vigueur;
+  WHERE d.document_id = pg_temp.doc('BMI-DS-200-M-001') AND rv.en_vigueur;
 SELECT pg_temp.refus($$INSERT INTO validation (revision_id, etape, utilisateur_id) SELECT revision_id, 'APPROBATION', 0 FROM ds$$,
   'Validation : l''approbation ne précède pas la vérification');
 SELECT pg_temp.qui('ing@test');
@@ -467,18 +467,18 @@ SELECT pg_temp.refus_motif($$INSERT INTO validation (revision_id, etape, utilisa
   'v1.37 · N58 · T3 · Le PM ne vérifie pas les calculs : vérification réservée à un ingénieur');
 SELECT pg_temp.refus_motif($$SELECT pg_temp.qui('pm@test');
     INSERT INTO validation (revision_id, etape, utilisateur_id) SELECT rv.revision_id, 'AUTEUR', 0 FROM revision_document rv
-     WHERE rv.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur;
+     WHERE rv.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur;
     SELECT pg_temp.qui('ing@test');
     INSERT INTO validation (revision_id, etape, utilisateur_id) SELECT rv.revision_id, 'VERIFICATION', 0 FROM revision_document rv
-     WHERE rv.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur$$,
+     WHERE rv.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur$$,
   'réservée au responsable technique du projet (Ingénieur 3)',
   'v1.37 · N58 · Un autre ingénieur du projet ne vérifie pas à la place du responsable technique');
 SELECT pg_temp.accepte($$SELECT pg_temp.qui('ing3@test');
     INSERT INTO validation (revision_id, etape, utilisateur_id) SELECT rv.revision_id, 'AUTEUR', 0 FROM revision_document rv
-     WHERE rv.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur;
+     WHERE rv.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur;
     SELECT pg_temp.qui('ing@test');
     INSERT INTO validation (revision_id, etape, utilisateur_id) SELECT rv.revision_id, 'VERIFICATION', 0 FROM revision_document rv
-     WHERE rv.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur$$,
+     WHERE rv.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur$$,
   'v1.37 · N58 · Le responsable technique est l''auteur : un autre ingénieur du projet vérifie (personne autre que l''auteur, NBN EN 1990 annexe B)');
 SELECT pg_temp.qui('ing3@test');
 INSERT INTO validation (revision_id, etape, utilisateur_id) SELECT revision_id, 'VERIFICATION', 0 FROM ds;
@@ -496,18 +496,18 @@ SELECT pg_temp.verifier((SELECT documents_soumis = 1 AND documents_approuves = 1
   'v1.37 · N58 · T4 · Datasheet approuvée sans demande de modification : 100 % au premier passage');
 SELECT pg_temp.verifier(pg_temp.essai($$SELECT pg_temp.qui('pm@test');
     INSERT INTO validation (revision_id, etape, utilisateur_id) SELECT rv.revision_id, 'AUTEUR', 0 FROM revision_document rv
-     WHERE rv.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur;
+     WHERE rv.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur;
     SELECT pg_temp.qui('ing3@test');
     INSERT INTO validation (revision_id, etape, decision, commentaire, utilisateur_id) SELECT rv.revision_id, 'VERIFICATION',
       'REFUSE', 'Incoterm absent de la lettre', 0 FROM revision_document rv
-     WHERE rv.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur$$,
+     WHERE rv.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur$$,
     $$SELECT documents_soumis || '/' || demandes_modification || '/' || demandes_par_document || '/' || pct_premier_passage
         FROM v_kpi_validation_documents$$) = '2/1/0.50/100.0',
   'v1.37 · N58 · T4 · Une demande de modification à la vérification est comptée (2 documents soumis, 1 demande, 0,5 par document)');
 SELECT pg_temp.verifier(pg_temp.essai($$SELECT pg_temp.qui('ing@test');
     INSERT INTO validation (revision_id, etape, decision, commentaire, utilisateur_id) SELECT rv.revision_id, 'AUTEUR',
       'REFUSE', 'Mauvais modèle', 0 FROM revision_document rv
-     WHERE rv.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.en_vigueur$$,
+     WHERE rv.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.en_vigueur$$,
     $$SELECT demandes_modification::text FROM v_kpi_validation_documents$$) = '0',
   'v1.37 · N58 · T4 · Un retrait par l''auteur lui-même n''est pas une demande de modification');
 SELECT pg_temp.verifier(pg_temp.essai($$SELECT pg_temp.qui('pm@test');
@@ -626,7 +626,7 @@ BEGIN
   END LOOP;
 END $$;
 SELECT pg_temp.verifier(pg_temp.etape() = 'OFFRES_RECUES 50', 'v1.26 · E-153 · Offres déposées, analyse pas commencée : 50 %');
-SELECT pg_temp.verifier((SELECT f.chemin_stockage ~ ('^orv-2026-cw200/mot-01/offre/org-' || pg_temp.org('WENDAR') || '/v0/[0-9a-f]{64}\.pdf$')
+SELECT pg_temp.verifier((SELECT f.chemin_stockage ~ ('^bmi-2026-cw200/mot-01/offre/org-' || pg_temp.org('WENDAR') || '/v0/[0-9a-f]{64}\.pdf$')
   FROM version_offre v JOIN fichier f USING (fichier_id) WHERE v.version_id = pg_temp.vder('WENDAR')),
   'Chemin · offre V0 de WENDAR rangée sous offre/org-<fournisseur>/v0/');
 SELECT pg_temp.verifier((SELECT bool_and(f.chemin_stockage LIKE '%/offre/org-' || pg_temp.org('WENDAR') || '/v0/%')
@@ -807,11 +807,11 @@ UPDATE valeur_offre SET statut = 'VALIDEE' WHERE version_id = pg_temp.vder('WEND
 SELECT pg_temp.verifier((SELECT string_agg(caracteristique || '=' || conformite, ' ' ORDER BY caracteristique)
   FROM v_comparaison WHERE fournisseur = 'Halvorn' AND tag = 'M-201A')
   = 'EPAISSEUR_PEINTURE=NON_CONFORME INDICE_PROTECTION=NON_CONFORME PUISSANCE_NOMINALE=CONFORME SYSTEME_PEINTURE=NON_CONFORME',
-  'Comparaison Halvorn M-201A : IP65, C4 et 240 µm non conformes (comme ORV-SIM-MOT-01)');
+  'Comparaison Halvorn M-201A : IP65, C4 et 240 µm non conformes (comme BMI-SIM-MOT-01)');
 SELECT pg_temp.verifier((SELECT bool_and(conformite = 'CONFORME') FROM v_comparaison WHERE fournisseur = 'WENDAR' AND tag = 'M-201A')
   AND (SELECT count(*) = 11 FROM v_comparaison WHERE fournisseur = 'WENDAR' AND conformite = 'NON_TROUVE'),
   'Comparaison WENDAR M-201A conforme ; 11 valeurs non lues affichées « non trouvé »');
--- v1.32 · Tolérance dans la comparaison (ticket #109, exemple d’Orvaine : 1 500 ± 5 % → 1 453). Les exigences
+-- v1.32 · Tolérance dans la comparaison (ticket #109, exemple de Bômi : 1 500 ± 5 % → 1 453). Les exigences
 -- sont figées depuis la publication : chaque essai écarte la règle le temps d'une mesure, puis tout est annulé.
 CREATE TEMP VIEW puissance_m201a AS
   SELECT string_agg(fournisseur || '=' || conformite || ' ' || COALESCE(ecart_pct::text, '-'), ' ' ORDER BY fournisseur) AS r
@@ -992,7 +992,7 @@ SELECT pg_temp.verifier((SELECT auteur_id = pg_temp.u('wendar@test') FROM messag
   'F1 · Message signé du compte connecté, pas de l''auteur envoyé');
 INSERT INTO piece_jointe (message_id, fichier_id)
   SELECT message_id, pg_temp.fpj(message_id, 'Precision WENDAR.pdf') FROM message WHERE contenu = 'Précision';
-SELECT pg_temp.verifier((SELECT f.chemin_stockage ~ ('^orv-2026-cw200/mot-01/message/m-' || pj.message_id || '/[0-9a-f]{64}\.pdf$')
+SELECT pg_temp.verifier((SELECT f.chemin_stockage ~ ('^bmi-2026-cw200/mot-01/message/m-' || pj.message_id || '/[0-9a-f]{64}\.pdf$')
   FROM piece_jointe pj JOIN fichier f USING (fichier_id)), 'Chemin · pièce jointe rangée sous message/m-<message>/');
 SELECT pg_temp.qui('brannec@test');
 SELECT pg_temp.refus($$INSERT INTO message (rfq_id, offre_id, canal, auteur_id, contenu)
@@ -1003,7 +1003,7 @@ SELECT pg_temp.refus($$INSERT INTO message (rfq_id, canal, auteur_id, contenu) S
   'F2 · Ingénieur non affecté exclu de la messagerie du projet');
 SELECT pg_temp.refus($$UPDATE message SET contenu = 'modifié'$$, 'Message non modifiable');
 
--- 10. Notation et top 3 (notes du fichier Orvaine ORV-SIM-MOT-01) ----------------
+-- 10. Notation et top 3 (notes du fichier Bômi BMI-SIM-MOT-01) ----------------
 SELECT pg_temp.qui('pm@test');
 SELECT pg_temp.accepte($$INSERT INTO note (version_id, critere_id, note, origine, justification, saisie_par)
   SELECT v.version_id, c.critere_id, 5, 'SAISIE_ING', 'x', pg_temp.u('ing@test') FROM version_offre v, critere c LIMIT 1$$,
@@ -1018,7 +1018,7 @@ SELECT pg_temp.qui('pm@test');
 UPDATE critere SET poids = 0.15 WHERE ordre = 1;
 SELECT pg_temp.qui('ing@test');
 INSERT INTO note (version_id, critere_id, note, origine, justification, saisie_par)
-  SELECT v.version_id, c.critere_id, s.note, 'SAISIE_ING', 'ORV-SIM-MOT-01', 0
+  SELECT v.version_id, c.critere_id, s.note, 'SAISIE_ING', 'BMI-SIM-MOT-01', 0
     FROM (VALUES ('BRANNEC',1,5),('BRANNEC',2,5),('BRANNEC',3,4),('BRANNEC',4,3),('BRANNEC',5,5),('BRANNEC',6,5),('BRANNEC',7,2),
                  ('Halvorn',1,2),('Halvorn',2,0),('Halvorn',3,3),('Halvorn',4,4),('Halvorn',5,3),('Halvorn',6,2),('Halvorn',7,1),
                  ('WENDAR',1,4),('WENDAR',2,5),('WENDAR',3,5),('WENDAR',4,5),('WENDAR',5,4),('WENDAR',6,3),('WENDAR',7,5)) s(f, ordre, note)
@@ -1026,7 +1026,7 @@ INSERT INTO note (version_id, critere_id, note, origine, justification, saisie_p
     JOIN critere c ON c.ordre = s.ordre;
 SELECT pg_temp.verifier(
   (SELECT string_agg(fournisseur || '=' || score_sur_5 || '#' || rang, ' ' ORDER BY rang) FROM v_classement)
-  = 'WENDAR=4.55#1 BRANNEC=4.15#2 Halvorn=2.05#3', 'Top 3 identique à la grille Orvaine : WENDAR 4,55 · BRANNEC 4,15 · Halvorn 2,05');
+  = 'WENDAR=4.55#1 BRANNEC=4.15#2 Halvorn=2.05#3', 'Top 3 identique à la grille Bômi : WENDAR 4,55 · BRANNEC 4,15 · Halvorn 2,05');
 SELECT pg_temp.verifier((SELECT poids_verrouilles_le IS NOT NULL FROM rfq), 'v1.25 · Date de la première note posée par la base (information, la grille reste modifiable)');
 SELECT pg_temp.qui('pm@test');
 SELECT pg_temp.accepte($$UPDATE critere SET poids = 0.25 WHERE ordre = 1$$, 'v1.25 · Poids encore modifiables après la première note (remplace E-99)');
@@ -1136,12 +1136,12 @@ SELECT pg_temp.refus($$UPDATE rfq SET indice_revision = 5$$, 'v1.9 · E-104 · I
 SELECT pg_temp.refus($$UPDATE rfq SET revision_en_cours = false$$, 'v1.9 · E-104 · Une révision se publie ou s''abandonne, elle ne se ferme pas à la main');
 SELECT pg_temp.qui('ing@test');
 INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
-  SELECT document_id, '2', pg_temp.frev('RFQ-ORV-MOT-01-LTR', '2', 'RFQ_letter_r2.pdf'), 0
-    FROM document WHERE document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR');
+  SELECT document_id, '2', pg_temp.frev('RFQ-BMI-MOT-01-LTR', '2', 'RFQ_letter_r2.pdf'), 0
+    FROM document WHERE document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR');
 SELECT set_config('phoenix.utilisateur_id', '', true);   -- service antivirus
 SELECT resultat_antivirus(rv.fichier_id, true, 'ClamAV')
   FROM revision_document rv JOIN document d USING (document_id) JOIN fichier f ON f.fichier_id = rv.fichier_id
- WHERE d.document_id = pg_temp.doc('RFQ-ORV-MOT-01-LTR') AND rv.indice_revision = '2';
+ WHERE d.document_id = pg_temp.doc('RFQ-BMI-MOT-01-LTR') AND rv.indice_revision = '2';
 SELECT pg_temp.qui('ing@test');
 SELECT pg_temp.refus($$DELETE FROM rfq_document WHERE revision_id = (SELECT revision_id FROM lettre0)$$,
   'v1.9 · E-104 · Une pièce déjà envoyée ne se retire pas, même pendant une révision');
@@ -1294,7 +1294,7 @@ INSERT INTO commande (offre_id, numero_commande, montant, date_commande, fichier
   VALUES (pg_temp.offre('WENDAR'), 'PO-TEST-1', 72800, current_date, pg_temp.fcmd('WENDAR', 'PO-TEST-1', 'po.pdf'), 0);
 SELECT pg_temp.verifier((SELECT o.statut = 'COMMANDEE' AND p.statut = 'COMMANDE' FROM offre o, package p
   WHERE o.offre_id = pg_temp.offre('WENDAR')), 'Commande : offre « commandée », package « commandé »');
-SELECT pg_temp.verifier((SELECT f.chemin_stockage ~ '^orv-2026-cw200/mot-01/commande/po-test-1/[0-9a-f]{64}\.pdf$'
+SELECT pg_temp.verifier((SELECT f.chemin_stockage ~ '^bmi-2026-cw200/mot-01/commande/po-test-1/[0-9a-f]{64}\.pdf$'
   FROM commande c JOIN fichier f USING (fichier_id)), 'Chemin · bon de commande rangé sous commande/<numéro>/');
 SELECT pg_temp.refus($$UPDATE commande SET montant = 1$$, 'F4 · Commande non modifiable');
 SELECT pg_temp.refus($$DELETE FROM commande$$, 'F4 · Commande non supprimable');
@@ -1352,7 +1352,7 @@ CREATE TEMP TABLE r_marsa AS SELECT * FROM rechercher_composant('42pmp mtr 001')
 CREATE TEMP TABLE r_client AS SELECT * FROM rechercher_composant('42CWS-MTR-040A');
 CREATE TEMP TABLE r_tag AS SELECT * FROM rechercher_composant('M201A');
 CREATE TEMP TABLE r_serie AS SELECT * FROM rechercher_composant('wendar w22 1001');
-CREATE TEMP TABLE r_doc AS SELECT * FROM rechercher_composant((SELECT reference FROM document WHERE document_id = pg_temp.doc('ORV-DS-200-M-001')));
+CREATE TEMP TABLE r_doc AS SELECT * FROM rechercher_composant((SELECT reference FROM document WHERE document_id = pg_temp.doc('BMI-DS-200-M-001')));
 CREATE TEMP TABLE r_refext AS SELECT * FROM rechercher_composant('motor datasheet');
 CREATE TEMP TABLE r_cmd AS SELECT * FROM rechercher_composant('po test 1');
 CREATE TEMP TABLE r_partiel AS SELECT * FROM rechercher_composant('201');
@@ -1363,13 +1363,13 @@ SELECT pg_temp.verifier((SELECT count(*) = 1 AND bool_and(tag = 'M-201A' AND tro
 SELECT pg_temp.verifier((SELECT count(*) = 1 AND bool_and(tag = 'M-201A' AND trouve_par = 'ALIAS CLIENT') FROM r_client),
   'Recherche · tag client MARSA du P&ID → M-201A');
 SELECT pg_temp.verifier((SELECT count(*) = 1 AND bool_and(tag = 'M-201A' AND trouve_par = 'TAG') FROM r_tag),
-  'Recherche · tag Orvaine écrit sans tiret (« M201A ») → M-201A');
+  'Recherche · tag Bômi écrit sans tiret (« M201A ») → M-201A');
 SELECT pg_temp.verifier((SELECT count(*) = 1 AND bool_and(tag = 'M-201A' AND trouve_par = 'ALIAS SERIE') FROM r_serie),
   'Recherche · numéro de série du fabricant → M-201A');
 SELECT pg_temp.verifier((SELECT count(*) = 6 AND bool_and(trouve_par = 'DOCUMENT' AND exact) FROM r_doc),
   'Recherche · référence de la datasheet → les 6 moteurs qu''elle décrit');
 SELECT pg_temp.verifier((SELECT count(*) = 6 AND bool_and(trouve_par = 'REFERENCE HISTORIQUE' AND NOT exact) FROM r_refext),
-  'Recherche · partie de l''ancien nom de fichier Orvaine → les 6 moteurs');
+  'Recherche · partie de l''ancien nom de fichier Bômi → les 6 moteurs');
 SELECT pg_temp.verifier((SELECT count(*) = 6 AND bool_and(trouve_par = 'COMMANDE' AND exact) FROM r_cmd),
   'Recherche · numéro de commande → les composants du package commandé');
 SELECT pg_temp.verifier((SELECT count(*) = 3 AND bool_and(tag LIKE 'M-201_' AND NOT exact) FROM r_partiel),
@@ -1382,7 +1382,7 @@ SELECT pg_temp.verifier(EXISTS (SELECT 1 FROM journal WHERE action = 'RECHERCHE'
   'Recherche · chaque recherche est journalisée avec son auteur (US-24)');
 SELECT pg_temp.verifier((SELECT count(*) = 6 FROM v_composant_identifiants v JOIN composant c USING (composant_id)
                           WHERE c.tag = 'M-201A'),
-  'Recherche · fiche M-201A : référence Phoenix (v1.7), tag et 4 autres écritures (client, ancien MARSA, ancien Orvaine, série)');
+  'Recherche · fiche M-201A : référence Phoenix (v1.7), tag et 4 autres écritures (client, ancien MARSA, ancien Bômi, série)');
 SELECT pg_temp.qui('ing2@test');
 SELECT pg_temp.verifier((SELECT count(*) = 0 FROM rechercher_composant('M-201A')),
   'Recherche · ingénieur non affecté au projet : aucun résultat');
@@ -1511,7 +1511,7 @@ SELECT pg_temp.verifier(EXISTS (SELECT 1 FROM journal WHERE objet_type = 'compos
   AND EXISTS (SELECT 1 FROM journal WHERE objet_type = 'note' AND projet_id = (SELECT projet_id FROM projet)),
   'Journal · projet renseigné sur chaque écriture (composant, note d''offre)');
 SELECT pg_temp.qui('pm@test');
-SELECT set_config('phoenix.motif', 'Décision écrite du DPO d’Orvaine', true);
+SELECT set_config('phoenix.motif', 'Décision écrite du DPO de Bômi', true);
 SELECT pg_temp.refus($$SELECT anonymiser_utilisateur(pg_temp.u('halvorn@test'), 'DECISION_DPO')$$, 'Anonymisation réservée à l''ADM');
 SELECT pg_temp.qui('adm@test');
 CREATE TEMP TABLE sid AS SELECT pg_temp.u('halvorn@test') AS id;
@@ -1523,7 +1523,7 @@ SELECT pg_temp.refus($$SELECT anonymiser_utilisateur((SELECT id FROM sid), 'FIN_
 SELECT set_config('phoenix.motif', '', true);
 SELECT pg_temp.refus($$SELECT anonymiser_utilisateur((SELECT id FROM sid), 'DECISION_DPO')$$,
   'v1.23 · E-144 · Anonymisation sans motif : refusée');
-SELECT set_config('phoenix.motif', 'Décision écrite du DPO d’Orvaine du 17/11/2026', true);
+SELECT set_config('phoenix.motif', 'Décision écrite du DPO de Bômi du 17/11/2026', true);
 SELECT anonymiser_utilisateur((SELECT id FROM sid), 'DECISION_DPO');
 SELECT set_config('phoenix.motif', '', true);
 SELECT pg_temp.verifier(EXISTS (SELECT 1 FROM journal WHERE action = 'ANONYMISATION' AND objet_id = (SELECT id FROM sid)::text
@@ -1614,11 +1614,11 @@ SELECT pg_temp.qui('pm@test');
 INSERT INTO projet (nom, client_id, cree_par) VALUES ('Projet v1.7 A', pg_temp.org('MARSA'), 0);
 INSERT INTO projet (nom, client_id, cree_par) VALUES ('Projet v1.7 B', pg_temp.org('MARSA'), 0);
 SELECT pg_temp.verifier(
-  (SELECT code_projet ~ ('^ORV-' || to_char(current_date, 'YYYY') || '-[0-9]{3}$') FROM projet WHERE nom = 'Projet v1.7 A')
+  (SELECT code_projet ~ ('^BMI-' || to_char(current_date, 'YYYY') || '-[0-9]{3}$') FROM projet WHERE nom = 'Projet v1.7 A')
   AND (SELECT right(b.code_projet, 3)::int = right(a.code_projet, 3)::int + 1
          FROM projet a, projet b WHERE a.nom = 'Projet v1.7 A' AND b.nom = 'Projet v1.7 B'),
-  'v1.7 · E-97 · Code projet généré ORV-<année>-NNN, numéro suivant pour le projet suivant');
-SELECT pg_temp.refus($$UPDATE projet SET code_projet = 'ORV-AUTRE' WHERE nom = 'Projet v1.7 A'$$,
+  'v1.7 · E-97 · Code projet généré BMI-<année>-NNN, numéro suivant pour le projet suivant');
+SELECT pg_temp.refus($$UPDATE projet SET code_projet = 'BMI-AUTRE' WHERE nom = 'Projet v1.7 A'$$,
   'v1.7 · E-97 · Code projet non modifiable');
 INSERT INTO package (projet_id, type_package, nom, cree_par)
   SELECT projet_id, 'FAN', 'Ventilateurs', 0 FROM projet WHERE nom = 'Projet v1.7 A';
@@ -1704,7 +1704,7 @@ INSERT INTO rfq (package_id, numero_rfq, cree_par)
    WHERE pr.nom = 'Projet v1.7 A' AND pk.code_package = 'FAN-01';
 SELECT pg_temp.refus($$INSERT INTO piece_exigee (rfq_id, type_piece, phase, fixe_par)
   SELECT rfq_id, 'LETTRE_RFQ', 'COMMANDE', 0 FROM rfq WHERE package_id = (SELECT pk.package_id FROM package pk JOIN projet pr USING (projet_id) WHERE pr.nom = 'Projet v1.7 A' AND pk.code_package = 'FAN-01')$$,
-  'v1.7 · E-100 · Pièce envoyée par Orvaine : toujours en phase OFFRE');
+  'v1.7 · E-100 · Pièce envoyée par Bômi : toujours en phase OFFRE');
 SELECT pg_temp.refus($$INSERT INTO piece_exigee (rfq_id, type_piece, phase, fixe_par)
   SELECT rfq_id, 'GARANTIE', 'APRES', 0 FROM rfq WHERE package_id = (SELECT pk.package_id FROM package pk JOIN projet pr USING (projet_id) WHERE pr.nom = 'Projet v1.7 A' AND pk.code_package = 'FAN-01')$$,
   'v1.7 · E-100 · Phase limitée à OFFRE, ATTRIBUTION, COMMANDE');
@@ -1718,7 +1718,7 @@ SELECT pg_temp.verifier((SELECT pe.phase = 'COMMANDE' FROM piece_exigee pe JOIN 
 ALTER TABLE piece_exigee DISABLE TRIGGER b_regle;
 INSERT INTO piece_exigee (rfq_id, type_piece, obligatoire, phase, fixe_par)
   SELECT rfq_id, v.t, true, v.p, pg_temp.u('ing@test') FROM rfq, (VALUES ('GARANTIE', 'COMMANDE'), ('DECLARATION_CE', 'OFFRE')) v(t, p)
-   WHERE numero_rfq = 'RFQ-ORV-2026-CW200-MOT-01';
+   WHERE numero_rfq = 'RFQ-BMI-2026-CW200-MOT-01';
 ALTER TABLE piece_exigee ENABLE TRIGGER b_regle;
 SELECT pg_temp.verifier('pièce : DECLARATION_CE' = ANY (manques_version(pg_temp.vder('WENDAR')))
   AND NOT ('pièce : GARANTIE' = ANY (manques_version(pg_temp.vder('WENDAR')))),
@@ -1768,7 +1768,7 @@ SELECT set_config('phoenix.motif', '', true);
 SELECT pg_temp.verifier((SELECT details ->> 'ancien' = 'Projet v1.7 A' AND details ->> 'nouveau' = 'Projet v1.8 renommé'
      AND details ->> 'motif' LIKE 'Nom contractuel%' AND utilisateur_id = pg_temp.u('pm@test')
     FROM journal WHERE action = 'RENOMMAGE' AND objet_id = (SELECT id FROM p18)::text)
-  AND (SELECT code_projet ~ '^ORV-' FROM projet WHERE projet_id = (SELECT id FROM p18)),
+  AND (SELECT code_projet ~ '^BMI-' FROM projet WHERE projet_id = (SELECT id FROM p18)),
   'v1.8 · E-110 · Projet renommé : ancien nom, nouveau nom et motif au journal ; code inchangé');
 
 -- E-111 · Types de composant admis par type de package
@@ -1813,7 +1813,7 @@ SELECT pg_temp.verifier(NOT EXISTS (SELECT 1 FROM exigence e JOIN composant k US
                 AND details ->> 'motif' LIKE 'Saisie en double%' AND utilisateur_id = pg_temp.u('ing@test'))
   AND EXISTS (SELECT 1 FROM journal WHERE action = 'DELETE' AND objet_type = 'exigence' AND details ? 'avant'),
   'v1.8 · E-106 · Exigence supprimée avant publication : motif et contenu gardés au journal');
-SELECT pg_temp.refus($$DELETE FROM exigence WHERE projet_id = (SELECT projet_id FROM projet WHERE code_projet = 'ORV-2026-CW200')$$,
+SELECT pg_temp.refus($$DELETE FROM exigence WHERE projet_id = (SELECT projet_id FROM projet WHERE code_projet = 'BMI-2026-CW200')$$,
   'v1.8 · E-106 · Exigence d''une RFQ publiée : suppression refusée, même avec un motif (la désactiver)');
 SELECT set_config('phoenix.motif', '', true);
 UPDATE exigence SET actif = false WHERE caracteristique = 'PUISSANCE_NOMINALE'
@@ -1851,7 +1851,7 @@ SELECT pg_temp.qui('pm@test');
 SELECT pg_temp.refus($$DELETE FROM type_composant_caracteristique WHERE type_composant = 'MOTEUR' AND caracteristique = 'ATEX'$$,
   'v1.14 · Caractéristiques proposées : gérées par l''ADM uniquement');
 SELECT set_config('phoenix.motif', 'Projet créé par erreur', true);
-SELECT pg_temp.refus($$UPDATE projet SET statut = 'ANNULE' WHERE code_projet = 'ORV-2026-CW200'$$,
+SELECT pg_temp.refus($$UPDATE projet SET statut = 'ANNULE' WHERE code_projet = 'BMI-2026-CW200'$$,
   'v1.14 · Seul un projet en cours s''annule (celui-ci est clôturé)');
 SELECT set_config('phoenix.motif', '', true);
 
@@ -2030,7 +2030,7 @@ SELECT pg_temp.refus($$INSERT INTO habilitation (utilisateur_id, niveau, motif, 
   'v1.23 · E-146 · Habilitation fixée par le PM : refusée (ADM uniquement)');
 SELECT pg_temp.qui('adm@test');
 INSERT INTO utilisateur (organisation_id, email, nom, role_defaut, mfa_active)
-  VALUES (pg_temp.org('Orvaine Industrie'), 'ing4@test', 'Ingénieur 4', 'ING', true);
+  VALUES (pg_temp.org('Bômi Industrie'), 'ing4@test', 'Ingénieur 4', 'ING', true);
 SELECT pg_temp.refus($$INSERT INTO habilitation (utilisateur_id, niveau, motif, fixee_par)
   VALUES (pg_temp.u('wendar@test'), 'CONFIDENTIAL', 'Contact fournisseur habilité', 0)$$,
   'v1.23 · E-146 · Habilitation d''un compte fournisseur : refusée (il reste limité à ses pièces)');
@@ -2212,7 +2212,7 @@ SELECT pg_temp.verifier(current_setting('test.adm_doc') = '0',
 SELECT pg_temp.verifier((SELECT count(*) FROM document WHERE titre = 'Note de calcul') = 1,
   'v1.24 · Le traitement et le diagnostic hors API voient tous les documents (règle limitée au rôle de l''API)');
 
--- 25. Version 1.25 : imports Excel d’Orvaine (US-03) ----------------------------------
+-- 25. Version 1.25 : imports Excel de Bômi (US-03) ----------------------------------
 -- Liste de composants : aperçu écrit par le traitement, composants créés par l'ING ou le PM
 SELECT pg_temp.qui('pm@test');
 CREATE TEMP TABLE i25 AS SELECT package_id, projet_id FROM document WHERE titre = 'Datasheet ventilateur';
@@ -2257,7 +2257,7 @@ SELECT pg_temp.verifier(current_setting('test.n') = '1'
 SELECT pg_temp.refus($$SELECT appliquer_import_liste((SELECT import_id FROM imp25))$$, 'v1.25 · US-03 · Un import ne s''applique qu''une fois');
 SELECT pg_temp.refus($$DELETE FROM import_liste$$, 'v1.25 · US-03 · Import non supprimable');
 
--- Exigences d'une datasheet Excel d’Orvaine : demande par l'ING ou le PM, lecture par le traitement
+-- Exigences d'une datasheet Excel de Bômi : demande par l'ING ou le PM, lecture par le traitement
 CREATE TEMP TABLE d25 AS SELECT document_id, projet_id, pg_temp.sha() AS s FROM document WHERE titre = 'Datasheet ventilateur';
 INSERT INTO revision_document (document_id, indice_revision, fichier_id, deposee_par)
   SELECT document_id, 'A', pg_temp.fic_chemin('DS_FAN.xlsx', pg_temp.xlsx(), s, chemin_revision(document_id, 'A', s, 'DS_FAN.xlsx')), 0 FROM d25;
@@ -2268,7 +2268,7 @@ SELECT set_config('phoenix.utilisateur_id', '', true);
 SELECT resultat_antivirus((SELECT fichier_id FROM r25), true, 'ClamAV');
 SELECT pg_temp.qui('pm@test');
 SELECT pg_temp.verifier(NOT EXISTS (SELECT 1 FROM travail WHERE type_travail = 'IMPORT_DATASHEET' AND fichier_id = (SELECT fichier_id FROM r25)),
-  'v1.25 · US-03 · Une datasheet d’Orvaine saine n''est pas lue sans demande');
+  'v1.25 · US-03 · Une datasheet de Bômi saine n''est pas lue sans demande');
 SELECT pg_temp.refus($$SELECT demander_import_exigences((SELECT revision_id FROM r25))$$,
   'v1.25 · US-03 · Import d''exigences refusé si la datasheet n''est liée à aucun composant');
 INSERT INTO document_composant (document_id, composant_id, projet_id, lie_par)
@@ -2308,7 +2308,7 @@ END $$;
 SELECT set_config('test.c_secret', rv.revision_id::text, true)
   FROM revision_document rv JOIN document d USING (document_id) WHERE d.titre = 'Grille interne de dépouillement';
 SELECT set_config('test.c_ds0', rv.revision_id::text, true)
-  FROM revision_document rv WHERE rv.document_id = pg_temp.doc('ORV-DS-200-M-001') AND rv.indice_revision = '0';
+  FROM revision_document rv WHERE rv.document_id = pg_temp.doc('BMI-DS-200-M-001') AND rv.indice_revision = '0';
 SELECT set_config('test.c_dossier', min(revision_id)::text, true) FROM v_dossier_rfq_publie WHERE rfq_id = current_setting('test.c_rfq')::bigint;
 SELECT set_config('test.c_autre', min(rv.revision_id)::text, true)
   FROM revision_document rv JOIN document d USING (document_id) WHERE d.projet_id <> current_setting('test.c_projet')::bigint;
@@ -2378,7 +2378,7 @@ WITH m AS (INSERT INTO message (rfq_id, offre_id, canal, auteur_id, contenu)
 SELECT set_config('test.c_m_prive', message_id::text, true) FROM m;
 SELECT pg_temp.refus($$INSERT INTO citation_document (message_id, revision_id, cite_par)
   VALUES (current_setting('test.c_m_prive')::bigint, current_setting('test.c_secret')::bigint, 0)$$,
-  'v1.27 · E-154 · Canal privé : l''ING ne cite pas un document interne, même lisible par lui (la grille reste chez Orvaine)');
+  'v1.27 · E-154 · Canal privé : l''ING ne cite pas un document interne, même lisible par lui (la grille reste chez Bômi)');
 SELECT pg_temp.refus($$UPDATE citation_document SET page = 9 WHERE message_id = current_setting('test.c_m_ing')::bigint$$,
   'v1.27 · E-154 · Citation non modifiable');
 SELECT pg_temp.refus($$DELETE FROM citation_document$$, 'v1.27 · E-154 · Citation non supprimable');
@@ -2682,7 +2682,7 @@ SELECT pg_temp.verifier((SELECT count(*) = 0 FROM notification n WHERE n.objet_t
                     AND NOT lit_document(n.destinataire_id, n.objet_id)),
   'v1.30 · Aucune alerte de document n''est adressée à un compte qui ne lit pas ce document');
 
--- 28. Version 1.31 : commentaires ouverts au fournisseur (remarque 7 d’Orvaine, N49 option A, E-158) ---------------------
+-- 28. Version 1.31 : commentaires ouverts au fournisseur (remarque 7 de Bômi, N49 option A, E-158) ---------------------
 -- Repères de la partie 26 : la RFQ du scénario (c_rfq), une pièce de son dossier publié (c_dossier), la datasheet
 -- indice 0 hors dossier (c_ds0) ; WENDAR, BRANNEC et Halvorn invités (invitations activées) ; WENDAR commandé, son manuel O&M.
 SELECT set_config('test.c_om', min(rv.revision_id)::text, true)
@@ -2739,15 +2739,15 @@ SELECT pg_temp.verifier((SELECT array_agg(nom ORDER BY nom) FROM fournisseurs_de
   AND NOT EXISTS (SELECT 1 FROM fournisseurs_de_revision(current_setting('test.c_ds0')::bigint)),
   'v1.31 · E-158 · Fournisseurs proposés pour une pièce du dossier : les trois invités ; aucun pour une révision hors dossier');
 
--- Le fil : réponse d’Orvaine, puis du fournisseur ; les suites restent à Orvaine
+-- Le fil : réponse de Bômi, puis du fournisseur ; les suites restent à Bômi
 INSERT INTO reponse_commentaire (commentaire_id, texte) VALUES (pg_temp.c31('wendar'), 'IP66 obligatoire (zone de lavage). Merci de chiffrer l''option.');
 SELECT pg_temp.qui('wendar@test');
 INSERT INTO reponse_commentaire (commentaire_id, texte) VALUES (pg_temp.c31('wendar'), 'Option IP66 chiffrée dans la version 2 de notre offre.');
 SELECT pg_temp.verifier((SELECT statut = 'REPONDU' FROM commentaire_document WHERE commentaire_id = pg_temp.c31('wendar'))
   AND (SELECT count(*) = 2 FROM reponse_commentaire WHERE commentaire_id = pg_temp.c31('wendar')),
-  'v1.31 · E-158 · Fil entre l''ING et WENDAR : réponse d’Orvaine (« répondu »), puis du fournisseur');
+  'v1.31 · E-158 · Fil entre l''ING et WENDAR : réponse de Bômi (« répondu »), puis du fournisseur');
 SELECT pg_temp.refus($$UPDATE commentaire_document SET statut = 'CLOS_SANS_SUITE', motif_cloture = 'Réglé par la version 2' WHERE commentaire_id = pg_temp.c31('wendar')$$,
-  'v1.31 · E-158 · Le fournisseur ne clôt pas un commentaire (suite réservée à Orvaine)');
+  'v1.31 · E-158 · Le fournisseur ne clôt pas un commentaire (suite réservée à Bômi)');
 SELECT pg_temp.qui('sav@test');
 SELECT pg_temp.refus($$INSERT INTO commentaire_document (revision_id, texte, visibilite, fournisseur_id)
   VALUES (current_setting('test.c_dossier')::bigint, 'Question', 'FOURNISSEUR', pg_temp.org('WENDAR'))$$,
@@ -2913,9 +2913,9 @@ SELECT pg_temp.refus($$SELECT pg_temp.qui('adm@test'); UPDATE parametre SET vale
 -- =============================================================================
 SELECT pg_temp.qui('adm@test');
 INSERT INTO utilisateur (organisation_id, email, nom, role_defaut, mfa_active) VALUES
-  (pg_temp.org('Orvaine Industrie'), 'pm39@test', 'PM édition', 'PM', true),
-  (pg_temp.org('Orvaine Industrie'), 'ing39@test', 'Ingénieur édition', 'ING', true),
-  (pg_temp.org('Orvaine Industrie'), 'ing39c@test', 'Ingénieur édition habilité Confidentiel', 'ING', true);
+  (pg_temp.org('Bômi Industrie'), 'pm39@test', 'PM édition', 'PM', true),
+  (pg_temp.org('Bômi Industrie'), 'ing39@test', 'Ingénieur édition', 'ING', true),
+  (pg_temp.org('Bômi Industrie'), 'ing39c@test', 'Ingénieur édition habilité Confidentiel', 'ING', true);
 INSERT INTO habilitation (utilisateur_id, niveau, motif, fixee_par)
   VALUES (pg_temp.u('ing39c@test'), 'CONFIDENTIAL', 'Ingénieur non habilité Secret, essais v1.39', 0);
 SELECT pg_temp.qui('pm39@test');

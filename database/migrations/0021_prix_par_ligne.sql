@@ -1,4 +1,4 @@
--- Migration 0021 · passe une base v1.32 en v1.33 (25/11/2026). Remarques T1 et T12 d’Orvaine relevées par le pôle
+-- Migration 0021 · passe une base v1.32 en v1.33 (25/11/2026). Remarques T1 et T12 de Bômi relevées par le pôle
 --  Cyber (ticket #109, P1-1), retenues par Axel le 24/11 : prix détaillé par ligne, déposé par le fournisseur en une
 --  fois sur sa dernière version ; montant et total calculés par la base ; lignes cloisonnées par fournisseur.
 -- Exécutée par backend/scripts/migrer-base.mjs, dans une transaction, sous le rôle phoenix_migration.
@@ -8,7 +8,7 @@ SET LOCAL statement_timeout = '5min';
 
 -- Nouveaux objets seulement (même texte que le script complet) : aucune donnée existante ne change.
 -- =============================================================================
--- v1.33 · PRIX DÉTAILLÉ PAR LIGNE (remarques T1 et T12 d’Orvaine, ticket #109, P1-1)
+-- v1.33 · PRIX DÉTAILLÉ PAR LIGNE (remarques T1 et T12 de Bômi, ticket #109, P1-1)
 -- Le fournisseur chiffre sa version d'offre ligne par ligne : un composant du package, ou des frais du package
 -- (transport, essais, documentation) quand la ligne n'a pas de composant. Le montant de chaque ligne et le total sont
 -- calculés par la base, jamais saisis. Les lignes d'une version se déposent en une seule instruction et ne changent

@@ -7,7 +7,7 @@ import { classification, Corps, dateIso, DocCorps, DocFiltres, Filtres, id, Id, 
 import { DbService } from '../db/db.service';
 import { docsPackage, docsProjet } from './compteurs';
 
-// E-97 : le code du projet (ORV-2026-001) et celui du package (MOT-01) sont générés par la base.
+// E-97 : le code du projet (BMI-2026-001) et celui du package (MOT-01) sont générés par la base.
 const NouveauProjet = z.object({
   nom: texte(2, 200),
   client_id: id.optional(),
@@ -36,7 +36,7 @@ const NouvelleOrganisation = z.object({
   pays: z.string().trim().length(2, 'code pays ISO à 2 lettres').toUpperCase().optional(),
   numero_tva: texteOpt(40),
 });
-const FiltreOrganisations = z.object({ type: z.enum(['FOURNISSEUR', 'CLIENT', 'EPC', 'ORVAINE']).optional() });
+const FiltreOrganisations = z.object({ type: z.enum(['FOURNISSEUR', 'CLIENT', 'EPC', 'BOMI']).optional() });
 
 @ApiTags('Interne · Projets')
 @ApiBearerAuth()
@@ -66,7 +66,7 @@ export class ProjetsController {
 
   @Post('projets')
   @DocCorps(NouveauProjet)
-  @ApiOperation({ summary: 'Créer un projet (PM) ; code généré par la base (ORV-2026-001, E-97) ; le créateur en devient le PM' })
+  @ApiOperation({ summary: 'Créer un projet (PM) ; code généré par la base (BMI-2026-001, E-97) ; le créateur en devient le PM' })
   creer(@Moi() u: Utilisateur, @Corps(NouveauProjet) c: z.infer<typeof NouveauProjet>) {
     this.droits.exigerGlobal(u, 'PROJET_CREER');
     return this.db.tx(u.id, async (tx) => {

@@ -1,7 +1,7 @@
 -- Migration 0013 · passe une base v1.24 en v1.25 (17/11/2026). Décisions d'Axel du 17/11 :
 --  le PM a tous les droits de l'ING, en plus de ses validations (6 droits et 8 déclencheurs ouverts au PM) ;
 --  critères et poids écrits par l'ING ou le PM à tout moment, jamais figés à la première note (remplace E-99) ;
---  imports Excel d’Orvaine (US-03) : exigences d'une datasheet, liste de composants avec aperçu avant création.
+--  imports Excel de Bômi (US-03) : exigences d'une datasheet, liste de composants avec aperçu avant création.
 -- Exécutée par backend/scripts/migrer-base.mjs, dans une transaction, sous le rôle phoenix_migration.
 
 SET LOCAL lock_timeout = '5s';
@@ -12,8 +12,8 @@ ALTER TABLE travail ADD CONSTRAINT travail_type_travail_check CHECK (type_travai
                  ('ANTIVIRUS','EXTRACTION_OFFRE','IMPORT_DATASHEET','IMPORT_LISTE_COMPOSANTS','VERROUILLAGE_ARCHIVE'));
 
 -- =============================================================================
--- v1.25 · IMPORTS EXCEL DEMANDÉS PAR ORVAINE (US-03) · décisions d'Axel du 17/11
--- 1. Exigences lues dans une datasheet Excel déposée par Orvaine : l'ING ou le PM demande l'import d'une révision,
+-- v1.25 · IMPORTS EXCEL DEMANDÉS PAR BOMI (US-03) · décisions d'Axel du 17/11
+-- 1. Exigences lues dans une datasheet Excel déposée par Bômi : l'ING ou le PM demande l'import d'une révision,
 --    le service Python écrit les exigences trouvées (méthode IMPORT_EXCEL, révision source), sans écraser une
 --    exigence déjà saisie ; l'ING contrôle ensuite le tableau des exigences.
 -- 2. Liste de composants en Excel : le fichier passe l'antivirus, le service Python lit les lignes dans une table
@@ -125,7 +125,7 @@ BEGIN
   RETURN n;
 END $$;
 
--- Demande d'import des exigences d'une datasheet Excel d’Orvaine (révision lisible par l'appelant : la sécurité au
+-- Demande d'import des exigences d'une datasheet Excel de Bômi (révision lisible par l'appelant : la sécurité au
 -- niveau des lignes s'applique, une révision au-dessus de son habilitation est « introuvable »)
 CREATE FUNCTION demander_import_exigences(p_revision bigint) RETURNS void LANGUAGE plpgsql AS $$
 DECLARE d record;

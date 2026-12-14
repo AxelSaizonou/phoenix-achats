@@ -76,7 +76,7 @@ CREATE VIEW v_revision_fichier AS (
 | Name                                                      | Columns | Comment                                                                                                              | Type       |
 | --------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- | ---------- |
 | [phoenix.document](phoenix.document.md)                   | 16      | Document logique ; 4 niveaux de classification (P-05). US-03, US-22, US-23                                           | BASE TABLE |
-| [phoenix.projet](phoenix.projet.md)                       | 11      | Contrat (ex. ORV-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01                     | BASE TABLE |
+| [phoenix.projet](phoenix.projet.md)                       | 11      | Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01                     | BASE TABLE |
 | [phoenix.revision_document](phoenix.revision_document.md) | 9       | Révisions conservées, une seule en vigueur, statut documentaire. US-03                                               | BASE TABLE |
 | [phoenix.fichier](phoenix.fichier.md)                     | 12      | Fichier physique, empreinte SHA-256, quarantaine EN_ATTENTE / SAIN / REJETE ; chemin selon la convention v1.4 (E-79) | BASE TABLE |
 

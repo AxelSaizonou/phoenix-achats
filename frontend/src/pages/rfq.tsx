@@ -250,7 +250,7 @@ function PublierRevision({ rfq, surFermer, surFait }: { rfq: any; surFermer: () 
       actions={<><Btn onClick={surFermer}>Annuler</Btn><button type="submit" className="btn primary" disabled={occupe || !pret}>Publier la révision</button></>}>
       <Notice>Phoenix vérifie de nouveau que le dossier est complet, les datasheets approuvées et les fichiers sains. Un message part à tous les fournisseurs invités : indice, motif, pièces changées, nouvelle date limite. Les offres déjà déposées restent valables et gardent l’indice auquel elles répondent.</Notice>
       <Champ label="Motif (montré aux fournisseurs, 10 caractères au moins)"><textarea required autoFocus rows={3} value={f.motif} onChange={(e) => setF({ ...f, motif: e.target.value })} placeholder="Datasheet révisée : puissance des moteurs M-202 portée à 180 kW" /></Champ>
-      <Champ label="Nouvelle date limite (heure de Bruxelles)" aide={`Au moins égale à l’actuelle (${actuelle.toLocaleString('fr-BE')}). Recommandation : 5 jours ouvrables de plus si une pièce technique change (à confirmer par Orvaine).`}>
+      <Champ label="Nouvelle date limite (heure de Bruxelles)" aide={`Au moins égale à l’actuelle (${actuelle.toLocaleString('fr-BE')}). Recommandation : 5 jours ouvrables de plus si une pièce technique change (à confirmer par Bômi).`}>
         <input type="datetime-local" required value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} />
       </Champ>
     </Dialogue>
@@ -309,13 +309,13 @@ function GrilleCriteres({ x, recharger, suivant }: { x: any; recharger: () => vo
               <><input className="cell" aria-label="Poids en %" disabled={!modifiable} value={l.poids} onChange={(e) => maj(i, 'poids', e.target.value)} /> %</>,
               <input type="checkbox" aria-label="Éliminatoire" disabled={!modifiable} checked={l.eliminatoire} onChange={(e) => maj(i, 'eliminatoire', e.target.checked)} />,
               <select className="cell" style={{ width: 'auto' }} aria-label="Mode de notation" disabled={!modifiable} value={l.mode_notation} onChange={(e) => maj(i, 'mode_notation', e.target.value)}>
-                <option value="MANUELLE">Noté à la main par l’ING</option><option value="PRIX_RELATIF">Prix relatif (formule à valider par Orvaine)</option>
+                <option value="MANUELLE">Noté à la main par l’ING</option><option value="PRIX_RELATIF">Prix relatif (formule à valider par Bômi)</option>
               </select>,
               modifiable ? <Btn k="small" onClick={() => setLignes(lignes.filter((_: any, j: number) => j !== i))}>Retirer</Btn> : '',
             ];
           }} />
       </Panel>
-      {lignes.some((l: any) => l.mode_notation === 'PRIX_RELATIF') && <Notice>Mode « prix relatif » : la formule (5 × prix le plus bas ÷ prix de l’offre) n’est pas encore validée par Orvaine. La note reste saisie par l’ingénieur.</Notice>}
+      {lignes.some((l: any) => l.mode_notation === 'PRIX_RELATIF') && <Notice>Mode « prix relatif » : la formule (5 × prix le plus bas ÷ prix de l’offre) n’est pas encore validée par Bômi. La note reste saisie par l’ingénieur.</Notice>}
       <Notice>Cette page fixe les critères et leurs poids. <b>Les notes de 0 à 5 se saisissent offre par offre, après la date limite, dans la consultation, étape « Analyse » → Noter les offres.</b>{' '}
         {['PUBLIEE', 'ATTRIBUEE'].includes(x.rfq.statut) && <Link to={`/rfq/${x.rfq.rfq_id}/notation`}>Aller à la notation</Link>}</Notice>
       <Notice>La grille reste interne : le fournisseur ne voit jamais les critères ni les poids. Un critère déjà noté ne se retire pas ; on change son poids ou son libellé.</Notice>
