@@ -57,7 +57,7 @@ CREATE VIEW v_sav_composant AS (
 | [phoenix.projet](phoenix.projet.md)             | 11      | Contrat (ex. BMI-2026-CW200) ; le créateur en devient le PM ; clôture et archivage (E-78). US-01  | BASE TABLE |
 | [phoenix.rfq](phoenix.rfq.md)                   | 12      | Demande de prix du package. US-05, US-06                                                          | BASE TABLE |
 | [phoenix.offre](phoenix.offre.md)               | 6       | Une offre par fournisseur et par RFQ ; statut à transitions contrôlées. US-10, US-21              | BASE TABLE |
-| [phoenix.organisation](phoenix.organisation.md) | 8       | Bômi, fournisseurs, client final, EPC. US-01, US-04                                              | BASE TABLE |
+| [phoenix.organisation](phoenix.organisation.md) | 8       | Bômi, fournisseurs, client final, EPC. US-01, US-04                                               | BASE TABLE |
 | [phoenix.commande](phoenix.commande.md)         | 10      | Commande enregistrée, non modifiable. US-20, US-21                                                | BASE TABLE |
 
 ## Relations

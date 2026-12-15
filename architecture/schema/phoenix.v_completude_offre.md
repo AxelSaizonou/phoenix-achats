@@ -41,7 +41,7 @@ CREATE VIEW v_completude_offre AS (
 | Name                                              | Columns | Comment                                                                              | Type       |
 | ------------------------------------------------- | ------- | ------------------------------------------------------------------------------------ | ---------- |
 | [phoenix.offre](phoenix.offre.md)                 | 6       | Une offre par fournisseur et par RFQ ; statut à transitions contrôlées. US-10, US-21 | BASE TABLE |
-| [phoenix.organisation](phoenix.organisation.md)   | 8       | Bômi, fournisseurs, client final, EPC. US-01, US-04                                 | BASE TABLE |
+| [phoenix.organisation](phoenix.organisation.md)   | 8       | Bômi, fournisseurs, client final, EPC. US-01, US-04                                  | BASE TABLE |
 | [phoenix.version_offre](phoenix.version_offre.md) | 8       | V0, révisions, version finale ; PDF d'origine. US-10, US-12, US-14, US-18            | BASE TABLE |
 
 ## Relations

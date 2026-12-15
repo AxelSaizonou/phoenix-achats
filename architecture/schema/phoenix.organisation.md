@@ -19,12 +19,12 @@ Bômi, fournisseurs, client final, EPC. US-01, US-04
 
 ## Constraints
 
-| Name                                   | Type        | Definition                                                                                                 |
-| -------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| Name                                   | Type        | Definition                                                                                                |
+| -------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
 | organisation_type_organisation_check   | CHECK       | CHECK ((type_organisation = ANY (ARRAY['BOMI'::text, 'FOURNISSEUR'::text, 'CLIENT'::text, 'EPC'::text]))) |
-| organisation_pkey                      | PRIMARY KEY | PRIMARY KEY (organisation_id)                                                                              |
-| organisation_nom_type_organisation_key | UNIQUE      | UNIQUE (nom, type_organisation)                                                                            |
-| organisation_cree_par_fkey             | FOREIGN KEY | FOREIGN KEY (cree_par) REFERENCES utilisateur(utilisateur_id)                                              |
+| organisation_pkey                      | PRIMARY KEY | PRIMARY KEY (organisation_id)                                                                             |
+| organisation_nom_type_organisation_key | UNIQUE      | UNIQUE (nom, type_organisation)                                                                           |
+| organisation_cree_par_fkey             | FOREIGN KEY | FOREIGN KEY (cree_par) REFERENCES utilisateur(utilisateur_id)                                             |
 
 ## Indexes
 

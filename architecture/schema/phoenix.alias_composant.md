@@ -24,17 +24,17 @@ Autres écritures du tag d'un composant (client, EPC, Bômi, fournisseur, ancien
 
 ## Constraints
 
-| Name                                              | Type        | Definition                                                                                                                             |
-| ------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| alias_composant_check                             | CHECK       | CHECK (((statut = 'A_CONTROLER'::text) OR (valide_par IS NOT NULL)))                                                                   |
-| alias_composant_statut_check                      | CHECK       | CHECK ((statut = ANY (ARRAY['A_CONTROLER'::text, 'VALIDE'::text])))                                                                    |
+| Name                                              | Type        | Definition                                                                                                                            |
+| ------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| alias_composant_check                             | CHECK       | CHECK (((statut = 'A_CONTROLER'::text) OR (valide_par IS NOT NULL)))                                                                  |
+| alias_composant_statut_check                      | CHECK       | CHECK ((statut = ANY (ARRAY['A_CONTROLER'::text, 'VALIDE'::text])))                                                                   |
 | alias_composant_type_alias_check                  | CHECK       | CHECK ((type_alias = ANY (ARRAY['CLIENT'::text, 'EPC'::text, 'BOMI'::text, 'FOURNISSEUR'::text, 'HISTORIQUE'::text, 'SERIE'::text]))) |
-| alias_composant_valeur_check                      | CHECK       | CHECK ((length(TRIM(BOTH FROM valeur)) > 0))                                                                                           |
-| alias_composant_cree_par_fkey                     | FOREIGN KEY | FOREIGN KEY (cree_par) REFERENCES utilisateur(utilisateur_id)                                                                          |
-| alias_composant_valide_par_fkey                   | FOREIGN KEY | FOREIGN KEY (valide_par) REFERENCES utilisateur(utilisateur_id)                                                                        |
-| alias_composant_composant_id_projet_id_fkey       | FOREIGN KEY | FOREIGN KEY (composant_id, projet_id) REFERENCES composant(composant_id, projet_id)                                                    |
-| alias_composant_source_document_id_projet_id_fkey | FOREIGN KEY | FOREIGN KEY (source_document_id, projet_id) REFERENCES document(document_id, projet_id)                                                |
-| alias_composant_pkey                              | PRIMARY KEY | PRIMARY KEY (alias_id)                                                                                                                 |
+| alias_composant_valeur_check                      | CHECK       | CHECK ((length(TRIM(BOTH FROM valeur)) > 0))                                                                                          |
+| alias_composant_cree_par_fkey                     | FOREIGN KEY | FOREIGN KEY (cree_par) REFERENCES utilisateur(utilisateur_id)                                                                         |
+| alias_composant_valide_par_fkey                   | FOREIGN KEY | FOREIGN KEY (valide_par) REFERENCES utilisateur(utilisateur_id)                                                                       |
+| alias_composant_composant_id_projet_id_fkey       | FOREIGN KEY | FOREIGN KEY (composant_id, projet_id) REFERENCES composant(composant_id, projet_id)                                                   |
+| alias_composant_source_document_id_projet_id_fkey | FOREIGN KEY | FOREIGN KEY (source_document_id, projet_id) REFERENCES document(document_id, projet_id)                                               |
+| alias_composant_pkey                              | PRIMARY KEY | PRIMARY KEY (alias_id)                                                                                                                |
 
 ## Indexes
 

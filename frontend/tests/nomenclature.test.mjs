@@ -12,14 +12,14 @@ const { lireTag } = await import('data:text/javascript;base64,' + Buffer.from(co
 test('règle D5 et P&ID : chaque partie expliquée', () => {
   const l = lireTag('42CWS-FAN-040A');
   assert.equal(l.convention, 'Règle D5 et P&ID (client)');
-  assert.deepEqual(l.parties.map((p) => p.segment), ['21', 'CWS', 'FAN', '040', 'A']);
+  assert.deepEqual(l.parties.map((p) => p.segment), ['42', 'CWS', 'FAN', '040', 'A']);
   assert.match(l.parties[1].sens, /refroidissement/);
   assert.match(l.parties[2].sens, /ventilateur/);
   assert.equal(l.avertissements.length, 0);
 });
 
 test('sous-élément du P&ID (-EMT1) reconnu', () => {
-  assert.deepEqual(lireTag('42CWS-FAN-040B-EMT1').parties.map((p) => p.segment), ['21', 'CWS', 'FAN', '040', 'B', 'EMT1']);
+  assert.deepEqual(lireTag('42CWS-FAN-040B-EMT1').parties.map((p) => p.segment), ['42', 'CWS', 'FAN', '040', 'B', 'EMT1']);
 });
 
 test('incohérence relevée dans l’AS-IS : PMP (pompe) avec FAN (ventilateur)', () => {

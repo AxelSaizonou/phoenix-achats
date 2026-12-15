@@ -48,9 +48,9 @@ UNION ALL
 
 ## Referenced Tables
 
-| Name                                                  | Columns | Comment                                                                                                                                                           | Type       |
-| ----------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| [phoenix.composant](phoenix.composant.md)             | 13      | Une ligne par tag physique ; nature équipement, composant ou instrument. US-02, US-24, C-01, C-02                                                                 | BASE TABLE |
+| Name                                                  | Columns | Comment                                                                                                                                                          | Type       |
+| ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| [phoenix.composant](phoenix.composant.md)             | 13      | Une ligne par tag physique ; nature équipement, composant ou instrument. US-02, US-24, C-01, C-02                                                                | BASE TABLE |
 | [phoenix.alias_composant](phoenix.alias_composant.md) | 13      | Autres écritures du tag d'un composant (client, EPC, Bômi, fournisseur, ancien tag, numéro de série) ; une écriture normalisée = un composant (P-03, C-04, E-85) | BASE TABLE |
 
 ## Relations

@@ -12,81 +12,81 @@
 <!-- phoenix.exigence -->
 <g id="node1" class="node">
 <title>phoenix.exigence</title>
-<polygon fill="#efefef" stroke="none" points="1122.76,-1292.6 1122.76,-1338.6 2120.76,-1338.6 2120.76,-1292.6 1122.76,-1292.6"/>
-<polygon fill="none" stroke="black" points="1122.76,-1292.6 1122.76,-1338.6 2120.76,-1338.6 2120.76,-1292.6 1122.76,-1292.6"/>
+<polygon fill="#efefef" stroke="none" points="1126.27,-1292.6 1126.27,-1338.6 2117.25,-1338.6 2117.25,-1292.6 1126.27,-1292.6"/>
+<polygon fill="none" stroke="black" points="1126.27,-1292.6 1126.27,-1338.6 2117.25,-1338.6 2117.25,-1292.6 1126.27,-1292.6"/>
 <text text-anchor="start" x="1496.29" y="-1316.4" font-family="Arial Bold" font-size="18.00">phoenix.exigence</text>
 <text text-anchor="start" x="1622.74" y="-1316.4" font-family="Arial" font-size="14.00">    </text>
 <text text-anchor="start" x="1653.85" y="-1316.4" font-family="Arial" font-size="14.00" fill="#666666">[BASE TABLE]</text>
 <text text-anchor="start" x="1260.31" y="-1302" font-family="Arial" font-size="14.00" fill="#333333">Valeur exigée par caractéristique et composant ; figée à la publication (P&#45;04) ; supprimable avant, avec motif (E&#45;106)</text>
-<polygon fill="none" stroke="black" points="1122.76,-1261.8 1122.76,-1292.6 2120.76,-1292.6 2120.76,-1261.8 1122.76,-1261.8"/>
-<text text-anchor="start" x="1129.76" y="-1274" font-family="Arial" font-size="14.00">exigence_id </text>
-<text text-anchor="start" x="1208.37" y="-1274" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1231 1122.76,-1261.8 2120.76,-1261.8 2120.76,-1231 1122.76,-1231"/>
-<text text-anchor="start" x="1129.76" y="-1243.2" font-family="Arial" font-size="14.00">composant_id </text>
-<text text-anchor="start" x="1220.81" y="-1243.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1200.2 1122.76,-1231 2120.76,-1231 2120.76,-1200.2 1122.76,-1200.2"/>
-<text text-anchor="start" x="1129.76" y="-1212.4" font-family="Arial" font-size="14.00">projet_id </text>
-<text text-anchor="start" x="1187.35" y="-1212.4" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1169.4 1122.76,-1200.2 2120.76,-1200.2 2120.76,-1169.4 1122.76,-1169.4"/>
-<text text-anchor="start" x="1129.76" y="-1181.6" font-family="Arial" font-size="14.00">caracteristique </text>
-<text text-anchor="start" x="1224.69" y="-1181.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1138.6 1122.76,-1169.4 2120.76,-1169.4 2120.76,-1138.6 1122.76,-1138.6"/>
-<text text-anchor="start" x="1129.76" y="-1150.8" font-family="Arial" font-size="14.00">operateur </text>
-<text text-anchor="start" x="1193.58" y="-1150.8" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1107.8 1122.76,-1138.6 2120.76,-1138.6 2120.76,-1107.8 1122.76,-1107.8"/>
-<text text-anchor="start" x="1129.76" y="-1120" font-family="Arial" font-size="14.00">valeur_texte </text>
-<text text-anchor="start" x="1209.92" y="-1120" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1077 1122.76,-1107.8 2120.76,-1107.8 2120.76,-1077 1122.76,-1077"/>
-<text text-anchor="start" x="1129.76" y="-1089.2" font-family="Arial" font-size="14.00">valeur_min </text>
-<text text-anchor="start" x="1202.12" y="-1089.2" font-family="Arial" font-size="14.00" fill="#666666">[numeric]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1046.2 1122.76,-1077 2120.76,-1077 2120.76,-1046.2 1122.76,-1046.2"/>
-<text text-anchor="start" x="1129.76" y="-1058.4" font-family="Arial" font-size="14.00">valeur_max </text>
-<text text-anchor="start" x="1206.01" y="-1058.4" font-family="Arial" font-size="14.00" fill="#666666">[numeric]</text>
-<polygon fill="none" stroke="black" points="1122.76,-1015.4 1122.76,-1046.2 2120.76,-1046.2 2120.76,-1015.4 1122.76,-1015.4"/>
-<text text-anchor="start" x="1129.76" y="-1027.6" font-family="Arial" font-size="14.00">unite </text>
-<text text-anchor="start" x="1164.01" y="-1027.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1122.76,-984.6 1122.76,-1015.4 2120.76,-1015.4 2120.76,-984.6 1122.76,-984.6"/>
-<text text-anchor="start" x="1129.76" y="-996.8" font-family="Arial" font-size="14.00">critique </text>
-<text text-anchor="start" x="1178.78" y="-996.8" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<polygon fill="none" stroke="black" points="1122.76,-953.8 1122.76,-984.6 2120.76,-984.6 2120.76,-953.8 1122.76,-953.8"/>
-<text text-anchor="start" x="1129.76" y="-966" font-family="Arial" font-size="14.00">source_revision_id </text>
-<text text-anchor="start" x="1250.38" y="-966" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="1122.76,-923 1122.76,-953.8 2120.76,-953.8 2120.76,-923 1122.76,-923"/>
-<text text-anchor="start" x="1129.76" y="-935.2" font-family="Arial" font-size="14.00">methode </text>
-<text text-anchor="start" x="1188.13" y="-935.2" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1122.76,-892.2 1122.76,-923 2120.76,-923 2120.76,-892.2 1122.76,-892.2"/>
-<text text-anchor="start" x="1129.76" y="-904.4" font-family="Arial" font-size="14.00">actif </text>
-<text text-anchor="start" x="1159.32" y="-904.4" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<polygon fill="none" stroke="black" points="1122.76,-861.4 1122.76,-892.2 2120.76,-892.2 2120.76,-861.4 1122.76,-861.4"/>
-<text text-anchor="start" x="1129.76" y="-873.6" font-family="Arial" font-size="14.00">cree_par </text>
-<text text-anchor="start" x="1188.9" y="-873.6" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="1122.76,-830.6 1122.76,-861.4 2120.76,-861.4 2120.76,-830.6 1122.76,-830.6"/>
-<text text-anchor="start" x="1129.76" y="-842.8" font-family="Arial" font-size="14.00">cree_le </text>
-<text text-anchor="start" x="1179.56" y="-842.8" font-family="Arial" font-size="14.00" fill="#666666">[timestamp with time zone]</text>
-<polygon fill="none" stroke="black" points="1122.76,-799.8 1122.76,-830.6 2120.76,-830.6 2120.76,-799.8 1122.76,-799.8"/>
-<text text-anchor="start" x="1129.76" y="-812" font-family="Arial" font-size="14.00">tolerance_pct </text>
-<text text-anchor="start" x="1217.7" y="-812" font-family="Arial" font-size="14.00" fill="#666666">[numeric(4,1)]</text>
-<text text-anchor="start" x="1304.06" y="-812" font-family="Arial" font-size="14.00"> Écart accepté autour du seuil, en % (0 exclu, 50 au plus) ; jamais sur une exigence non négociable ni texte (v1.32, ticket #109)</text>
-<polygon fill="none" stroke="black" points="1122.76,-769 1122.76,-799.8 2120.76,-799.8 2120.76,-769 1122.76,-769"/>
-<text text-anchor="start" x="1129.76" y="-781.2" font-family="Arial" font-size="14.00">visible_fournisseur </text>
-<text text-anchor="start" x="1249.59" y="-781.2" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
-<text text-anchor="start" x="1307.2" y="-781.2" font-family="Arial" font-size="14.00"> Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
-<polygon fill="none" stroke="black" points="1122.76,-738.2 1122.76,-769 2120.76,-769 2120.76,-738.2 1122.76,-738.2"/>
-<text text-anchor="start" x="1129.76" y="-750.4" font-family="Arial" font-size="14.00">ia_hebergement </text>
-<text text-anchor="start" x="1234.83" y="-750.4" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1122.76,-707.4 1122.76,-738.2 2120.76,-738.2 2120.76,-707.4 1122.76,-707.4"/>
-<text text-anchor="start" x="1129.76" y="-719.6" font-family="Arial" font-size="14.00">ia_page </text>
-<text text-anchor="start" x="1183.47" y="-719.6" font-family="Arial" font-size="14.00" fill="#666666">[integer]</text>
-<polygon fill="none" stroke="black" points="1122.76,-676.6 1122.76,-707.4 2120.76,-707.4 2120.76,-676.6 1122.76,-676.6"/>
-<text text-anchor="start" x="1129.76" y="-688.8" font-family="Arial" font-size="14.00">ia_citation </text>
-<text text-anchor="start" x="1196.69" y="-688.8" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
-<polygon fill="none" stroke="black" points="1122.76,-645.8 1122.76,-676.6 2120.76,-676.6 2120.76,-645.8 1122.76,-645.8"/>
-<text text-anchor="start" x="1129.76" y="-658" font-family="Arial" font-size="14.00">ia_verifiee_par </text>
-<text text-anchor="start" x="1225.48" y="-658" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
-<polygon fill="none" stroke="black" points="1122.76,-615 1122.76,-645.8 2120.76,-645.8 2120.76,-615 1122.76,-615"/>
-<text text-anchor="start" x="1129.76" y="-627.2" font-family="Arial" font-size="14.00">ia_verifiee_le </text>
-<text text-anchor="start" x="1216.14" y="-627.2" font-family="Arial" font-size="14.00" fill="#666666">[timestamp with time zone]</text>
-<polygon fill="none" stroke="black" stroke-width="3" points="1121.26,-613.5 1121.26,-1340.1 2122.26,-1340.1 2122.26,-613.5 1121.26,-613.5"/>
+<polygon fill="none" stroke="black" points="1126.27,-1261.8 1126.27,-1292.6 2117.25,-1292.6 2117.25,-1261.8 1126.27,-1261.8"/>
+<text text-anchor="start" x="1133.27" y="-1274" font-family="Arial" font-size="14.00">exigence_id </text>
+<text text-anchor="start" x="1211.88" y="-1274" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1231 1126.27,-1261.8 2117.25,-1261.8 2117.25,-1231 1126.27,-1231"/>
+<text text-anchor="start" x="1133.27" y="-1243.2" font-family="Arial" font-size="14.00">composant_id </text>
+<text text-anchor="start" x="1224.32" y="-1243.2" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1200.2 1126.27,-1231 2117.25,-1231 2117.25,-1200.2 1126.27,-1200.2"/>
+<text text-anchor="start" x="1133.27" y="-1212.4" font-family="Arial" font-size="14.00">projet_id </text>
+<text text-anchor="start" x="1190.86" y="-1212.4" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1169.4 1126.27,-1200.2 2117.25,-1200.2 2117.25,-1169.4 1126.27,-1169.4"/>
+<text text-anchor="start" x="1133.27" y="-1181.6" font-family="Arial" font-size="14.00">caracteristique </text>
+<text text-anchor="start" x="1228.2" y="-1181.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1138.6 1126.27,-1169.4 2117.25,-1169.4 2117.25,-1138.6 1126.27,-1138.6"/>
+<text text-anchor="start" x="1133.27" y="-1150.8" font-family="Arial" font-size="14.00">operateur </text>
+<text text-anchor="start" x="1197.09" y="-1150.8" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1107.8 1126.27,-1138.6 2117.25,-1138.6 2117.25,-1107.8 1126.27,-1107.8"/>
+<text text-anchor="start" x="1133.27" y="-1120" font-family="Arial" font-size="14.00">valeur_texte </text>
+<text text-anchor="start" x="1213.43" y="-1120" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1077 1126.27,-1107.8 2117.25,-1107.8 2117.25,-1077 1126.27,-1077"/>
+<text text-anchor="start" x="1133.27" y="-1089.2" font-family="Arial" font-size="14.00">valeur_min </text>
+<text text-anchor="start" x="1205.63" y="-1089.2" font-family="Arial" font-size="14.00" fill="#666666">[numeric]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1046.2 1126.27,-1077 2117.25,-1077 2117.25,-1046.2 1126.27,-1046.2"/>
+<text text-anchor="start" x="1133.27" y="-1058.4" font-family="Arial" font-size="14.00">valeur_max </text>
+<text text-anchor="start" x="1209.52" y="-1058.4" font-family="Arial" font-size="14.00" fill="#666666">[numeric]</text>
+<polygon fill="none" stroke="black" points="1126.27,-1015.4 1126.27,-1046.2 2117.25,-1046.2 2117.25,-1015.4 1126.27,-1015.4"/>
+<text text-anchor="start" x="1133.27" y="-1027.6" font-family="Arial" font-size="14.00">unite </text>
+<text text-anchor="start" x="1167.52" y="-1027.6" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1126.27,-984.6 1126.27,-1015.4 2117.25,-1015.4 2117.25,-984.6 1126.27,-984.6"/>
+<text text-anchor="start" x="1133.27" y="-996.8" font-family="Arial" font-size="14.00">critique </text>
+<text text-anchor="start" x="1182.29" y="-996.8" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
+<polygon fill="none" stroke="black" points="1126.27,-953.8 1126.27,-984.6 2117.25,-984.6 2117.25,-953.8 1126.27,-953.8"/>
+<text text-anchor="start" x="1133.27" y="-966" font-family="Arial" font-size="14.00">source_revision_id </text>
+<text text-anchor="start" x="1253.89" y="-966" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="1126.27,-923 1126.27,-953.8 2117.25,-953.8 2117.25,-923 1126.27,-923"/>
+<text text-anchor="start" x="1133.27" y="-935.2" font-family="Arial" font-size="14.00">methode </text>
+<text text-anchor="start" x="1191.64" y="-935.2" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1126.27,-892.2 1126.27,-923 2117.25,-923 2117.25,-892.2 1126.27,-892.2"/>
+<text text-anchor="start" x="1133.27" y="-904.4" font-family="Arial" font-size="14.00">actif </text>
+<text text-anchor="start" x="1162.83" y="-904.4" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
+<polygon fill="none" stroke="black" points="1126.27,-861.4 1126.27,-892.2 2117.25,-892.2 2117.25,-861.4 1126.27,-861.4"/>
+<text text-anchor="start" x="1133.27" y="-873.6" font-family="Arial" font-size="14.00">cree_par </text>
+<text text-anchor="start" x="1192.41" y="-873.6" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="1126.27,-830.6 1126.27,-861.4 2117.25,-861.4 2117.25,-830.6 1126.27,-830.6"/>
+<text text-anchor="start" x="1133.27" y="-842.8" font-family="Arial" font-size="14.00">cree_le </text>
+<text text-anchor="start" x="1183.07" y="-842.8" font-family="Arial" font-size="14.00" fill="#666666">[timestamp with time zone]</text>
+<polygon fill="none" stroke="black" points="1126.27,-799.8 1126.27,-830.6 2117.25,-830.6 2117.25,-799.8 1126.27,-799.8"/>
+<text text-anchor="start" x="1133.27" y="-812" font-family="Arial" font-size="14.00">tolerance_pct </text>
+<text text-anchor="start" x="1221.21" y="-812" font-family="Arial" font-size="14.00" fill="#666666">[numeric(4,1)]</text>
+<text text-anchor="start" x="1307.57" y="-812" font-family="Arial" font-size="14.00"> Écart accepté autour du seuil, en % (0 exclu, 50 au plus) ; jamais sur une exigence non négociable ni texte (v1.32, ticket #109)</text>
+<polygon fill="none" stroke="black" points="1126.27,-769 1126.27,-799.8 2117.25,-799.8 2117.25,-769 1126.27,-769"/>
+<text text-anchor="start" x="1133.27" y="-781.2" font-family="Arial" font-size="14.00">visible_fournisseur </text>
+<text text-anchor="start" x="1253.1" y="-781.2" font-family="Arial" font-size="14.00" fill="#666666">[boolean]</text>
+<text text-anchor="start" x="1310.71" y="-781.2" font-family="Arial" font-size="14.00"> Faux = champ interne de Bômi : ni lettre RFQ, ni extraction, ni comparaison, ni écart ; jamais non négociable (v1.32, ticket #109)</text>
+<polygon fill="none" stroke="black" points="1126.27,-738.2 1126.27,-769 2117.25,-769 2117.25,-738.2 1126.27,-738.2"/>
+<text text-anchor="start" x="1133.27" y="-750.4" font-family="Arial" font-size="14.00">ia_hebergement </text>
+<text text-anchor="start" x="1238.34" y="-750.4" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1126.27,-707.4 1126.27,-738.2 2117.25,-738.2 2117.25,-707.4 1126.27,-707.4"/>
+<text text-anchor="start" x="1133.27" y="-719.6" font-family="Arial" font-size="14.00">ia_page </text>
+<text text-anchor="start" x="1186.98" y="-719.6" font-family="Arial" font-size="14.00" fill="#666666">[integer]</text>
+<polygon fill="none" stroke="black" points="1126.27,-676.6 1126.27,-707.4 2117.25,-707.4 2117.25,-676.6 1126.27,-676.6"/>
+<text text-anchor="start" x="1133.27" y="-688.8" font-family="Arial" font-size="14.00">ia_citation </text>
+<text text-anchor="start" x="1200.2" y="-688.8" font-family="Arial" font-size="14.00" fill="#666666">[text]</text>
+<polygon fill="none" stroke="black" points="1126.27,-645.8 1126.27,-676.6 2117.25,-676.6 2117.25,-645.8 1126.27,-645.8"/>
+<text text-anchor="start" x="1133.27" y="-658" font-family="Arial" font-size="14.00">ia_verifiee_par </text>
+<text text-anchor="start" x="1228.99" y="-658" font-family="Arial" font-size="14.00" fill="#666666">[bigint]</text>
+<polygon fill="none" stroke="black" points="1126.27,-615 1126.27,-645.8 2117.25,-645.8 2117.25,-615 1126.27,-615"/>
+<text text-anchor="start" x="1133.27" y="-627.2" font-family="Arial" font-size="14.00">ia_verifiee_le </text>
+<text text-anchor="start" x="1219.65" y="-627.2" font-family="Arial" font-size="14.00" fill="#666666">[timestamp with time zone]</text>
+<polygon fill="none" stroke="black" stroke-width="3" points="1124.77,-613.5 1124.77,-1340.1 2118.75,-1340.1 2118.75,-613.5 1124.77,-613.5"/>
 </g>
 <!-- phoenix.composant -->
 <g id="node4" class="node">
@@ -142,9 +142,9 @@
 <!-- phoenix.exigence&#45;&gt;phoenix.composant -->
 <g id="edge3" class="edge">
 <title>phoenix.exigence:composant_id&#45;&gt;phoenix.composant:composant_id</title>
-<path fill="none" stroke="black" d="M1111.37,-1246.29C764.98,-1238.72 903.18,-849.61 740.76,-532.8 717.12,-486.7 741.12,-428.2 689.31,-428.2"/>
-<polygon fill="black" stroke="black" points="1111.42,-1246.29 1121.37,-1250.9 1116.76,-1246.35 1121.09,-1246.39 1121.09,-1246.39 1121.09,-1246.39 1116.76,-1246.35 1121.47,-1241.9 1111.42,-1246.29"/>
-<text text-anchor="start" x="695.14" y="-1256.4" font-family="Arial" font-size="10.00">FOREIGN KEY (composant_id, projet_id) REFERENCES composant(composant_id, projet_id)</text>
+<path fill="none" stroke="black" d="M1114.86,-1246.29C767.72,-1238.72 904.12,-849.95 740.76,-532.8 717.03,-486.74 741.12,-428.2 689.31,-428.2"/>
+<polygon fill="black" stroke="black" points="1114.93,-1246.29 1124.88,-1250.9 1120.27,-1246.35 1124.6,-1246.39 1124.6,-1246.39 1124.6,-1246.39 1120.27,-1246.35 1124.98,-1241.9 1114.93,-1246.29"/>
+<text text-anchor="start" x="698.65" y="-1256.4" font-family="Arial" font-size="10.00">FOREIGN KEY (composant_id, projet_id) REFERENCES composant(composant_id, projet_id)</text>
 </g>
 <!-- phoenix.caracteristique -->
 <g id="node5" class="node">
@@ -174,9 +174,9 @@
 <!-- phoenix.exigence&#45;&gt;phoenix.caracteristique -->
 <g id="edge4" class="edge">
 <title>phoenix.exigence:caracteristique&#45;&gt;phoenix.caracteristique:code</title>
-<path fill="none" stroke="black" d="M1111.58,-1184.63C853.91,-1176.05 1083.33,-836.21 1122.76,-568.8 1140.15,-450.85 1290.7,-305 1171.47,-305"/>
-<polygon fill="black" stroke="black" points="1111.42,-1184.63 1121.35,-1189.29 1116.76,-1184.72 1121.09,-1184.79 1121.09,-1184.79 1121.09,-1184.79 1116.76,-1184.72 1121.5,-1180.3 1111.42,-1184.63"/>
-<text text-anchor="start" x="804.67" y="-1194.8" font-family="Arial" font-size="10.00">FOREIGN KEY (caracteristique) REFERENCES caracteristique(code)</text>
+<path fill="none" stroke="black" d="M1115.09,-1184.63C857.49,-1176.06 1089.56,-836.6 1126.27,-568.8 1142.42,-450.95 1290.42,-305 1171.47,-305"/>
+<polygon fill="black" stroke="black" points="1114.93,-1184.63 1124.86,-1189.29 1120.27,-1184.72 1124.6,-1184.79 1124.6,-1184.79 1124.6,-1184.79 1120.27,-1184.72 1125.01,-1180.3 1114.93,-1184.63"/>
+<text text-anchor="start" x="808.18" y="-1194.8" font-family="Arial" font-size="10.00">FOREIGN KEY (caracteristique) REFERENCES caracteristique(code)</text>
 </g>
 <!-- phoenix.unite -->
 <g id="node6" class="node">
@@ -203,9 +203,9 @@
 <!-- phoenix.exigence&#45;&gt;phoenix.unite -->
 <g id="edge5" class="edge">
 <title>phoenix.exigence:unite&#45;&gt;phoenix.unite:code</title>
-<path fill="none" stroke="black" d="M1111.49,-1030.54C919.44,-1020.78 1006.53,-733.8 1122.76,-568.8 1149.96,-530.18 1179.18,-551.02 1222.76,-532.8 1354.36,-477.77 1435.64,-514.53 1512.24,-394.2 1537.21,-354.98 1559.73,-289.6 1513.24,-289.6"/>
-<polygon fill="black" stroke="black" points="1111.43,-1030.54 1121.31,-1035.29 1116.76,-1030.68 1121.09,-1030.78 1121.09,-1030.78 1121.09,-1030.78 1116.76,-1030.68 1121.54,-1026.29 1111.43,-1030.54"/>
-<text text-anchor="start" x="891.36" y="-1040.8" font-family="Arial" font-size="10.00">FOREIGN KEY (unite) REFERENCES unite(code)</text>
+<path fill="none" stroke="black" d="M1115,-1030.54C922.99,-1020.81 1010.99,-734.46 1126.27,-568.8 1152.41,-531.23 1180.63,-550.7 1222.76,-532.8 1354.04,-477.01 1435.64,-514.53 1512.24,-394.2 1537.21,-354.98 1559.73,-289.6 1513.24,-289.6"/>
+<polygon fill="black" stroke="black" points="1114.94,-1030.54 1124.82,-1035.29 1120.27,-1030.68 1124.6,-1030.78 1124.6,-1030.78 1124.6,-1030.78 1120.27,-1030.68 1125.05,-1026.29 1114.94,-1030.54"/>
+<text text-anchor="start" x="894.87" y="-1040.8" font-family="Arial" font-size="10.00">FOREIGN KEY (unite) REFERENCES unite(code)</text>
 </g>
 <!-- phoenix.revision_document -->
 <g id="node7" class="node">
@@ -247,9 +247,9 @@
 <!-- phoenix.exigence&#45;&gt;phoenix.revision_document -->
 <g id="edge6" class="edge">
 <title>phoenix.exigence:source_revision_id&#45;&gt;phoenix.revision_document:revision_id</title>
-<path fill="none" stroke="black" d="M2131.91,-968.9C2297.13,-958.96 2231.96,-703.25 2120.76,-568.8 1975.33,-392.96 1762.74,-646.53 1616.7,-471.2 1586.94,-435.48 1569.21,-366.6 1615.7,-366.6"/>
-<polygon fill="black" stroke="black" points="2132.09,-968.9 2121.96,-964.69 2126.75,-969.05 2122.43,-969.18 2122.43,-969.18 2122.43,-969.18 2126.75,-969.05 2122.22,-973.69 2132.09,-968.9"/>
-<text text-anchor="start" x="2128.76" y="-979.2" font-family="Arial" font-size="10.00">FOREIGN KEY (source_revision_id) REFERENCES revision_document(revision_id)</text>
+<path fill="none" stroke="black" d="M2128.4,-968.9C2293.62,-958.97 2228.36,-703.33 2117.25,-568.8 1972.91,-394.04 1761.65,-645.44 1616.7,-471.2 1586.96,-435.46 1569.21,-366.6 1615.7,-366.6"/>
+<polygon fill="black" stroke="black" points="2128.58,-968.9 2118.45,-964.69 2123.24,-969.05 2118.92,-969.18 2118.92,-969.18 2118.92,-969.18 2123.24,-969.05 2118.71,-973.69 2128.58,-968.9"/>
+<text text-anchor="start" x="2125.25" y="-979.2" font-family="Arial" font-size="10.00">FOREIGN KEY (source_revision_id) REFERENCES revision_document(revision_id)</text>
 </g>
 <!-- phoenix.utilisateur -->
 <g id="node8" class="node">
@@ -298,16 +298,16 @@
 <!-- phoenix.exigence&#45;&gt;phoenix.utilisateur -->
 <g id="edge7" class="edge">
 <title>phoenix.exigence:cree_par&#45;&gt;phoenix.utilisateur:utilisateur_id</title>
-<path fill="none" stroke="black" d="M2131.9,-875.16C2219.3,-844.59 2082.85,-397.4 2186.68,-397.4"/>
-<polygon fill="black" stroke="black" points="2131.96,-875.15 2121.37,-872.3 2126.69,-876 2122.42,-876.69 2122.42,-876.69 2122.42,-876.69 2126.69,-876 2122.81,-881.19 2131.96,-875.15"/>
-<text text-anchor="start" x="2128.76" y="-886.8" font-family="Arial" font-size="10.00">FOREIGN KEY (cree_par) REFERENCES utilisateur(utilisateur_id)</text>
+<path fill="none" stroke="black" d="M2128.41,-875.16C2216.12,-844.59 2082.75,-397.4 2186.68,-397.4"/>
+<polygon fill="black" stroke="black" points="2128.45,-875.15 2117.86,-872.3 2123.18,-876 2118.91,-876.69 2118.91,-876.69 2118.91,-876.69 2123.18,-876 2119.29,-881.19 2128.45,-875.15"/>
+<text text-anchor="start" x="2125.25" y="-886.8" font-family="Arial" font-size="10.00">FOREIGN KEY (cree_par) REFERENCES utilisateur(utilisateur_id)</text>
 </g>
 <!-- phoenix.exigence&#45;&gt;phoenix.utilisateur -->
 <g id="edge8" class="edge">
 <title>phoenix.exigence:ia_verifiee_par&#45;&gt;phoenix.utilisateur:utilisateur_id</title>
-<path fill="none" stroke="black" d="M2131.92,-660.49C2232.08,-645.47 2069.6,-397.4 2186.68,-397.4"/>
-<polygon fill="black" stroke="black" points="2132.07,-660.48 2121.78,-656.69 2126.74,-660.85 2122.42,-661.15 2122.42,-661.15 2122.42,-661.15 2126.74,-660.85 2122.4,-665.67 2132.07,-660.48"/>
-<text text-anchor="start" x="2128.76" y="-671.2" font-family="Arial" font-size="10.00">FOREIGN KEY (ia_verifiee_par) REFERENCES utilisateur(utilisateur_id)</text>
+<path fill="none" stroke="black" d="M2128.45,-660.49C2229.12,-645.47 2069.23,-397.4 2186.68,-397.4"/>
+<polygon fill="black" stroke="black" points="2128.56,-660.48 2118.27,-656.69 2123.23,-660.85 2118.91,-661.15 2118.91,-661.15 2118.91,-661.15 2123.23,-660.85 2118.89,-665.67 2128.56,-660.48"/>
+<text text-anchor="start" x="2125.25" y="-671.2" font-family="Arial" font-size="10.00">FOREIGN KEY (ia_verifiee_par) REFERENCES utilisateur(utilisateur_id)</text>
 </g>
 <!-- phoenix.valeur_offre -->
 <g id="node2" class="node">
@@ -367,7 +367,7 @@
 <!-- phoenix.valeur_offre&#45;&gt;phoenix.exigence -->
 <g id="edge1" class="edge">
 <title>phoenix.valeur_offre:exigence_id&#45;&gt;phoenix.exigence:exigence_id</title>
-<path fill="none" stroke="black" d="M1571.96,-1843.73C1608.36,-1796.91 1592.16,-1453.36 1562.09,-1420.8 1495.63,-1348.84 1189.47,-1456.53 1122.76,-1384.8 1090.19,-1349.78 1073.93,-1277.2 1121.76,-1277.2"/>
+<path fill="none" stroke="black" d="M1571.96,-1843.73C1608.36,-1796.91 1592.15,-1453.37 1562.09,-1420.8 1496.18,-1349.39 1192.43,-1455.98 1126.27,-1384.8 1093.71,-1349.77 1077.44,-1277.2 1125.27,-1277.2"/>
 <polygon fill="black" stroke="black" points="1571.97,-1843.72 1561.08,-1844.96 1567.39,-1846.45 1563.66,-1848.66 1563.66,-1848.66 1563.66,-1848.66 1567.39,-1846.45 1565.67,-1852.7 1571.97,-1843.72"/>
 <text text-anchor="start" x="1570.09" y="-1859" font-family="Arial" font-size="10.00">FOREIGN KEY (exigence_id) REFERENCES exigence(exigence_id)</text>
 </g>
@@ -423,7 +423,7 @@
 <!-- phoenix.ecart&#45;&gt;phoenix.exigence -->
 <g id="edge2" class="edge">
 <title>phoenix.ecart:exigence_id&#45;&gt;phoenix.exigence:exigence_id</title>
-<path fill="none" stroke="black" d="M1655.94,-1816.55C1586.92,-1792.44 1615.8,-1510.54 1666.84,-1451.6 1800.33,-1297.45 1986.76,-1538.51 2120.76,-1384.8 2152.18,-1348.75 2169.58,-1277.2 2121.76,-1277.2"/>
+<path fill="none" stroke="black" d="M1655.94,-1816.55C1586.92,-1792.44 1615.83,-1510.57 1666.84,-1451.6 1799.23,-1298.55 1984.35,-1537.42 2117.25,-1384.8 2148.65,-1348.73 2166.07,-1277.2 2118.25,-1277.2"/>
 <polygon fill="black" stroke="black" points="1655.64,-1816.5 1664.77,-1822.58 1660.91,-1817.38 1665.18,-1818.09 1665.18,-1818.09 1665.18,-1818.09 1660.91,-1817.38 1666.25,-1813.71 1655.64,-1816.5"/>
 <text text-anchor="start" x="1672.84" y="-1828.2" font-family="Arial" font-size="10.00">FOREIGN KEY (exigence_id) REFERENCES exigence(exigence_id)</text>
 </g>

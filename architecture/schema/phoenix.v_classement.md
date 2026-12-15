@@ -82,7 +82,7 @@ CREATE VIEW v_classement AS (
 | [phoenix.version_offre](phoenix.version_offre.md) | 8       | V0, révisions, version finale ; PDF d'origine. US-10, US-12, US-14, US-18            | BASE TABLE |
 | [phoenix.critere](phoenix.critere.md)             | 9       | Grille pondérée (modèle BMI-BID), poids du PM. US-05, US-16                          | BASE TABLE |
 | [phoenix.offre](phoenix.offre.md)                 | 6       | Une offre par fournisseur et par RFQ ; statut à transitions contrôlées. US-10, US-21 | BASE TABLE |
-| [phoenix.organisation](phoenix.organisation.md)   | 8       | Bômi, fournisseurs, client final, EPC. US-01, US-04                                 | BASE TABLE |
+| [phoenix.organisation](phoenix.organisation.md)   | 8       | Bômi, fournisseurs, client final, EPC. US-01, US-04                                  | BASE TABLE |
 | [phoenix.note](phoenix.note.md)                   | 7       | Note 0 à 5 par critère et version, par l'ING. US-16                                  | BASE TABLE |
 | [score](score.md)                                 | 0       |                                                                                      |            |
 
