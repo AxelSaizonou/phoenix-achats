@@ -3,41 +3,323 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 7 0 R >> >> >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 513 >>
+<< /Length 11102 >>
 stream
-BT /F1 11 Tf 50 780 Td 14 TL (TECHNICAL DATASHEET - AERATION TOWER FANS, PACKAGE FAN-01) ' (Bômi Industrie, project E200 \(demonstration, fictitious data\)) ' (Applies to both fans of package FAN-01: F-130A \(cell A\) and the fan of cell B \(client tag to come\).) ' () ' (1. Duty point) ' (Air flow: minimum 42 000 m3/h per fan at duty point.) ' (Static pressure: 0.025 bar at duty point.) ' (Rotational speed: maximum 1 480 rpm.) ' () ' (2. Motor) ' (Rated motor power: 37 kW, 400 V, 50 Hz, IE3 or better.) ' ET
+0.13 g 40 790 515 22 re f 0 g
+1 g
+BT /F2 10 Tf 48 797 Td (Bômi Industrie NV  ·  Projects & Engineering Department) Tj ET
+0 g
+BT /F2 13 Tf 40 772 Td (TECHNICAL DATASHEET  ·  AERATION TOWER FANS) Tj ET
+0.5 w 40 746 515 14 re S
+BT /F2 7.5 Tf 44 750 Td (Document) Tj ET
+BT /F1 8 Tf 120 750 Td (DEMO-E200-DS-FAN-001) Tj ET
+BT /F2 7.5 Tf 360 750 Td (Revision) Tj ET
+BT /F1 8 Tf 450 750 Td (0) Tj ET
+0.5 w 40 732 515 14 re S
+BT /F2 7.5 Tf 44 736 Td (Project) Tj ET
+BT /F1 8 Tf 120 736 Td (E200 · Drinking water station extension) Tj ET
+BT /F2 7.5 Tf 360 736 Td (Date) Tj ET
+BT /F1 8 Tf 450 736 Td (25-11-2026) Tj ET
+0.5 w 40 718 515 14 re S
+BT /F2 7.5 Tf 44 722 Td (Client) Tj ET
+BT /F1 8 Tf 120 722 Td (Port de Vellmar \(fictitious\)) Tj ET
+BT /F2 7.5 Tf 360 722 Td (Status) Tj ET
+BT /F1 8 Tf 450 722 Td (IFC) Tj ET
+0.5 w 40 704 515 14 re S
+BT /F2 7.5 Tf 44 708 Td (Package) Tj ET
+BT /F1 8 Tf 120 708 Td (FAN-01 · Aeration tower fans) Tj ET
+BT /F2 7.5 Tf 360 708 Td (Prepared / checked) Tj ET
+BT /F1 8 Tf 450 708 Td (L. T. / M. G.) Tj ET
+0.82 g 40 677 515 15 re f 0 g
+BT /F2 8 Tf 44 681 Td (No.) Tj ET
+BT /F2 8 Tf 76 681 Td (Parameter) Tj ET
+BT /F2 8 Tf 232 681 Td (Requirement) Tj ET
+BT /F2 8 Tf 424 681 Td (Remark / reference) Tj ET
+0.5 w 40 677 515 15 re S
+0.92 g 40 662 515 15 re f 0 g
+0.5 w 40 662 515 15 re S
+BT /F2 8.5 Tf 44 666 Td (1. General) Tj ET
+BT /F1 8.5 Tf 44 651 Td (1.1) Tj ET
+BT /F1 8.5 Tf 76 651 Td (Service) Tj ET
+BT /F2 8.5 Tf 232 651 Td (Aeration tower fans, drinking water station) Tj ET
+BT /F2 8.5 Tf 232 640.5 Td (E200) Tj ET
+BT /F1 8.5 Tf 424 651 Td () Tj ET
+0.5 w 40 636 515 26 re S
+0.5 w 72 662 m 72 636 l S
+0.5 w 228 662 m 228 636 l S
+0.5 w 420 662 m 420 636 l S
+BT /F1 8.5 Tf 44 625 Td (1.2) Tj ET
+BT /F1 8.5 Tf 76 625 Td (Tags) Tj ET
+BT /F2 8.5 Tf 232 625 Td (F-130A \(cell A\); cell B: client tag to come) Tj ET
+BT /F1 8.5 Tf 424 625 Td (Both fans identical) Tj ET
+0.5 w 40 620.5 515 15.5 re S
+0.5 w 72 636 m 72 620.5 l S
+0.5 w 228 636 m 228 620.5 l S
+0.5 w 420 636 m 420 620.5 l S
+BT /F1 8.5 Tf 44 609.5 Td (1.3) Tj ET
+BT /F1 8.5 Tf 76 609.5 Td (Quantity) Tj ET
+BT /F2 8.5 Tf 232 609.5 Td (2 \(one per cell\)) Tj ET
+BT /F1 8.5 Tf 424 609.5 Td () Tj ET
+0.5 w 40 605 515 15.5 re S
+0.5 w 72 620.5 m 72 605 l S
+0.5 w 228 620.5 m 228 605 l S
+0.5 w 420 620.5 m 420 605 l S
+BT /F1 8.5 Tf 44 594 Td (1.4) Tj ET
+BT /F1 8.5 Tf 76 594 Td (Fan type) Tj ET
+BT /F2 8.5 Tf 232 594 Td (Axial, induced draft, vertical shaft) Tj ET
+BT /F1 8.5 Tf 424 594 Td () Tj ET
+0.5 w 40 589.5 515 15.5 re S
+0.5 w 72 605 m 72 589.5 l S
+0.5 w 228 605 m 228 589.5 l S
+0.5 w 420 605 m 420 589.5 l S
+BT /F1 8.5 Tf 44 578.5 Td (1.5) Tj ET
+BT /F1 8.5 Tf 76 578.5 Td (Drive) Tj ET
+BT /F2 8.5 Tf 232 578.5 Td (Direct drive, motor on fan shaft) Tj ET
+BT /F1 8.5 Tf 424 578.5 Td (No gearbox, no belts) Tj ET
+0.5 w 40 574 515 15.5 re S
+0.5 w 72 589.5 m 72 574 l S
+0.5 w 228 589.5 m 228 574 l S
+0.5 w 420 589.5 m 420 574 l S
+BT /F1 8.5 Tf 44 563 Td (1.6) Tj ET
+BT /F1 8.5 Tf 76 563 Td (Handled medium) Tj ET
+BT /F2 8.5 Tf 232 563 Td (Humid air, saturated, 5 to 35 °C) Tj ET
+BT /F1 8.5 Tf 424 563 Td () Tj ET
+0.5 w 40 558.5 515 15.5 re S
+0.5 w 72 574 m 72 558.5 l S
+0.5 w 228 574 m 228 558.5 l S
+0.5 w 420 574 m 420 558.5 l S
+BT /F1 8.5 Tf 44 547.5 Td (1.7) Tj ET
+BT /F1 8.5 Tf 76 547.5 Td (Location) Tj ET
+BT /F2 8.5 Tf 232 547.5 Td (Outdoor, on tower deck) Tj ET
+BT /F1 8.5 Tf 424 547.5 Td () Tj ET
+0.5 w 40 543 515 15.5 re S
+0.5 w 72 558.5 m 72 543 l S
+0.5 w 228 558.5 m 228 543 l S
+0.5 w 420 558.5 m 420 543 l S
+0.92 g 40 528 515 15 re f 0 g
+0.5 w 40 528 515 15 re S
+BT /F2 8.5 Tf 44 532 Td (2. Duty point) Tj ET
+BT /F1 8.5 Tf 44 517 Td (2.1) Tj ET
+BT /F1 8.5 Tf 76 517 Td (Air flow) Tj ET
+BT /F2 8.5 Tf 232 517 Td (Minimum 42 000 m3/h per fan) Tj ET
+BT /F1 8.5 Tf 424 517 Td (At duty point) Tj ET
+0.5 w 40 512.5 515 15.5 re S
+0.5 w 72 528 m 72 512.5 l S
+0.5 w 228 528 m 228 512.5 l S
+0.5 w 420 528 m 420 512.5 l S
+BT /F1 8.5 Tf 44 501.5 Td (2.2) Tj ET
+BT /F1 8.5 Tf 76 501.5 Td (Static pressure) Tj ET
+BT /F2 8.5 Tf 232 501.5 Td (0.025 bar) Tj ET
+BT /F1 8.5 Tf 424 501.5 Td (At duty point) Tj ET
+0.5 w 40 497 515 15.5 re S
+0.5 w 72 512.5 m 72 497 l S
+0.5 w 228 512.5 m 228 497 l S
+0.5 w 420 512.5 m 420 497 l S
+BT /F1 8.5 Tf 44 486 Td (2.3) Tj ET
+BT /F1 8.5 Tf 76 486 Td (Rotational speed) Tj ET
+BT /F2 8.5 Tf 232 486 Td (Maximum 1 480 rpm) Tj ET
+BT /F1 8.5 Tf 424 486 Td () Tj ET
+0.5 w 40 481.5 515 15.5 re S
+0.5 w 72 497 m 72 481.5 l S
+0.5 w 228 497 m 228 481.5 l S
+0.5 w 420 497 m 420 481.5 l S
+BT /F1 8.5 Tf 44 470.5 Td (2.4) Tj ET
+BT /F1 8.5 Tf 76 470.5 Td (Air density) Tj ET
+BT /F2 8.5 Tf 232 470.5 Td (1.18 kg/m3) Tj ET
+BT /F1 8.5 Tf 424 470.5 Td (For selection) Tj ET
+0.5 w 40 466 515 15.5 re S
+0.5 w 72 481.5 m 72 466 l S
+0.5 w 228 481.5 m 228 466 l S
+0.5 w 420 481.5 m 420 466 l S
+BT /F1 8.5 Tf 44 455 Td (2.5) Tj ET
+BT /F1 8.5 Tf 76 455 Td (Control) Tj ET
+BT /F2 8.5 Tf 232 455 Td (Fixed speed, start/stop from control room) Tj ET
+BT /F1 8.5 Tf 424 455 Td () Tj ET
+0.5 w 40 450.5 515 15.5 re S
+0.5 w 72 466 m 72 450.5 l S
+0.5 w 228 466 m 228 450.5 l S
+0.5 w 420 466 m 420 450.5 l S
+0.92 g 40 435.5 515 15 re f 0 g
+0.5 w 40 435.5 515 15 re S
+BT /F2 8.5 Tf 44 439.5 Td (3. Motor) Tj ET
+BT /F1 8.5 Tf 44 424.5 Td (3.1) Tj ET
+BT /F1 8.5 Tf 76 424.5 Td (Rated motor power) Tj ET
+BT /F2 8.5 Tf 232 424.5 Td (37 kW) Tj ET
+BT /F1 8.5 Tf 424 424.5 Td () Tj ET
+0.5 w 40 420 515 15.5 re S
+0.5 w 72 435.5 m 72 420 l S
+0.5 w 228 435.5 m 228 420 l S
+0.5 w 420 435.5 m 420 420 l S
+BT /F1 8.5 Tf 44 409 Td (3.2) Tj ET
+BT /F1 8.5 Tf 76 409 Td (Power supply) Tj ET
+BT /F2 8.5 Tf 232 409 Td (400 V, 50 Hz, 3 phases) Tj ET
+BT /F1 8.5 Tf 424 409 Td (TN-S network) Tj ET
+0.5 w 40 404.5 515 15.5 re S
+0.5 w 72 420 m 72 404.5 l S
+0.5 w 228 420 m 228 404.5 l S
+0.5 w 420 420 m 420 404.5 l S
+BT /F1 8.5 Tf 44 393.5 Td (3.3) Tj ET
+BT /F1 8.5 Tf 76 393.5 Td (Efficiency class) Tj ET
+BT /F2 8.5 Tf 232 393.5 Td (IE3 or better) Tj ET
+BT /F1 8.5 Tf 424 393.5 Td (IEC 60034-30-1) Tj ET
+0.5 w 40 389 515 15.5 re S
+0.5 w 72 404.5 m 72 389 l S
+0.5 w 228 404.5 m 228 389 l S
+0.5 w 420 404.5 m 420 389 l S
+BT /F1 8.5 Tf 44 378 Td (3.4) Tj ET
+BT /F1 8.5 Tf 76 378 Td (Degree of protection) Tj ET
+BT /F2 8.5 Tf 232 378 Td (IP55 minimum) Tj ET
+BT /F1 8.5 Tf 424 378 Td (IEC 60034-5) Tj ET
+0.5 w 40 373.5 515 15.5 re S
+0.5 w 72 389 m 72 373.5 l S
+0.5 w 228 389 m 228 373.5 l S
+0.5 w 420 389 m 420 373.5 l S
+BT /F1 8.5 Tf 44 362.5 Td (3.5) Tj ET
+BT /F1 8.5 Tf 76 362.5 Td (Insulation class) Tj ET
+BT /F2 8.5 Tf 232 362.5 Td (F, temperature rise B) Tj ET
+BT /F1 8.5 Tf 424 362.5 Td () Tj ET
+0.5 w 40 358 515 15.5 re S
+0.5 w 72 373.5 m 72 358 l S
+0.5 w 228 373.5 m 228 358 l S
+0.5 w 420 373.5 m 420 358 l S
+BT /F1 8.5 Tf 44 347 Td (3.6) Tj ET
+BT /F1 8.5 Tf 76 347 Td (Thermal protection) Tj ET
+BT /F2 8.5 Tf 232 347 Td (3 PTC thermistors in winding) Tj ET
+BT /F1 8.5 Tf 424 347 Td () Tj ET
+0.5 w 40 342.5 515 15.5 re S
+0.5 w 72 358 m 72 342.5 l S
+0.5 w 228 358 m 228 342.5 l S
+0.5 w 420 358 m 420 342.5 l S
+0.92 g 40 327.5 515 15 re f 0 g
+0.5 w 40 327.5 515 15 re S
+BT /F2 8.5 Tf 44 331.5 Td (4. Environment and finish) Tj ET
+BT /F1 8.5 Tf 44 316.5 Td (4.1) Tj ET
+BT /F1 8.5 Tf 76 316.5 Td (Sound pressure level at 1 m) Tj ET
+BT /F2 8.5 Tf 232 316.5 Td (Maximum 82 dB\(A\)) Tj ET
+BT /F1 8.5 Tf 424 316.5 Td (Free field) Tj ET
+0.5 w 40 312 515 15.5 re S
+0.5 w 72 327.5 m 72 312 l S
+0.5 w 228 327.5 m 228 312 l S
+0.5 w 420 327.5 m 420 312 l S
+BT /F1 8.5 Tf 44 301 Td (4.2) Tj ET
+BT /F1 8.5 Tf 76 301 Td (Coating system \(ISO 12944\)) Tj ET
+BT /F2 8.5 Tf 232 301 Td (C4) Tj ET
+BT /F1 8.5 Tf 424 301 Td (Durability H) Tj ET
+0.5 w 40 296.5 515 15.5 re S
+0.5 w 72 312 m 72 296.5 l S
+0.5 w 228 312 m 228 296.5 l S
+0.5 w 420 312 m 420 296.5 l S
+BT /F1 8.5 Tf 44 285.5 Td (4.3) Tj ET
+BT /F1 8.5 Tf 76 285.5 Td (Colour) Tj ET
+BT /F2 8.5 Tf 232 285.5 Td (RAL 6011) Tj ET
+BT /F1 8.5 Tf 424 285.5 Td () Tj ET
+0.5 w 40 281 515 15.5 re S
+0.5 w 72 296.5 m 72 281 l S
+0.5 w 228 296.5 m 228 281 l S
+0.5 w 420 296.5 m 420 281 l S
+0.92 g 40 266 515 15 re f 0 g
+0.5 w 40 266 515 15 re S
+BT /F2 8.5 Tf 44 270 Td (5. Mechanical) Tj ET
+BT /F1 8.5 Tf 44 255 Td (5.1) Tj ET
+BT /F1 8.5 Tf 76 255 Td (Total mass of fan and motor) Tj ET
+BT /F2 8.5 Tf 232 255 Td (Maximum 1 250 kg) Tj ET
+BT /F1 8.5 Tf 424 255 Td (For structure check) Tj ET
+0.5 w 40 250.5 515 15.5 re S
+0.5 w 72 266 m 72 250.5 l S
+0.5 w 228 266 m 228 250.5 l S
+0.5 w 420 266 m 420 250.5 l S
+BT /F1 8.5 Tf 44 239.5 Td (5.2) Tj ET
+BT /F1 8.5 Tf 76 239.5 Td (Impeller) Tj ET
+BT /F2 8.5 Tf 232 239.5 Td (Aluminium blades, pitch adjustable at) Tj ET
+BT /F2 8.5 Tf 232 229 Td (standstill) Tj ET
+BT /F1 8.5 Tf 424 239.5 Td () Tj ET
+0.5 w 40 224.5 515 26 re S
+0.5 w 72 250.5 m 72 224.5 l S
+0.5 w 228 250.5 m 228 224.5 l S
+0.5 w 420 250.5 m 420 224.5 l S
+BT /F1 8.5 Tf 44 213.5 Td (5.3) Tj ET
+BT /F1 8.5 Tf 76 213.5 Td (Balancing) Tj ET
+BT /F2 8.5 Tf 232 213.5 Td (ISO 21940-11, grade G 6.3) Tj ET
+BT /F1 8.5 Tf 424 213.5 Td () Tj ET
+0.5 w 40 209 515 15.5 re S
+0.5 w 72 224.5 m 72 209 l S
+0.5 w 228 224.5 m 228 209 l S
+0.5 w 420 224.5 m 420 209 l S
+BT /F1 8.5 Tf 44 198 Td (5.4) Tj ET
+BT /F1 8.5 Tf 76 198 Td (Vibration) Tj ET
+BT /F2 8.5 Tf 232 198 Td (ISO 14694, category BV-3) Tj ET
+BT /F1 8.5 Tf 424 198 Td () Tj ET
+0.5 w 40 193.5 515 15.5 re S
+0.5 w 72 209 m 72 193.5 l S
+0.5 w 228 209 m 228 193.5 l S
+0.5 w 420 209 m 420 193.5 l S
+BT /F1 8.5 Tf 44 182.5 Td (5.5) Tj ET
+BT /F1 8.5 Tf 76 182.5 Td (Bearing life) Tj ET
+BT /F2 8.5 Tf 232 182.5 Td (L10h of at least 50 000 h) Tj ET
+BT /F1 8.5 Tf 424 182.5 Td () Tj ET
+0.5 w 40 178 515 15.5 re S
+0.5 w 72 193.5 m 72 178 l S
+0.5 w 228 193.5 m 228 178 l S
+0.5 w 420 193.5 m 420 178 l S
+0.92 g 40 163 515 15 re f 0 g
+0.5 w 40 163 515 15 re S
+BT /F2 8.5 Tf 44 167 Td (6. Tests, documents and delivery) Tj ET
+BT /F1 8.5 Tf 44 152 Td (6.1) Tj ET
+BT /F1 8.5 Tf 76 152 Td (Performance) Tj ET
+BT /F2 8.5 Tf 232 152 Td (ISO 5801 test report or type test) Tj ET
+BT /F2 8.5 Tf 232 141.5 Td (certificate) Tj ET
+BT /F1 8.5 Tf 424 152 Td () Tj ET
+0.5 w 40 137 515 26 re S
+0.5 w 72 163 m 72 137 l S
+0.5 w 228 163 m 228 137 l S
+0.5 w 420 163 m 420 137 l S
+BT /F1 8.5 Tf 44 126 Td (6.2) Tj ET
+BT /F1 8.5 Tf 76 126 Td (Documents) Tj ET
+BT /F2 8.5 Tf 232 126 Td (See the RFQ letter) Tj ET
+BT /F1 8.5 Tf 424 126 Td () Tj ET
+0.5 w 40 121.5 515 15.5 re S
+0.5 w 72 137 m 72 121.5 l S
+0.5 w 228 137 m 228 121.5 l S
+0.5 w 420 137 m 420 121.5 l S
+BT /F1 8.5 Tf 44 110.5 Td (6.3) Tj ET
+BT /F1 8.5 Tf 76 110.5 Td (Delivery) Tj ET
+BT /F2 8.5 Tf 232 110.5 Td (DDP Antwerpen) Tj ET
+BT /F1 8.5 Tf 424 110.5 Td (Incoterms 2020) Tj ET
+0.5 w 40 106 515 15.5 re S
+0.5 w 72 121.5 m 72 106 l S
+0.5 w 228 121.5 m 228 106 l S
+0.5 w 420 121.5 m 420 106 l S
+BT /F2 9 Tf 40 90 Td (Notes) Tj ET
+BT /F1 7.5 Tf 40 78 Td (1. Values are the minimum requirements of Bômi Industrie NV; the bidder confirms each value or states the deviation.) Tj ET
+BT /F1 7.5 Tf 40 66 Td (2. Fictitious document, created for the demonstration of the Phoenix procurement application.) Tj ET
+0.4 w 40 50 m 555 50 l S
+BT /F1 7 Tf 40 38 Td (DEMO-E200-DS-FAN-001 rev. 0  ·  fictitious document) Tj ET
+BT /F1 7 Tf 503 38 Td (Page 1 / 1) Tj ET
 endstream
 endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 7 0 R >> >> >>
-endobj
-6 0 obj
-<< /Length 300 >>
-stream
-BT /F1 11 Tf 50 780 Td 14 TL (3. Environment and finish) ' (Sound pressure level at 1 m: maximum 82 dB\(A\).) ' (Coating system according to ISO 12944: C4.) ' () ' (4. Mechanical) ' (Total mass of fan and motor: maximum 1 250 kg.) ' () ' (Delivery: DDP Antwerpen. Documents: see the RFQ letter.) ' ET
-endstream
-endobj
-7 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
 xref
-0 8
+0 7
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000121 00000 n 
-0000000247 00000 n 
-0000000811 00000 n 
-0000000937 00000 n 
-0000001288 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000011406 00000 n 
+0000011503 00000 n 
 trailer
-<< /Size 8 /Root 1 0 R >>
+<< /Size 7 /Root 1 0 R >>
 startxref
-1385
+11605
 %%EOF

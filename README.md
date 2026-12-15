@@ -99,7 +99,9 @@ La CI (`.github/workflows/ci.yml`) rejoue les règles de la base, les tests de l
 | `archive/database/` | Base v1.12, point de départ du test des migrations (une ancienne base doit arriver au même schéma qu'une base neuve) |
 | `DESIGN.md` | Guide de design des portails |
 
-Les réponses d'IA enregistrées pour la proposition d'exigences (`presentation/demo/jeux-ia/rejeu/rfq/`) datent d'avant l'anonymisation et ne sont plus retrouvées par le mode rejeu ; celles de la lecture des offres le sont.
+Les documents de démonstration (RFQ, offres, offre scannée, fiches techniques, listes Excel, procédure Word) sont construits comme de vrais documents d'achat et d'ingénierie : cartouche, révisions, spécification numérotée, bordereau de prix, options, planning, écarts déclarés. Tout y est inventé et chaque page porte la mention « document fictif ». Ils sont produits par des scripts (`presentation/demo/jeux-ia/generer.mjs`, `generer_fichiers_demo.py`, `edition-en-ligne/generer.py`, `backend/scripts/demo-datasheet-e200.mjs`) ; les réponses attendues (`attendu.json`) sont exactes par construction.
+
+Les réponses d'IA enregistrées (`presentation/demo/jeux-ia/rejeu/`) datent des versions précédentes de ces documents : le mode rejeu les retrouve par l'empreinte du PDF, il ne les retrouve donc plus. Pour les refaire : `services/traitement/comparer_ia.py --ia --enregistrer` avec un modèle assez rapide (moins de 5 minutes par offre, la limite du service).
 
 ## Équipe
 

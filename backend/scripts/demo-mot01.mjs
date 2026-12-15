@@ -34,7 +34,7 @@
 // DEMO_ARRET=analyse : seul le projet H300 est créé, arrêté après le classement (vidéo, C38).
 import { appel, connexion, formulaire, pdf, traitement, xlsx } from '../test/outils.mjs';
 import { CW500, DOSSIER, SECRET, lotsCW500 } from './demo-cw500.mjs';
-import { DATASHEET_FAN01 } from './demo-datasheet-e200.mjs';
+import { datasheetFan01 } from './demo-datasheet-e200.mjs';
 
 if (process.env.PHOENIX_ENV !== 'DEV') {
   console.error('Refusé : jeu de démonstration réservé au développement (PHOENIX_ENV=DEV).');
@@ -478,11 +478,12 @@ for (const [i, c] of AUTRES.entries()) {
     const fb = await appel('POST', `/interne/packages/${fan.package_id}/composants`, e.ing, { designation: 'Ventilateur d’aération, cellule B (tag client à venir)', type_composant: 'VENTILATEUR' });
     // v1.41 · E-172, usage 2 : datasheet de Bômi en PDF, liée aux deux ventilateurs, pas encore lue. En démonstration :
     // Exigences > « Importer de la datasheet » > « Lire les exigences » ; l'IA propose, l'ingénieur vérifie une à une.
-    // Texte fixe : la réponse enregistrée de l'IA (IA_MODE=rejeu) est retrouvée par l'empreinte de la demande.
+    // PDF fixe à l'octet près : une réponse de l'IA enregistrée sur ce texte (IA_MODE=rejeu) serait retrouvée par l'empreinte
+    // de la demande (celles d'avant le 16/12 ne le sont plus, voir le README).
     await appel('POST', `/interne/projets/${e.projet.projet_id}/documents`, e.ing, formulaire(
       { titre: 'Datasheet ventilateurs de la tour d’aération (PDF)', famille: 'DS', package_id: fan.package_id, indice_revision: '0', statut_doc: 'IFC',
         composant_ids: `${fa.composant_id},${fb.composant_id}` },
-      { nom: 'DEMO-E200-DS-FAN-001_Datasheet_ventilateurs.pdf', contenu: pdf(DATASHEET_FAN01) },
+      { nom: 'DEMO-E200-DS-FAN-001_Datasheet_ventilateurs.pdf', contenu: datasheetFan01() },
     ));
     resume.push(`${e.projet.code_projet} · E200 · ${fan.code_package} : package en préparation, sans RFQ ; datasheet PDF à lire par l'IA`);
   }

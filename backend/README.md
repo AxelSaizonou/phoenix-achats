@@ -60,7 +60,7 @@ Scripts Node.js du développement : préparer l'environnement, remplir la base d
 | `migrations.mjs` | Logique des migrations : fichiers numérotés, empreintes, inscription dans la base. Utilisé par `migrer-base.mjs` et les tests. |
 | `demo-mot01.mjs` | Jeu de démonstration : un projet par étape du processus d'achat, sur des données entièrement fictives. |
 | `demo-cw500.mjs` | Projet de démonstration complet CW500 (six packages à des étapes différentes), anonymisé. |
-| `demo-datasheet-e200.mjs` | Texte de la datasheet PDF fictive du projet E200, lue par l'IA en démonstration ; lancé seul, il écrit le PDF. |
+| `demo-datasheet-e200.mjs` | Datasheet PDF fictive des ventilateurs du projet E200 (cartouche, tableau par sections), lue par l'IA en démonstration ; lancé seul, il écrit le PDF. |
 | `dater-demo-dev.mjs` | Recale les dates du jeu de démonstration sur un calendrier de projet réaliste (développement uniquement). |
 
 ### Commandes
