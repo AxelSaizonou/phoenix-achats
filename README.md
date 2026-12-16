@@ -1,10 +1,52 @@
-# Phoenix : application d'achats sur mesure
+# Phoenix : l'outil d'achats d'une entreprise d'ingénierie
 
-> **In short (English).** Phoenix is a custom procurement application for an industrial engineering company: it brings the whole path of a component, from the request for quotation (RFQ) to the purchase order, into one secure tool, with a separate portal for suppliers. Stack: PostgreSQL 16 that enforces its own access rules (591 tested rules, row-level security, one database role per API), two NestJS APIs physically separated (employees and suppliers), two React portals, and a Python service that scans files and reads supplier offers (with an optional EU-hosted AI that suggests, never decides). Built in a team from September to December 2026; the client and all data in this repository are fictitious.
+**Phoenix est une application web qui aide une entreprise d'ingénierie à acheter les composants de ses installations** : demander un prix à plusieurs fournisseurs, recevoir leurs offres, les comparer, choisir et commander, sans perdre une seule décision en route.
 
-## En une phrase
+Un exemple concret. Bômi Industrie (entreprise fictive) construit une tour de refroidissement pour une raffinerie. Il lui faut un moteur de 30 kW. L'ingénieur prépare la demande de prix (la « RFQ ») avec la fiche technique, l'envoie à trois fournisseurs, reçoit trois offres en PDF, vérifie que chacune respecte la fiche (puissance, rendement IE3, protection IP66...), compare les prix et les délais, puis le chef de projet valide le choix et la commande part. Cinq ans plus tard, le service après-vente doit retrouver qui a fourni ce moteur et avec quels documents.
 
-Phoenix est une application d'achats sur mesure : elle réunit dans un seul outil tout le chemin d'un composant, de la demande de prix au fournisseur jusqu'à la commande, pour comparer les offres plus vite et garder la trace de chaque décision.
+Aujourd'hui, ce chemin passe souvent par le courriel, Excel et des dossiers partagés. Phoenix le réunit dans un seul outil, avec deux portails :
+
+| Portail | Pour qui | Ce qu'on y fait |
+|---|---|---|
+| Employés | ingénieur, chef de projet, service après-vente, administrateur | préparer la RFQ, lire et comparer les offres, décider, commander, retrouver un dossier |
+| Fournisseurs | les commerciaux des fournisseurs invités | voir les RFQ qui les concernent, déposer une offre, échanger, envoyer les documents finaux |
+
+![Comparaison de trois offres de pompes : score, prix, délai, conformité](presentation/captures/4-comparaison.png)
+
+**Ce que l'outil fait à la place des humains, et ce qu'il ne fait pas.** Il lit les offres PDF et pré-remplit le tableau de comparaison ; il calcule un classement selon des critères pondérés. L'ingénieur valide chaque valeur lue et la décision reste humaine : l'outil propose, il ne choisit jamais.
+
+> **In English.** Phoenix is a web application for an engineering company's component purchasing: request for quotation, supplier offers, comparison, decision and purchase order in one tool, with a separate supplier portal. Built in a team (Sept.–Dec. 2026) for a real industrial client; the client and all data shown here are fictitious. Stack: PostgreSQL 16 enforcing its own access rules (591 tested rules, row-level security), two separately deployed NestJS APIs, two React portals, a Python service for antivirus scanning and offer extraction.
+
+## Visite guidée
+
+Les écrans viennent de l'application en fonctionnement, avec ses projets de démonstration. Personnes, entreprises et données sont inventées.
+
+**1. La vue d'ensemble.** L'ingénieur voit tous ses achats rangés par étape, de la préparation à la commande, et ce qui attend une action de sa part.
+
+![Vue d'ensemble : les achats rangés par étape](presentation/captures/1-vue-ensemble.png)
+
+**2. Le dossier de consultation.** Il réunit les pièces envoyées aux fournisseurs et celles qu'on leur demande. Seules les versions en vigueur y entrent.
+
+![Dossier d'une consultation : pièces envoyées et pièces demandées](presentation/captures/2-dossier-rfq.png)
+
+**3. Le portail fournisseur.** Chaque fournisseur ne voit que les consultations où il est invité. Il y dépose son offre et échange avec l'acheteur.
+
+![Portail fournisseur : les consultations d'un fournisseur](presentation/captures/3-portail-fournisseur.png)
+
+**4. La comparaison** est l'écran montré en haut de cette page : les offres sont notées sur les mêmes critères pondérés, avec le prix, le délai et la conformité technique.
+
+**5. La décision.** L'ingénieur propose, le chef de projet valide ; la commande ne part qu'ensuite.
+
+![Circuit de décision d'une consultation](presentation/captures/5-decision.png)
+
+## Les preuves
+
+| Ce que le projet affirme | Où le vérifier sans rien installer |
+|---|---|
+| Les tests passent | [Exécutions de la CI](https://github.com/AxelSaizonou/phoenix-achats/actions/workflows/ci.yml) : règles de la base, API, portails dans un vrai navigateur, sécurité, migrations, recherche de secrets |
+| La base porte 591 règles testées | [Tests des règles](database/Phoenix_BDD_Tests_v1.41.sql) et [schéma documenté](architecture/schema/README.md) |
+| Les documents traités ressemblent à ceux du métier | [Une demande de prix](presentation/demo/jeux-ia/JEU-01/RFQ-NHR-MOT-01.pdf), [une offre reçue](presentation/demo/jeux-ia/JEU-01/Offre_Nordwind_JEU-01.pdf), [une offre scannée](presentation/demo/jeux-ia/JEU-04/Offre_Elmotec_JEU-04_scan.pdf), [une fiche technique](presentation/demo/DEMO-E200-DS-FAN-001_Datasheet_ventilateurs.pdf) |
+| La lecture automatique des offres est mesurée | 91 champs sur 98 lus correctement sur les offres de test, sans IA ; les 7 manquants sont ceux de l'offre scannée |
 
 ## Le contexte
 
@@ -53,38 +95,6 @@ flowchart LR
 
 La base décide : une règle d'accès s'écrit d'abord dans PostgreSQL (fonction, déclencheur, sécurité au niveau des lignes), l'API applique sa réponse. Les routes internes n'existent pas dans l'API fournisseur. Le déploiement cible était Azure (Container Apps, PostgreSQL Flexible Server, Front Door) ; l'infrastructure réelle n'est pas publiée ici.
 
-## Lancer la démonstration
-
-Il faut Node.js 24 et Docker Desktop.
-
-```powershell
-npm install
-npm run preparer-env -w backend          # crée .env avec des secrets tirés au hasard
-docker compose up -d database            # installe la base au premier lancement
-npm run comptes-connexion -w backend     # comptes que les API utilisent pour parler à la base
-npm run amorcer -w backend               # utilisateurs fictifs
-docker compose up -d --build             # six services
-```
-
-| Portail | Adresse |
-|---|---|
-| Employés (ingénieur, PM, SAV, administrateur) | http://localhost:5174 |
-| Fournisseurs | http://localhost:5173 |
-| Documentation des API | http://localhost:3001/api/docs (interne), http://localhost:3000/api/docs (fournisseur) |
-
-En développement, la connexion est simulée : choisir un compte dans la liste. Pour des projets de démonstration complets : `npm run reinstaller-base -w backend -- --confirmer` (efface les données locales).
-
-## Vérifier
-
-```powershell
-npm run typecheck
-npm run build
-docker compose exec database psql -U postgres -d phoenix -f /database/Phoenix_BDD_Tests_v1.41.sql   # sur une base vide
-npm test -w backend                      # base et API démarrées
-```
-
-La CI (`.github/workflows/ci.yml`) rejoue les règles de la base, les tests de l'API et des portails, la sécurité de l'API, les migrations et une recherche de secrets. `scripts/ci-locale.sh` la rejoue dans un conteneur jetable.
-
 ## Carte du dépôt
 
 | Dossier | Rôle |
@@ -95,6 +105,7 @@ La CI (`.github/workflows/ci.yml`) rejoue les règles de la base, les tests de l
 | `services/traitement/` | Service Python : antivirus, extraction des offres, IA facultative |
 | `architecture/schema/` | Documentation du schéma, générée par tbls |
 | `presentation/demo/` | Jeux de démonstration fictifs : RFQ, offres, datasheets, réponses d'IA enregistrées |
+| `presentation/captures/` | Captures d'écran de ce README |
 | `scripts/` | CI locale, test des migrations, installation de test, test de charge |
 | `archive/database/` | Base v1.12, point de départ du test des migrations (une ancienne base doit arriver au même schéma qu'une base neuve) |
 | `DESIGN.md` | Guide de design des portails |
@@ -115,4 +126,4 @@ Projet mené en équipe, de septembre à décembre 2026, pour un client industri
 
 ## Droits
 
-Tous droits réservés. Ce dépôt est publié pour consultation ; aucune licence de réutilisation n'est accordée (voir `LICENSE`).
+Tous droits réservés. Ce dépôt est publié pour être lu : aucune licence n'est accordée pour copier, installer, modifier ou réutiliser le code (voir `LICENSE`). Pour une démonstration ou une question, contactez Axel Saizonou sur LinkedIn ou ouvrez une [issue](https://github.com/AxelSaizonou/phoenix-achats/issues).

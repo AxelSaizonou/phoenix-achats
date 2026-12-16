@@ -11,11 +11,11 @@ const t = {};
 const etat = {};
 
 test('0. Connexion des comptes fictifs et projet d’essai', async () => {
-  t.adm = await connexion('Freddie Mercury');
-  t.pm = await connexion('Michael Jackson');
-  t.pm2 = await connexion('Dua Lipa');
-  t.ing = await connexion('Maître Gims');
-  t.sav = await connexion('Cheb Khaled');
+  t.adm = await connexion('Frank Mertens');
+  t.pm = await connexion('Marie Jansen');
+  t.pm2 = await connexion('Delphine Lambert');
+  t.ing = await connexion('Marc Gérin');
+  t.sav = await connexion('Karim Haddad');
   const p = await appel('POST', '/interne/projets', t.pm, { nom: `Projet corrections 04/11 ${Date.now().toString(36)}` });
   etat.projet = p.projet_id;
   etat.nom = p.nom;
@@ -28,13 +28,13 @@ test('A1 · E-109 : le PM affecte et retire les ingénieurs et le SAV de son pro
   assert.ok(eq.membres[0].moi && eq.membres[0].role_code === 'PM');
   assert.ok(eq.affectables.every((a) => a.role_defaut !== 'ADM' && a.email === undefined), 'ni ADM ni e-mail dans la liste des affectables');
   const id = (n) => eq.affectables.find((a) => a.nom === n).utilisateur_id;
-  etat.ing = id('Maître Gims');
-  etat.sav = id('Cheb Khaled');
+  etat.ing = id('Marc Gérin');
+  etat.sav = id('Karim Haddad');
   assert.equal((await refus('GET', `/interne/projets/${etat.projet}`, t.ing)).statut, 403, 'ING non affecté : 403');
   await appel('POST', `/interne/projets/${etat.projet}/equipe`, t.pm, { utilisateur_id: etat.ing, role_code: 'ING' });
   await appel('POST', `/interne/projets/${etat.projet}/equipe`, t.pm, { utilisateur_id: etat.sav, role_code: 'SAV' });
   assert.equal((await appel('GET', `/interne/projets/${etat.projet}`, t.ing)).mon_role, 'ING', 'ING affecté par le PM : accès au projet');
-  assert.equal((await refus('POST', `/interne/projets/${etat.projet}/equipe`, t.pm, { utilisateur_id: id('Dua Lipa'), role_code: 'PM' })).statut, 400,
+  assert.equal((await refus('POST', `/interne/projets/${etat.projet}/equipe`, t.pm, { utilisateur_id: id('Delphine Lambert'), role_code: 'PM' })).statut, 400,
     'un autre PM : refusé (réservé à l’ADM)');
   assert.equal((await refus('GET', `/interne/projets/${etat.projet}/equipe`, t.ing)).statut, 403, 'l’ING ne gère pas l’équipe');
   assert.equal((await refus('GET', `/interne/projets/${etat.projet}/equipe`, t.pm2)).statut, 403, 'un PM d’un autre projet non plus');
@@ -50,7 +50,7 @@ test('A1 · E-109 : le PM affecte et retire les ingénieurs et le SAV de son pro
 test('E-116 : l’ADM supplée le PM absent, il affecte un ingénieur et remplace un PM', async () => {
   const eq = await appel('GET', `/interne/projets/${etat.projet}/equipe`, t.pm);
   const id = (n) => eq.affectables.find((a) => a.nom === n).utilisateur_id;
-  const jordan = id('Dua Lipa');
+  const jordan = id('Delphine Lambert');
   await appel('POST', `/interne/admin/projets/${etat.projet}/affectations`, t.adm, { utilisateur_id: jordan, role_code: 'PM' });
   assert.equal((await appel('GET', `/interne/projets/${etat.projet}`, t.pm2)).mon_role, 'PM', 'un second PM affecté par l’ADM accède au projet');
   await appel('PATCH', `/interne/admin/projets/${etat.projet}/affectations/${jordan}`, t.adm, { actif: false });
@@ -169,8 +169,8 @@ test('v1.28 · E-155 : commentaire sur une révision, réponse, correction par l
   const p = await appel('POST', '/interne/projets', t.pm, { nom: `Projet commentaires ${Date.now().toString(36)}` });
   const eq = await appel('GET', `/interne/projets/${p.projet_id}/equipe`, t.pm);
   const id = (n) => eq.affectables.find((a) => a.nom === n).utilisateur_id;
-  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Maître Gims'), role_code: 'ING' });
-  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Cheb Khaled'), role_code: 'SAV' });
+  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Marc Gérin'), role_code: 'ING' });
+  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Karim Haddad'), role_code: 'SAV' });
   const doc = await appel('POST', `/interne/projets/${p.projet_id}/documents`, t.ing,
     formulaire({ titre: 'Datasheet commentée', famille: 'DS', indice_revision: 'A' }, { nom: 'DS_A.xlsx', contenu: xlsx('Datasheet A') }));
   const url = `/interne/documents/${doc.document_id}/commentaires`;
@@ -213,8 +213,8 @@ test('27/11 · Révision corrigée déposée depuis un commentaire : révision, 
   const p = await appel('POST', '/interne/projets', t.pm, { nom: `Projet révision corrigée ${Date.now().toString(36)}` });
   const eq = await appel('GET', `/interne/projets/${p.projet_id}/equipe`, t.pm);
   const id = (n) => eq.affectables.find((a) => a.nom === n).utilisateur_id;
-  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Maître Gims'), role_code: 'ING' });
-  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Cheb Khaled'), role_code: 'SAV' });
+  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Marc Gérin'), role_code: 'ING' });
+  await appel('POST', `/interne/projets/${p.projet_id}/equipe`, t.pm, { utilisateur_id: id('Karim Haddad'), role_code: 'SAV' });
   const doc = await appel('POST', `/interne/projets/${p.projet_id}/documents`, t.ing,
     formulaire({ titre: 'Datasheet à corriger', famille: 'DS', indice_revision: 'A' }, { nom: 'DS_A.xlsx', contenu: xlsx('Datasheet A') }));
   const url = `/interne/documents/${doc.document_id}/commentaires`;
