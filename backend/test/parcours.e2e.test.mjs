@@ -14,12 +14,12 @@ const t = {};
 const etat = {};
 
 test('0. Connexion des comptes fictifs (mode développement)', async () => {
-  t.adm = await connexion('Freddie Mercury');
-  t.pm = await connexion('Michael Jackson');
-  t.pm2 = await connexion('Dua Lipa');
-  t.ing = await connexion('Maître Gims');
-  t.ing2 = await connexion('Ninho');
-  t.sav = await connexion('Cheb Khaled');
+  t.adm = await connexion('Frank Mertens');
+  t.pm = await connexion('Marie Jansen');
+  t.pm2 = await connexion('Delphine Lambert');
+  t.ing = await connexion('Marc Gérin');
+  t.ing2 = await connexion('Nicolas Hermans');
+  t.sav = await connexion('Karim Haddad');
   const moi = await appel('GET', '/session/moi', t.pm);
   assert.equal(moi.compte.role, 'PM');
   assert.equal((await refus('GET', '/interne/projets')).statut, 401, 'sans jeton : 401');
@@ -36,17 +36,17 @@ test('1. Projet : créé par le PM (qui en devient PM), refusé à l’ING, aute
   assert.match(p.code_projet, /^BMI-\d{4}-\d{3,}$/, 'code projet généré par la base (E-97), valeur envoyée ignorée');
   const fiche = await appel('GET', `/interne/projets/${p.projet_id}`, t.pm);
   assert.equal(fiche.mon_role, 'PM');
-  assert.equal(fiche.projet.cree_par_nom, 'Michael Jackson', 'auteur = compte du jeton, pas la valeur envoyée');
+  assert.equal(fiche.projet.cree_par_nom, 'Marie Jansen', 'auteur = compte du jeton, pas la valeur envoyée');
   assert.equal((await refus('GET', `/interne/projets/${p.projet_id}`, t.ing)).statut, 403, 'ING non affecté : 403');
 });
 
 test('2. Affectations par l’ADM (et refus au PM)', async () => {
   const comptes = await appel('GET', '/interne/admin/utilisateurs', t.adm);
   const id = (n) => comptes.find((c) => `${c.prenom ?? ''} ${c.nom}`.trim() === n).utilisateur_id;
-  for (const [n, r] of [['Maître Gims', 'ING'], ['Ninho', 'ING'], ['Cheb Khaled', 'SAV']]) {
+  for (const [n, r] of [['Marc Gérin', 'ING'], ['Nicolas Hermans', 'ING'], ['Karim Haddad', 'SAV']]) {
     await appel('POST', `/interne/admin/projets/${etat.projet}/affectations`, t.adm, { utilisateur_id: id(n), role_code: r });
   }
-  assert.equal((await refus('POST', `/interne/admin/projets/${etat.projet}/affectations`, t.pm, { utilisateur_id: id('Dua Lipa'), role_code: 'ING' })).statut, 403);
+  assert.equal((await refus('POST', `/interne/admin/projets/${etat.projet}/affectations`, t.pm, { utilisateur_id: id('Delphine Lambert'), role_code: 'ING' })).statut, 403);
   assert.equal((await refus('GET', `/interne/projets/${etat.projet}`, t.adm)).statut, 403, 'ADM sans accès au contenu');
 });
 
@@ -122,15 +122,15 @@ test('4. Documents : dépôt en quarantaine, validation en 3 étapes et 3 person
   const sansRt = await refus('POST', `/interne/revisions/${etat.dsRev}/validations`, t.ing2, { etape: 'VERIFICATION' });
   assert.equal(sansRt.statut, 409, 'aucun responsable technique désigné');
   const equipe = await appel('GET', `/interne/projets/${etat.projet}/equipe`, t.pm);
-  const ninho = equipe.membres.find((m) => m.nom === 'Ninho');
-  assert.equal((await refus('PATCH', `/interne/projets/${etat.projet}/equipe/${ninho.utilisateur_id}`, t.ing2, { responsable_technique: true })).statut, 403, 'un ING ne se désigne pas');
-  await appel('PATCH', `/interne/projets/${etat.projet}/equipe/${ninho.utilisateur_id}`, t.pm, { responsable_technique: true });
-  const gims = equipe.membres.find((m) => m.nom === 'Maître Gims');
+  const nicolas = equipe.membres.find((m) => m.nom === 'Nicolas Hermans');
+  assert.equal((await refus('PATCH', `/interne/projets/${etat.projet}/equipe/${nicolas.utilisateur_id}`, t.ing2, { responsable_technique: true })).statut, 403, 'un ING ne se désigne pas');
+  await appel('PATCH', `/interne/projets/${etat.projet}/equipe/${nicolas.utilisateur_id}`, t.pm, { responsable_technique: true });
+  const marc = equipe.membres.find((m) => m.nom === 'Marc Gérin');
   // Changer de responsable technique : la marque passe d'un ING à l'autre, jamais deux à la fois
-  await appel('PATCH', `/interne/projets/${etat.projet}/equipe/${gims.utilisateur_id}`, t.pm, { responsable_technique: true });
-  assert.deepEqual((await appel('GET', `/interne/projets/${etat.projet}/equipe`, t.pm)).membres.filter((m) => m.responsable_technique).map((m) => m.nom), ['Maître Gims']);
-  await appel('PATCH', `/interne/projets/${etat.projet}/equipe/${ninho.utilisateur_id}`, t.pm, { responsable_technique: true });
-  assert.equal((await appel('GET', `/interne/documents/${ds.document_id}`, t.ing)).document.responsable_technique_nom, 'Ninho', 'le document dit qui vérifie');
+  await appel('PATCH', `/interne/projets/${etat.projet}/equipe/${marc.utilisateur_id}`, t.pm, { responsable_technique: true });
+  assert.deepEqual((await appel('GET', `/interne/projets/${etat.projet}/equipe`, t.pm)).membres.filter((m) => m.responsable_technique).map((m) => m.nom), ['Marc Gérin']);
+  await appel('PATCH', `/interne/projets/${etat.projet}/equipe/${nicolas.utilisateur_id}`, t.pm, { responsable_technique: true });
+  assert.equal((await appel('GET', `/interne/documents/${ds.document_id}`, t.ing)).document.responsable_technique_nom, 'Nicolas Hermans', 'le document dit qui vérifie');
   for (const rev of [etat.dsRev, etat.lettreRev]) {
     if (rev !== etat.dsRev) await appel('POST', `/interne/revisions/${rev}/validations`, t.ing, { etape: 'AUTEUR' });
     assert.equal((await refus('POST', `/interne/revisions/${rev}/validations`, t.ing, { etape: 'VERIFICATION' })).statut, 409, 'trois personnes distinctes');
@@ -368,7 +368,7 @@ test('7 quater. Commentaires de document ouverts au fournisseur (base v1.31, N49
   assert.equal(vuA.commentaires[0].ouvert_par_nom, 'Bômi Industrie', 'A : jamais le nom de l’employé');
   assert.deepEqual(vuA.revisions.map((r) => r.revision_id), [etat.lettreRev], 'A : seulement la révision publiée');
   const brutA = JSON.stringify(vuA);
-  assert.doesNotMatch(brutA, /Note interne|Gims|visibilite|fournisseur_id|motif|corrige|a_verifier|en_vigueur/i, 'A : ni commentaire interne, ni nom, ni champ interne');
+  assert.doesNotMatch(brutA, /Note interne|Gérin|visibilite|fournisseur_id|motif|corrige|a_verifier|en_vigueur/i, 'A : ni commentaire interne, ni nom, ni champ interne');
   assert.deepEqual(Object.keys(vuA.commentaires[0]).sort(), ['commentaire_id', 'indice_commente', 'ouvert_le', 'ouvert_par_nom', 'ouvert_par_vous', 'page', 'reponses', 'revision_id', 'section', 'statut', 'texte'], 'A : champs choisis un à un');
   // Fournisseur B : rien du fil de A, et il ne peut pas y répondre
   assert.equal((await appel('GET', `/fournisseur/documents/${doc}/commentaires`, t.fouB)).commentaires.length, 0, 'B : ne lit pas le fil de A');
@@ -395,7 +395,7 @@ test('7 quater. Commentaires de document ouverts au fournisseur (base v1.31, N49
   assert.equal(sien.statut, 'REPONDU');
   assert.equal(sien.reponses[0].auteur, 'Bômi Industrie');
   assert.equal(sien.reponses[0].de_vous, false);
-  assert.doesNotMatch(JSON.stringify(vuA2), /Jackson|Gims/, 'A : aucun nom d’employé');
+  assert.doesNotMatch(JSON.stringify(vuA2), /Jansen|Gérin/, 'A : aucun nom d’employé');
   assert.equal(Number((await appel('GET', `/fournisseur/consultations/${etat.rfq}`, t.fouA)).dossier.find((p) => p.revision_id === etat.lettreRev).nb_commentaires), 2, 'A : compteur du dossier');
   assert.equal(Number((await appel('GET', `/fournisseur/consultations/${etat.rfq}`, t.fouB)).dossier.find((p) => p.revision_id === etat.lettreRev).nb_commentaires), 0, 'B : compteur à zéro');
   // Hors de son portail : le document interne du projet n'existe pas pour lui ; la clôture reste à Bômi

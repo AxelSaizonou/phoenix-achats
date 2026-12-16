@@ -1,4 +1,4 @@
-// Amorçage de la base de DÉVELOPPEMENT : comptes de démonstration aux noms d'artistes (adresses fictives en .example).
+// Amorçage de la base de DÉVELOPPEMENT : comptes de démonstration aux noms inventés (adresses fictives en .example).
 // Rejouable : ne crée que ce qui manque, ne supprime rien, ne modifie aucune structure.
 // Passe par le compte de l'API (membre de phoenix_api) et respecte les déclencheurs :
 //  1. installation (aucun compte) : organisation Bômi puis premier compte ADM, sans utilisateur connecté ;
@@ -42,7 +42,7 @@ if (nb === 0) {
     bomi ??= await un(`INSERT INTO phoenix.organisation (nom, type_organisation, pays) VALUES ('Bômi Industrie', 'BOMI', 'BE') RETURNING organisation_id`);
     await client.query(
       `INSERT INTO phoenix.utilisateur (organisation_id, email, nom, prenom, role_defaut, mfa_active)
-       VALUES ($1, 'freddie.mercury@bomi-industrie.example', 'Mercury', 'Freddie', 'ADM', true)`,
+       VALUES ($1, 'frank.mertens@bomi-industrie.example', 'Mertens', 'Frank', 'ADM', true)`,
       [bomi.organisation_id],
     );
   });
@@ -55,27 +55,27 @@ const bomi = await un(`SELECT organisation_id FROM phoenix.organisation WHERE ty
 
 // 2. Comptes internes fictifs, créés par l'ADM
 const comptes = [
-  // 5 PM : Dua Lipa reste sans projet
-  ['michael.jackson@bomi-industrie.example', 'Jackson', 'Michael', 'PM'],
-  ['bad.bunny@bomi-industrie.example', 'Bunny', 'Bad', 'PM'],
-  ['stromae@bomi-industrie.example', 'Stromae', null, 'PM'],
-  ['aya.nakamura@bomi-industrie.example', 'Nakamura', 'Aya', 'PM'],
-  ['dua.lipa@bomi-industrie.example', 'Lipa', 'Dua', 'PM'],
-  // 5 ingénieurs : Travis Scott reste sans projet
-  ['maitre.gims@bomi-industrie.example', 'Gims', 'Maître', 'ING'],
-  ['ninho@bomi-industrie.example', 'Ninho', null, 'ING'],
-  ['leto@bomi-industrie.example', 'Leto', null, 'ING'],
-  ['dystinct@bomi-industrie.example', 'Dystinct', null, 'ING'],
-  ['travis.scott@bomi-industrie.example', 'Scott', 'Travis', 'ING'],
-  // 5 SAV : Amr Diab reste sans projet
-  ['cheb.khaled@bomi-industrie.example', 'Khaled', 'Cheb', 'SAV'],
-  ['elgrandetoto@bomi-industrie.example', 'ElGrandeToto', null, 'SAV'],
-  ['soolking@bomi-industrie.example', 'Soolking', null, 'SAV'],
-  ['nancy.ajram@bomi-industrie.example', 'Ajram', 'Nancy', 'SAV'],
-  ['amr.diab@bomi-industrie.example', 'Diab', 'Amr', 'SAV'],
+  // 5 PM : Delphine Lambert reste sans projet
+  ['marie.jansen@bomi-industrie.example', 'Jansen', 'Marie', 'PM'],
+  ['bart.buyse@bomi-industrie.example', 'Buyse', 'Bart', 'PM'],
+  ['sophie.renard@bomi-industrie.example', 'Renard', 'Sophie', 'PM'],
+  ['aline.noel@bomi-industrie.example', 'Noël', 'Aline', 'PM'],
+  ['delphine.lambert@bomi-industrie.example', 'Lambert', 'Delphine', 'PM'],
+  // 5 ingénieurs : Thomas Servais reste sans projet
+  ['marc.gerin@bomi-industrie.example', 'Gérin', 'Marc', 'ING'],
+  ['nicolas.hermans@bomi-industrie.example', 'Hermans', 'Nicolas', 'ING'],
+  ['lucas.thiry@bomi-industrie.example', 'Thiry', 'Lucas', 'ING'],
+  ['dries.claessens@bomi-industrie.example', 'Claessens', 'Dries', 'ING'],
+  ['thomas.servais@bomi-industrie.example', 'Servais', 'Thomas', 'ING'],
+  // 5 SAV : Antoine Dubois reste sans projet
+  ['karim.haddad@bomi-industrie.example', 'Haddad', 'Karim', 'SAV'],
+  ['olivier.toussaint@bomi-industrie.example', 'Toussaint', 'Olivier', 'SAV'],
+  ['sarah.kinet@bomi-industrie.example', 'Kinet', 'Sarah', 'SAV'],
+  ['nadia.adam@bomi-industrie.example', 'Adam', 'Nadia', 'SAV'],
+  ['antoine.dubois@bomi-industrie.example', 'Dubois', 'Antoine', 'SAV'],
 ];
 const organisations = [
-  // Client fictif (14/11) : le dossier MARSA ne sert plus aux démonstrations tant que Bômi n'a pas donné son accord
+  // Client fictif (14/11) : aucun lien avec une entreprise réelle
   ['Hydrovia Énergie (fictif)', 'CLIENT', 'BE'],
   ['Calderis Chimie (fictif)', 'CLIENT', 'NL'],
   ['Port de Vellmar (fictif)', 'CLIENT', 'FR'],
@@ -85,8 +85,7 @@ const organisations = [
   ['Voltara Drives', 'FOURNISSEUR', 'BR'],
   ['Atlas Rotors', 'FOURNISSEUR', 'BE'],
   ['Kestrel Pompes', 'FOURNISSEUR', 'FR'],
-  // Projet complet du 24/11 (tour de refroidissement d'une raffinerie côtière, inspiré de la structure d'un dossier réel
-  // de Bômi, anonymisé) : client et fournisseurs inventés
+  // Projet complet du 24/11 (tour de refroidissement d'une raffinerie côtière) : client et fournisseurs inventés
   ['Marsa Refining (fictif)', 'CLIENT', 'OM'],
   ['Boreal Aero', 'FOURNISSEUR', 'NL'],
   ['Skyfan Axial', 'FOURNISSEUR', 'IT'],
@@ -116,19 +115,19 @@ await enTantQue(adm.utilisateur_id, async () => {
   // fournisseur naît d'une invitation (E-08). Il sert aux tests qui ont besoin d'un jeton FOU
   // sans dérouler tout le parcours (espaces.test.mjs, TACHES C20).
   const fournisseurs = [
-    ['Nordwind Moteurs', 'rihanna@nordwind-moteurs.example', 'Rihanna', null],
-    ['Nordwind Moteurs', 'ed.sheeran@nordwind-moteurs.example', 'Sheeran', 'Ed'],
-    ['Elmotec Industrie', 'drake@elmotec-industrie.example', 'Drake', null],
-    ['Elmotec Industrie', 'celine.dion@elmotec-industrie.example', 'Dion', 'Céline'],
-    ['Voltara Drives', 'burna.boy@voltara-drives.example', 'Boy', 'Burna'],
-    ['Atlas Rotors', 'adele@atlas-rotors.example', 'Adele', null],
-    ['Kestrel Pompes', 'angele@kestrel-pompes.example', 'Angèle', null],
-    ['Boreal Aero', 'billie.eilish@boreal-aero.example', 'Eilish', 'Billie'],
-    ['Skyfan Axial', 'mika@skyfan-axial.example', 'Mika', null],
-    ['Gearwell Transmissions', 'shakira@gearwell-transmissions.example', 'Shakira', null],
-    ['Fjord Instruments', 'aurora@fjord-instruments.example', 'Aurora', null],
-    ['Lumen Mesure', 'zaz@lumen-mesure.example', 'Zaz', null],
-    ['Corvane Valves', 'lorde@corvane-valves.example', 'Lorde', null],
+    ['Nordwind Moteurs', 'renate.hofmann@nordwind-moteurs.example', 'Hofmann', 'Renate'],
+    ['Nordwind Moteurs', 'erik.schreiber@nordwind-moteurs.example', 'Schreiber', 'Erik'],
+    ['Elmotec Industrie', 'daniel.keller@elmotec-industrie.example', 'Keller', 'Daniel'],
+    ['Elmotec Industrie', 'carole.diethelm@elmotec-industrie.example', 'Diethelm', 'Carole'],
+    ['Voltara Drives', 'bruno.barbosa@voltara-drives.example', 'Barbosa', 'Bruno'],
+    ['Atlas Rotors', 'anneleen.devos@atlas-rotors.example', 'Devos', 'Anneleen'],
+    ['Kestrel Pompes', 'amelie.girard@kestrel-pompes.example', 'Girard', 'Amélie'],
+    ['Boreal Aero', 'bram.elzinga@boreal-aero.example', 'Elzinga', 'Bram'],
+    ['Skyfan Axial', 'michele.carbone@skyfan-axial.example', 'Carbone', 'Michele'],
+    ['Gearwell Transmissions', 'stefanie.kramer@gearwell-transmissions.example', 'Kramer', 'Stefanie'],
+    ['Fjord Instruments', 'astrid.nordby@fjord-instruments.example', 'Nordby', 'Astrid'],
+    ['Lumen Mesure', 'zoe.andries@lumen-mesure.example', 'Andries', 'Zoé'],
+    ['Corvane Valves', 'lorenza.deluca@corvane-valves.example', 'De Luca', 'Lorenza'],
   ];
   for (const [organisation, email, nom, prenom] of fournisseurs) {
     const rf = await client.query(

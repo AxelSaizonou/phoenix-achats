@@ -126,27 +126,27 @@ async function parcourirProfil(nom, role) {
 }
 
 test('ING : arrivée sur la vue d’ensemble, tous les liens du menu accessibles', async () => {
-  const liens = await parcourirProfil('Maître Gims', 'ING');
+  const liens = await parcourirProfil('Marc Gérin', 'ING');
   // E-147 (17/11) : l'ING lit le journal de son projet, comme le PM
   assert.ok(liens.some(([h]) => h === '/journal'), 'le journal est proposé à l’ING de son projet (E-147)');
 });
 test('PM : arrivée sur la vue d’ensemble, tous les liens du menu accessibles (journal compris)', async () => {
-  const liens = await parcourirProfil('Michael Jackson', 'PM');
+  const liens = await parcourirProfil('Marie Jansen', 'PM');
   assert.ok(liens.some(([h]) => h === '/journal'));
 });
 test('SAV : arrivée sur la recherche, menu en lecture seule', async () => {
-  const liens = await parcourirProfil('Cheb Khaled', 'SAV');
+  const liens = await parcourirProfil('Karim Haddad', 'SAV');
   assert.deepEqual(liens.map(([h]) => h), ['/recherche', '/projets', '/documents']);
 });
 test('ADM : arrivée sur l’administration', async () => {
-  const liens = await parcourirProfil('Freddie Mercury', 'ADM');
+  const liens = await parcourirProfil('Frank Mertens', 'ADM');
   assert.deepEqual(liens.map(([h]) => h), ['/admin', '/admin/referentiels', '/admin/journal']);
 });
 test('Accessibilité d’une fenêtre de saisie : chaque champ a son étiquette (création d’un compte interne)', async () => {
   const { ctx, page } = await onglet();
   try {
     await page.goto(PORTAIL_INTERNE + '/');
-    await seConnecter(page, compte('Freddie Mercury'));
+    await seConnecter(page, compte('Frank Mertens'));
     await page.getByRole('button', { name: /Créer un compte interne/ }).click();
     await page.locator('.dlg').waitFor();
     for (const champ of await page.locator('.dlg input:not([type=checkbox]), .dlg select, .dlg textarea').all())
@@ -157,7 +157,7 @@ test('Accessibilité d’une fenêtre de saisie : chaque champ a son étiquette 
   }
 });
 test('Comptes sans projet (ING, PM, SAV) : page autorisée, états vides compréhensibles, aucun refus', async () => {
-  for (const [nom, role] of [['Travis Scott', 'ING'], ['Dua Lipa', 'PM'], ['Amr Diab', 'SAV']]) {
+  for (const [nom, role] of [['Thomas Servais', 'ING'], ['Delphine Lambert', 'PM'], ['Antoine Dubois', 'SAV']]) {
     const c = compte(nom);
     assert.equal(c.projets, null, `${nom} doit rester sans affectation pour ce test`);
     await parcourirProfil(nom, role);
@@ -165,7 +165,7 @@ test('Comptes sans projet (ING, PM, SAV) : page autorisée, états vides compré
   const { ctx, page } = await onglet();
   try {
     await page.goto(PORTAIL_INTERNE + '/');
-    await seConnecter(page, compte('Dua Lipa'));
+    await seConnecter(page, compte('Delphine Lambert'));
     await page.getByText('Vous n’êtes affecté à aucun projet').waitFor();
     await page.goto(PORTAIL_INTERNE + '/projets');
     await page.getByRole('button', { name: '+ Nouveau projet' }).waitFor({ timeout: 10000 }); // action autorisée au PM sans projet
@@ -232,7 +232,7 @@ test('Fournisseur : les consultations affichées correspondent aux invitations p
 test('Même navigateur : déconnexion puis connexion avec un autre rôle → page d’arrivée du nouveau profil', async () => {
   const fou = comptes.find((c) => c.role === 'FOU' && Number(c.consultations_publiees) > 0);
   // Deux portails séparés : le changement de compte se teste sur le portail interne, sans le fournisseur
-  const suite = [...(SEPARES ? [] : [[fou, 'FOU']]), [compte('Maître Gims'), 'ING'], [compte('Freddie Mercury'), 'ADM'], [compte('Cheb Khaled'), 'SAV'], [compte('Michael Jackson'), 'PM'], [compte('Travis Scott'), 'ING']];
+  const suite = [...(SEPARES ? [] : [[fou, 'FOU']]), [compte('Marc Gérin'), 'ING'], [compte('Frank Mertens'), 'ADM'], [compte('Karim Haddad'), 'SAV'], [compte('Marie Jansen'), 'PM'], [compte('Thomas Servais'), 'ING']];
   const { ctx, page } = await onglet();
   try {
     await page.goto(PORTAIL_INTERNE + '/');
@@ -261,15 +261,15 @@ test('Lien direct : gardé si le profil y a droit, sinon page d’arrivée ; une
   const { ctx, page } = await onglet();
   try {
     await page.goto(PORTAIL_INTERNE + '/admin');
-    await seConnecter(page, compte('Maître Gims'));
+    await seConnecter(page, compte('Marc Gérin'));
     await page.waitForURL((u) => u.pathname === '/');
     assert.equal(chemin(page), '/', 'ING arrivé par /admin → vue d’ensemble');
     await seDeconnecter(page);
     await page.goto(PORTAIL_INTERNE + '/admin/referentiels');
-    await seConnecter(page, compte('Freddie Mercury'));
+    await seConnecter(page, compte('Frank Mertens'));
     assert.equal(chemin(page), '/admin/referentiels', 'ADM : le lien direct autorisé est conservé');
     await seDeconnecter(page);
-    await seConnecter(page, compte('Maître Gims'));
+    await seConnecter(page, compte('Marc Gérin'));
     // Navigation interne vers une page d'un autre profil : le contrôle d'affichage reste en place…
     await page.evaluate(() => { history.pushState({}, '', '/admin'); dispatchEvent(new PopStateEvent('popstate')); });
     await page.getByText('Accès refusé').first().waitFor();
@@ -290,7 +290,7 @@ test('Lien direct : gardé si le profil y a droit, sinon page d’arrivée ; une
 // n'est plus choisissable à l'écran. Le refus par l'API elle-même est prouvé dans backend/test/espaces.test.mjs.
 test('Deux portails (C16) : aucun portail ne propose les comptes de l’autre espace', { skip: !SEPARES && 'un seul portail (développement)' }, async () => {
   const fou = comptes.find((c) => c.role === 'FOU');
-  const interne = compte('Maître Gims');
+  const interne = compte('Marc Gérin');
   for (const [url, attendu, autre] of [[PORTAIL_FOURNISSEUR, fou, interne], [PORTAIL_INTERNE, interne, fou]]) {
     const { ctx, page } = await onglet();
     try {
@@ -307,7 +307,7 @@ test('PM : un projet créé se prépare jusqu’à la RFQ sans recharger la page
   const { ctx, page } = await onglet();
   try {
     await page.goto(PORTAIL_INTERNE + '/');
-    await seConnecter(page, compte('Stromae'));
+    await seConnecter(page, compte('Sophie Renard'));
     await page.locator('nav a[href="/projets"]').click();
     await page.getByRole('button', { name: '+ Nouveau projet' }).click();
     await page.locator('.dlg input').first().fill(`Essai navigateur ${Date.now().toString(36)}`);

@@ -12,8 +12,8 @@ export const CW500 = {
   code: 'CW500',
   nom: 'Refroidissement de la raffinerie côtière de Marsa, lot 5 : tour, bassin et filtration',
   clientNom: 'Marsa Refining (fictif)',
-  pm: 'Michael Jackson',
-  equipe: [['Maître Gims', 'ING'], ['Leto', 'ING'], ['Ninho', 'ING'], ['Aya Nakamura', 'PM'], ['Cheb Khaled', 'SAV'], ['Soolking', 'SAV']],
+  pm: 'Marie Jansen',
+  equipe: [['Marc Gérin', 'ING'], ['Lucas Thiry', 'ING'], ['Nicolas Hermans', 'ING'], ['Aline Noël', 'PM'], ['Karim Haddad', 'SAV'], ['Sarah Kinet', 'SAV']],
   cal: { creation: [240, 236], dossier: [236, 226] },
 };
 

@@ -1,7 +1,7 @@
 // Jeu de démonstration : un projet par étape du processus RFQ, sur des données ENTIÈREMENT FICTIVES (14/11).
 //
 // Bômi n'a pas encore dit si le dossier MARSA du lot moteurs peut être montré : aucun tag, exigence, montant ni
-// nom de fichier n'en vient. Clients, fournisseurs et tags sont inventés ; comptes aux noms d'artistes (.example).
+// nom de fichier n'en vient. Clients, fournisseurs et tags sont inventés ; comptes aux noms inventés (.example).
 //
 // Projets créés, du plus avancé au moins avancé (avancement du processus d'achat, demande d'Axel du 17/11) :
 // Avancement calculé par la base (v_projet_avancement, E-153 du 18/11) : moyenne des étapes d'achat des packages.
@@ -69,17 +69,17 @@ const POSTURES = {
 };
 // Fournisseurs fictifs (amorcer-dev.mjs) et le contact invité pour chacun
 const CONTACT = {
-  'Nordwind Moteurs': ['rihanna@nordwind-moteurs.example', 'Rihanna', undefined, 'Rihanna'],
-  'Elmotec Industrie': ['drake@elmotec-industrie.example', 'Drake', undefined, 'Drake'],
-  'Voltara Drives': ['burna.boy@voltara-drives.example', 'Boy', 'Burna', 'Burna Boy'],
-  'Atlas Rotors': ['adele@atlas-rotors.example', 'Adele', undefined, 'Adele'],
-  'Kestrel Pompes': ['angele@kestrel-pompes.example', 'Angèle', undefined, 'Angèle'],
-  'Boreal Aero': ['billie.eilish@boreal-aero.example', 'Eilish', 'Billie', 'Billie Eilish'],
-  'Skyfan Axial': ['mika@skyfan-axial.example', 'Mika', undefined, 'Mika'],
-  'Gearwell Transmissions': ['shakira@gearwell-transmissions.example', 'Shakira', undefined, 'Shakira'],
-  'Fjord Instruments': ['aurora@fjord-instruments.example', 'Aurora', undefined, 'Aurora'],
-  'Lumen Mesure': ['zaz@lumen-mesure.example', 'Zaz', undefined, 'Zaz'],
-  'Corvane Valves': ['lorde@corvane-valves.example', 'Lorde', undefined, 'Lorde'],
+  'Nordwind Moteurs': ['renate.hofmann@nordwind-moteurs.example', 'Hofmann', 'Renate', 'Renate Hofmann'],
+  'Elmotec Industrie': ['daniel.keller@elmotec-industrie.example', 'Keller', 'Daniel', 'Daniel Keller'],
+  'Voltara Drives': ['bruno.barbosa@voltara-drives.example', 'Barbosa', 'Bruno', 'Bruno Barbosa'],
+  'Atlas Rotors': ['anneleen.devos@atlas-rotors.example', 'Devos', 'Anneleen', 'Anneleen Devos'],
+  'Kestrel Pompes': ['amelie.girard@kestrel-pompes.example', 'Girard', 'Amélie', 'Amélie Girard'],
+  'Boreal Aero': ['bram.elzinga@boreal-aero.example', 'Elzinga', 'Bram', 'Bram Elzinga'],
+  'Skyfan Axial': ['michele.carbone@skyfan-axial.example', 'Carbone', 'Michele', 'Michele Carbone'],
+  'Gearwell Transmissions': ['stefanie.kramer@gearwell-transmissions.example', 'Kramer', 'Stefanie', 'Stefanie Kramer'],
+  'Fjord Instruments': ['astrid.nordby@fjord-instruments.example', 'Nordby', 'Astrid', 'Astrid Nordby'],
+  'Lumen Mesure': ['zoe.andries@lumen-mesure.example', 'Andries', 'Zoé', 'Zoé Andries'],
+  'Corvane Valves': ['lorenza.deluca@corvane-valves.example', 'De Luca', 'Lorenza', 'Lorenza De Luca'],
 };
 // Compte fournisseur cherché par nom ET organisation (deux contacts peuvent porter le même nom)
 async function connexionFournisseur(nom, organisation) {
@@ -92,14 +92,14 @@ const jour = (joursAvant) => new Date(Date.now() - joursAvant * 864e5).toISOStri
 
 console.log('0. Connexion des comptes de démonstration');
 const t = {
-  adm: await connexion('Freddie Mercury'),
-  ing: await connexion('Maître Gims'), ninho: await connexion('Ninho'), leto: await connexion('Leto'), dystinct: await connexion('Dystinct'),
-  sav: await connexion('Cheb Khaled'),
+  adm: await connexion('Frank Mertens'),
+  ing: await connexion('Marc Gérin'), nicolas: await connexion('Nicolas Hermans'), lucas: await connexion('Lucas Thiry'), dries: await connexion('Dries Claessens'),
+  sav: await connexion('Karim Haddad'),
 };
 const comptes = await appel('GET', '/interne/admin/utilisateurs', t.adm);
 const uid = (n) => comptes.find((c) => `${c.prenom ?? ''} ${c.nom}`.trim() === n).utilisateur_id;
 const clients = await appel('GET', '/interne/organisations?type=CLIENT', t.adm).catch(() => null)
-  ?? await appel('GET', '/interne/organisations?type=CLIENT', await connexion('Michael Jackson'));
+  ?? await appel('GET', '/interne/organisations?type=CLIENT', await connexion('Marie Jansen'));
 const fous = await appel('GET', '/interne/organisations?type=FOURNISSEUR', t.ing);
 const client = (nom) => clients.find((c) => c.nom === nom)?.organisation_id ?? (() => { throw new Error(`Client « ${nom} » absent : relancer npm run amorcer -w backend.`); })();
 const org = (nom) => fous.find((o) => o.nom === nom)?.organisation_id ?? (() => { throw new Error(`Fournisseur « ${nom} » absent : relancer npm run amorcer -w backend.`); })();
@@ -373,8 +373,8 @@ async function lot({ projet, jpm, ing, ing2, code }, L, { fournisseurs, etape, c
 
 const resume = [];
 const H300 = {
-  code: 'H300', nom: 'Station de traitement d’eau H300', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Michael Jackson', n: 1,
-  equipe: [['Maître Gims', 'ING'], ['Ninho', 'ING'], ['Dystinct', 'ING'], ['Cheb Khaled', 'SAV'], ['ElGrandeToto', 'SAV'], ['Stromae', 'PM']],
+  code: 'H300', nom: 'Station de traitement d’eau H300', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Marie Jansen', n: 1,
+  equipe: [['Marc Gérin', 'ING'], ['Nicolas Hermans', 'ING'], ['Dries Claessens', 'ING'], ['Karim Haddad', 'SAV'], ['Olivier Toussaint', 'SAV'], ['Sophie Renard', 'PM']],
   fournisseurs: { A: 'Nordwind Moteurs', B: 'Elmotec Industrie', C: 'Voltara Drives' }, aliasClient: 'HYD-PMP', budget: [50000, 80000],
   cal: { creation: [96, 90], documents: [90, 72], publication: [70, 69], offres: [69, 50], analyse: [48, 40], preselection: [39, 27], attribution: [26, 23], commande: [22, 21], finaux: [20, 6] },
 };
@@ -421,32 +421,32 @@ resume.push(`${h.projet.code_projet} · H300 · datasheet : 3 commentaires (1 co
 
 let fan;
 const AUTRES = [
-  { code: 'R700', nom: 'Rénovation de la station d’épuration R700', clientNom: 'Port de Vellmar (fictif)', pm: 'Stromae', n: 7, etape: 'attribuee',
-    equipe: [['Dystinct', 'ING'], ['Leto', 'ING'], ['Soolking', 'SAV']], fournisseurs: { A: 'Atlas Rotors', B: 'Kestrel Pompes', C: 'Voltara Drives' }, budget: [55000, 85000],
+  { code: 'R700', nom: 'Rénovation de la station d’épuration R700', clientNom: 'Port de Vellmar (fictif)', pm: 'Sophie Renard', n: 7, etape: 'attribuee',
+    equipe: [['Dries Claessens', 'ING'], ['Lucas Thiry', 'ING'], ['Sarah Kinet', 'SAV']], fournisseurs: { A: 'Atlas Rotors', B: 'Kestrel Pompes', C: 'Voltara Drives' }, budget: [55000, 85000],
     cal: { creation: [84, 79], documents: [79, 64], publication: [62, 61], offres: [61, 42], analyse: [40, 30], preselection: [29, 12], attribution: [8, 3] } },
-  { code: 'V900', nom: 'Unité de valorisation des boues V900', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Aya Nakamura', n: 8, etape: 'validation',
-    equipe: [['Maître Gims', 'ING'], ['Ninho', 'ING'], ['Nancy Ajram', 'SAV']], fournisseurs: { A: 'Elmotec Industrie', B: 'Kestrel Pompes', C: 'Voltara Drives' }, budget: [52000, 82000],
+  { code: 'V900', nom: 'Unité de valorisation des boues V900', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Aline Noël', n: 8, etape: 'validation',
+    equipe: [['Marc Gérin', 'ING'], ['Nicolas Hermans', 'ING'], ['Nadia Adam', 'SAV']], fournisseurs: { A: 'Elmotec Industrie', B: 'Kestrel Pompes', C: 'Voltara Drives' }, budget: [52000, 82000],
     cal: { creation: [78, 72], documents: [72, 58], publication: [56, 55], offres: [55, 36], analyse: [34, 24], preselection: [22, 8], attribution: [4, 1] } },
-  { code: 'K600', nom: 'Chaufferie biomasse K600', clientNom: 'Calderis Chimie (fictif)', pm: 'Bad Bunny', n: 6, etape: 'negociation',
-    equipe: [['Ninho', 'ING'], ['Leto', 'ING'], ['Soolking', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Kestrel Pompes', C: 'Atlas Rotors' }, budget: [50000, 80000],
+  { code: 'K600', nom: 'Chaufferie biomasse K600', clientNom: 'Calderis Chimie (fictif)', pm: 'Bart Buyse', n: 6, etape: 'negociation',
+    equipe: [['Nicolas Hermans', 'ING'], ['Lucas Thiry', 'ING'], ['Sarah Kinet', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Kestrel Pompes', C: 'Atlas Rotors' }, budget: [50000, 80000],
     cal: { creation: [72, 66], documents: [66, 52], publication: [50, 49], offres: [49, 30], analyse: [28, 18], preselection: [16, 2] } },
-  { code: 'C500', nom: 'Compresseurs d’air C500', clientNom: 'Calderis Chimie (fictif)', pm: 'Aya Nakamura', n: 5, etape: 'analyse',
-    equipe: [['Leto', 'ING'], ['Dystinct', 'ING'], ['Nancy Ajram', 'SAV']], fournisseurs: { A: 'Elmotec Industrie', B: 'Atlas Rotors', C: 'Voltara Drives' }, budget: [50000, 80000],
+  { code: 'C500', nom: 'Compresseurs d’air C500', clientNom: 'Calderis Chimie (fictif)', pm: 'Aline Noël', n: 5, etape: 'analyse',
+    equipe: [['Lucas Thiry', 'ING'], ['Dries Claessens', 'ING'], ['Nadia Adam', 'SAV']], fournisseurs: { A: 'Elmotec Industrie', B: 'Atlas Rotors', C: 'Voltara Drives' }, budget: [50000, 80000],
     cal: { creation: [58, 52], documents: [52, 40], publication: [38, 37], offres: [36, 18], analyse: [15, 1] } },
-  { code: 'T450', nom: 'Traitement des fumées T450', clientNom: 'Calderis Chimie (fictif)', pm: 'Stromae', n: 9, etape: 'offres',
-    equipe: [['Maître Gims', 'ING'], ['Leto', 'ING'], ['Nancy Ajram', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Elmotec Industrie', C: 'Atlas Rotors' }, budget: [48000, 78000],
+  { code: 'T450', nom: 'Traitement des fumées T450', clientNom: 'Calderis Chimie (fictif)', pm: 'Sophie Renard', n: 9, etape: 'offres',
+    equipe: [['Marc Gérin', 'ING'], ['Lucas Thiry', 'ING'], ['Nadia Adam', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Elmotec Industrie', C: 'Atlas Rotors' }, budget: [48000, 78000],
     cal: { creation: [50, 44], documents: [44, 30], publication: [28, 27], offres: [27, 3] } },
-  { code: 'F400', nom: 'Réseau incendie F400', clientNom: 'Port de Vellmar (fictif)', pm: 'Bad Bunny', n: 4, etape: 'publiee',
-    equipe: [['Ninho', 'ING'], ['Leto', 'ING'], ['Soolking', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Kestrel Pompes', C: 'Voltara Drives' }, budget: [45000, 75000],
+  { code: 'F400', nom: 'Réseau incendie F400', clientNom: 'Port de Vellmar (fictif)', pm: 'Bart Buyse', n: 4, etape: 'publiee',
+    equipe: [['Nicolas Hermans', 'ING'], ['Lucas Thiry', 'ING'], ['Sarah Kinet', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Kestrel Pompes', C: 'Voltara Drives' }, budget: [45000, 75000],
     cal: { creation: [40, 34], documents: [34, 12], publication: [10, 9] } },
-  { code: 'S350', nom: 'Station de relevage S350', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Aya Nakamura', n: 10, etape: 'invitations',
-    equipe: [['Ninho', 'ING'], ['Dystinct', 'ING'], ['ElGrandeToto', 'SAV']], fournisseurs: { A: 'Kestrel Pompes', B: 'Voltara Drives', C: 'Elmotec Industrie' }, budget: [42000, 70000],
+  { code: 'S350', nom: 'Station de relevage S350', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Aline Noël', n: 10, etape: 'invitations',
+    equipe: [['Nicolas Hermans', 'ING'], ['Dries Claessens', 'ING'], ['Olivier Toussaint', 'SAV']], fournisseurs: { A: 'Kestrel Pompes', B: 'Voltara Drives', C: 'Elmotec Industrie' }, budget: [42000, 70000],
     cal: { creation: [30, 24], documents: [24, 8], publication: [6, 5] } },
-  { code: 'P300', nom: 'Station de pompage P300', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Stromae', n: 3, etape: 'brouillon',
-    equipe: [['Dystinct', 'ING'], ['Maître Gims', 'ING'], ['ElGrandeToto', 'SAV']], fournisseurs: { A: 'Atlas Rotors', B: 'Elmotec Industrie', C: 'Voltara Drives' }, budget: [40000, 70000],
+  { code: 'P300', nom: 'Station de pompage P300', clientNom: 'Hydrovia Énergie (fictif)', pm: 'Sophie Renard', n: 3, etape: 'brouillon',
+    equipe: [['Dries Claessens', 'ING'], ['Marc Gérin', 'ING'], ['Olivier Toussaint', 'SAV']], fournisseurs: { A: 'Atlas Rotors', B: 'Elmotec Industrie', C: 'Voltara Drives' }, budget: [40000, 70000],
     cal: { creation: [21, 15], documents: [15, 4] } },
-  { code: 'E200', nom: 'Extension de la station d’eau potable E200', clientNom: 'Port de Vellmar (fictif)', pm: 'Michael Jackson', n: 2, etape: 'preparation',
-    equipe: [['Leto', 'ING'], ['Maître Gims', 'ING'], ['Cheb Khaled', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Atlas Rotors', C: 'Voltara Drives' }, budget: [45000, 72000],
+  { code: 'E200', nom: 'Extension de la station d’eau potable E200', clientNom: 'Port de Vellmar (fictif)', pm: 'Marie Jansen', n: 2, etape: 'preparation',
+    equipe: [['Lucas Thiry', 'ING'], ['Marc Gérin', 'ING'], ['Karim Haddad', 'SAV']], fournisseurs: { A: 'Nordwind Moteurs', B: 'Atlas Rotors', C: 'Voltara Drives' }, budget: [45000, 72000],
     cal: { creation: [8, 5], documents: [5, 1] } },
 ];
 const LIBELLE = {
@@ -462,8 +462,8 @@ for (const [i, c] of AUTRES.entries()) {
   if (c.code === 'F400') {
     // Second package : sa RFQ, jamais envoyée, a été annulée (besoin regroupé avec un autre lot)
     await repere(16, 15);
-    const jbb = await connexion('Bad Bunny');
-    const pk2 = await appel('POST', `/interne/projets/${e.projet.projet_id}/packages`, jbb, { type_package: 'FAN', nom: 'Ventilateurs de désenfumage (regroupés avec un autre lot)' });
+    const jetonBart = await connexion('Bart Buyse');
+    const pk2 = await appel('POST', `/interne/projets/${e.projet.projet_id}/packages`, jetonBart, { type_package: 'FAN', nom: 'Ventilateurs de désenfumage (regroupés avec un autre lot)' });
     const rfq2 = await appel('POST', `/interne/packages/${pk2.package_id}/rfq`, e.ing, {});
     await appel('POST', `/interne/rfq/${rfq2.rfq_id}/annulation`, e.ing);
     resume.push(`${e.projet.code_projet} · F400 · ${pk2.code_package} : RFQ annulée avant envoi`);
@@ -471,9 +471,9 @@ for (const [i, c] of AUTRES.entries()) {
   if (c.code === 'E200') {
     // Second package en préparation, sans RFQ : E200 reste à 10 %
     await repere(1, 0);
-    const jmj = await connexion('Michael Jackson');
-    fan = await appel('POST', `/interne/projets/${e.projet.projet_id}/packages`, jmj, { type_package: 'FAN', nom: 'Ventilateurs de la tour d’aération (FAN-01)', budget_min_eur: 90000, budget_max_eur: 140000 });
-    for (const nomF of ['Nordwind Moteurs', 'Voltara Drives']) await appel('POST', `/interne/packages/${fan.package_id}/panel`, jmj, { fournisseur_id: org(nomF) });
+    const jetonMarie = await connexion('Marie Jansen');
+    fan = await appel('POST', `/interne/projets/${e.projet.projet_id}/packages`, jetonMarie, { type_package: 'FAN', nom: 'Ventilateurs de la tour d’aération (FAN-01)', budget_min_eur: 90000, budget_max_eur: 140000 });
+    for (const nomF of ['Nordwind Moteurs', 'Voltara Drives']) await appel('POST', `/interne/packages/${fan.package_id}/panel`, jetonMarie, { fournisseur_id: org(nomF) });
     const fa = await appel('POST', `/interne/packages/${fan.package_id}/composants`, e.ing, { tag: 'F-130A', designation: 'Ventilateur d’aération, cellule A', type_composant: 'VENTILATEUR' });
     const fb = await appel('POST', `/interne/packages/${fan.package_id}/composants`, e.ing, { designation: 'Ventilateur d’aération, cellule B (tag client à venir)', type_composant: 'VENTILATEUR' });
     // v1.41 · E-172, usage 2 : datasheet de Bômi en PDF, liée aux deux ventilateurs, pas encore lue. En démonstration :
@@ -536,7 +536,7 @@ for (const x of lotsCW500(ex, eur)) {
 }
 await repere(0, 0);
 
-console.log('\nDémonstration prête : un projet par étape du processus RFQ (Dua Lipa reste sans projet).');
+console.log('\nDémonstration prête : un projet par étape du processus RFQ (Delphine Lambert reste sans projet).');
 for (const l of resume) console.log('   ' + l);
 console.log(JSON.stringify({ projet: h.projet.projet_id, code: h.projet.code_projet, package: h.pk.package_id, rfq: h.rfq.rfq_id, composant: h.composants['PM-110A'].composant_id, commande: h.commande.commande_id, fan: fan.package_id }));
 console.log('DATES ' + JSON.stringify(reperes));
