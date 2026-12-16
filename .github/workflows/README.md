@@ -8,4 +8,4 @@ Automatisation de GitHub pour Phoenix : les workflows (GitHub Actions) qui véri
 
 Si la CI de GitHub est indisponible, on la rejoue en local avec `scripts/ci-locale.sh` (mode d'emploi en tête du fichier) avant chaque fusion.
 
-Voir aussi : [scripts/](../../scripts/), [README principal](../../README.md).
+Voir aussi : [scripts/](../../scripts/), [README principal](../../README.md), [CLAUDE.md](../../CLAUDE.md).

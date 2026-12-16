@@ -13,4 +13,4 @@ Outils de l'équipe : rejouer la CI en local, tester les migrations, installer u
 
 Pour `ci-locale.sh` et `tester-migrations.sh`, travailler sur une copie exacte du commit (`git -c core.autocrlf=false archive HEAD`), jamais sur le dossier de travail Windows, dont les fins de ligne faussent le résultat. Les variables d'environnement attendues (hôte, port, compte, mot de passe de test) sont décrites en tête de chaque script.
 
-Voir aussi : [README principal](../README.md) (partie 4), [CLAUDE.md](../CLAUDE.md), [.github/](../.github/README.md).
+Voir aussi : [README principal](../README.md), [CLAUDE.md](../CLAUDE.md), [.github/workflows/](../.github/workflows/README.md).
